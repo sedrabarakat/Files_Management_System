@@ -21,67 +21,7 @@ class BoxDecorationManager {
         color: color ?? ColorsManager.white);
   }
 
-static BoxDecoration circleShape({Color? color}){
-    return BoxDecoration(
-      shape: BoxShape.circle,
-      color: color ?? ColorsManager.lightGray.withOpacity(.25),
-   /*   boxShadow:[
-        BoxShadow(
-          color: color ?? ColorsManager.lightGray.withOpacity(0.3),  // Gray shadow color with transparency
-          spreadRadius: 3,
-          blurRadius: 3,
-          offset: Offset(0, 1),
-        ),
-      ]*/
-    );
-}
 
-  static BoxDecoration circleShapeShadow({Color? color}){
-    return BoxDecoration(
-      shape: BoxShape.circle,
-      color: color ?? ColorsManager.lightGray.withOpacity(.25), boxShadow: [
-          BoxShadow(
-            color: ColorsManager.lightGray.withOpacity(0.3),  // Gray shadow color with transparency
-            spreadRadius: 8,
-            blurRadius: 0,
-            offset: Offset(0, 1),
-          ),
-        ]
-    );
-  }
-
-  static List<BoxShadow> shadowList({Color? color,
-    double ? spreadRadius,
-    double ? blurRadius,
-    Offset ? offset
-  }){
-    return  [
-      BoxShadow(
-        color: color ?? ColorsManager.lightGray.withOpacity(0.4),  // Gray shadow color with transparency
-        spreadRadius:spreadRadius ?? 5,
-        blurRadius: blurRadius ?? 10,
-        offset: offset ?? Offset(0, 6),
-      ),
-    ];
-  }
-
-  static BoxDecoration topRoundedLRBorder({Color? color, double? rounded}) {
-    return BoxDecoration(
-        borderRadius: BorderRadius.only(
-            topLeft:  Radius.circular(rounded ?? 60.r),
-            topRight: Radius.circular(rounded ?? 60.r)),
-            color: color ?? ColorsManager.white
-    );
-  }
-
-  static BoxDecoration bottomRoundedLRBorder({Color? color, double? rounded}) {
-    return BoxDecoration(
-        borderRadius: BorderRadius.only(
-            bottomLeft:  Radius.circular(rounded ?? 60.r),
-            bottomRight: Radius.circular(rounded ?? 60.r),
-        ),
-            color: color ?? ColorsManager.white);
-  }
 
 
 }

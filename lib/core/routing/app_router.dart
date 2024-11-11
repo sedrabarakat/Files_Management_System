@@ -15,11 +15,11 @@ class AppRouter {
       routes: [
         GoRoute(
           path: kLogin,
-          builder: (context, state) => const LoginScreen(),
+          builder: (context, state) => LoginScreen(),
         ),
         GoRoute(
           path: kSignUpScreen,
-          builder: (context, state) => const SignUpScreen(),
+          builder: (context, state) => SignUpScreen(),
         ),
       ]);
 }

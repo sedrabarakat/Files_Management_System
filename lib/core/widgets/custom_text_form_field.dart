@@ -81,9 +81,9 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       keyboardType: widget.keyboardType,
       obscureText: widget.obscureText,
       controller: widget.controller,
-      cursorColor: ColorsManager.gray,
+      cursorColor: ColorsManager.primary,
       style: TextStyle(
-        fontSize: 15.sp,
+        fontSize: 15.sp,color: ColorsManager.primary
       ),
       decoration: InputDecoration(
           helperMaxLines: 2,
@@ -114,11 +114,11 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
               icon: Icon(
                 widget.obscureText ? CupertinoIcons.eye_slash :Icons.remove_red_eye ,
                 color: !widget.obscureText
-                    ? ColorsManager.black
+                    ? ColorsManager.primary
                     : ColorsManager.primary,
               ))
               : null,
-          hintText: widget.hintText),
+          hintText: widget.hintText,),
     );
   }
 }

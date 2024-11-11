@@ -15,7 +15,7 @@ class CustomElevatedButton extends StatelessWidget {
         this.buttonColor,
         this.iconColor,
         this.elevation = 2.0,
-        this.borderRadius = 30,
+        this.borderRadius = 13,
         this.padding = const EdgeInsets.all(16.0),
         this.minimumSize,
         this.maximumSize,
@@ -37,7 +37,7 @@ class CustomElevatedButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        minimumSize: minimumSize ??  Size(250.w, 20.h),
+        minimumSize: minimumSize ??  Size(120.w, 60.h),
       //  maximumSize: maximumSize ??  Size(400.w, 20.h),
         backgroundColor: buttonColor ?? ColorsManager.primary,
         elevation: elevation,
@@ -55,14 +55,14 @@ class CustomElevatedButton extends StatelessWidget {
            SizedBox(width: 8.w),
           Text(
             label,
-            style: textStyle?? StyleManager.getMediumStyle(color: ColorsManager.primary),
+            style: textStyle?? StyleManager.getMediumStyle(color: ColorsManager.white),
           ),
         ],
       )
           : Text(
         label,
         style: textStyle?? StyleManager.getMediumStyle(
-         color: ColorsManager.primary
+         color: ColorsManager.white.withOpacity(.6)
         )
       ),
     );

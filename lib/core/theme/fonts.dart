@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 
 class FontManager {
   static const String fontFamily = 'Inter';
-  static const String gothicFont = 'CenturyGothic';
-  static const String poppinsFont = 'Poppins';
+
 }
 
 class FontWeightManager {

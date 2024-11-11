@@ -50,7 +50,7 @@ class StyleManager {
   static OutlineInputBorder defaultBorderFields() {
     return OutlineInputBorder(
         borderRadius: BorderRadius.circular(8.r),
-        borderSide: BorderSide(color: ColorsManager.greyMed.withOpacity(.6)));
+        borderSide: BorderSide(color: ColorsManager.primary.withOpacity(.6)));
   }
 
   static OutlineInputBorder withoutBorderFields() {

@@ -7,7 +7,7 @@ class ColorsManager {
 
   static final Color white= HexColor("#FFFFFF");
 
-
+  static const Color primary =  Color(0xFF041862);
   static const Color darkBlue =  Color(0xFF16263A);
   static const Color orange =  Color(0xFFFCD000);
   static const Color yellow =  Color(0xFFFCE700);
@@ -34,7 +34,6 @@ class ColorsManager {
   static const yellowLight2 =  Color(0xfff5de95);
   static Color lightGray2 = HexColor("#D9D9D9").withOpacity(.3);
 
-  static final Color primary= HexColor("#603BCF");
   static final Color darkGray= HexColor("#343434");
   static final Color lightGray= HexColor("#D9D9D9");
   static final beige =  HexColor("#F1EEE9");
@@ -45,19 +44,5 @@ class ColorsManager {
   static final rosy =  HexColor("#DD486E");
   static final lightOrange=HexColor("#FAD7A0");
 
-
-  static final colorList=[
-    beige,
-    turquoise,
-    purpleLight,
-    blueLight
-  ];
-
-  static final colorList2=[
-    lightOrange,
-    beige,
-    purpleLight,
-    turquoise,
-  ];
 
 }
