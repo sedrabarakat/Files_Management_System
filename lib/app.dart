@@ -28,9 +28,6 @@ class MyApp extends StatelessWidget {
                 theme: getApplicationTheme(),
                 debugShowCheckedModeBanner: false,
                 title: 'Main Project',
-                localizationsDelegates: context.localizationDelegates,
-                locale: context.locale,
-                supportedLocales: context.supportedLocales,
                 routerConfig: AppRouter.router,
               );
             },
