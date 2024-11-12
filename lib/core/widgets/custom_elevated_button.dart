@@ -62,7 +62,7 @@ class CustomElevatedButton extends StatelessWidget {
           : Text(
         label,
         style: textStyle?? StyleManager.getMediumStyle(
-         color: ColorsManager.white.withOpacity(.6)
+         color: ColorsManager.white
         )
       ),
     );
