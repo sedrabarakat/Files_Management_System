@@ -15,8 +15,8 @@ ThemeData getApplicationTheme() {
     disabledColor: ColorsManager.black,
 
     // cardView theme
-    cardTheme:  const CardTheme(
-      color: ColorsManager.whiteLight,
+    cardTheme:   CardTheme(
+      color: ColorsManager.white,
       elevation: AppSizeManager.s4,
       shadowColor: ColorsManager.black,
     ),
@@ -27,7 +27,7 @@ ThemeData getApplicationTheme() {
       color: ColorsManager.primary,
       elevation: AppSizeManager.s4,
       titleTextStyle: StyleManager.getRegularStyle(
-        color: ColorsManager.whiteLight,
+        color: ColorsManager.white,
         fontSize: FontSize.s16,
       ),
     ),
@@ -56,7 +56,7 @@ ThemeData getApplicationTheme() {
       style: ElevatedButton.styleFrom(
         backgroundColor: ColorsManager.primary,
         textStyle: StyleManager.getRegularStyle(
-          color: ColorsManager.whiteLight,
+          color: ColorsManager.white,
           fontSize: FontSize.s18.sp,
         ),
         shape: RoundedRectangleBorder(

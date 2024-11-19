@@ -64,7 +64,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
           },
           decoration: InputDecoration(
               filled: true,
-              fillColor: ColorsManager.labelTextFormField,
+              fillColor: ColorsManager.white,
               border: StyleManager.withoutBorderFields(),
               suffixIcon: Icon(widget.suffixIcon),
               prefixIcon :Icon(widget.prefixIcon,

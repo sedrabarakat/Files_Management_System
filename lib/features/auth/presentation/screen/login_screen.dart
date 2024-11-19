@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:internet_apps/core/routing/app_router.dart';
+import 'package:internet_apps/core/routing/web_router.dart';
 import 'package:internet_apps/core/theme/colors.dart';
 import 'package:internet_apps/core/utils/box_decoration_manager.dart';
 import 'package:internet_apps/core/utils/style_manager.dart';
@@ -78,7 +78,7 @@ class LoginScreen extends StatelessWidget{
                             children: [
                               Text("Don\'t Have an Account ?"),
                               TextButton(onPressed: (){
-                                GoRouter.of(context).push(AppRouter.kSignUpScreen);
+                                GoRouter.of(context).push(WebRouter.kSignUpScreen);
                               }, child:  Text("Sign Up!"),)
                             ],
                           )

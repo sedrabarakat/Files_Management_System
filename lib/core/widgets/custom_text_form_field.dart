@@ -25,8 +25,8 @@ class CustomTextFormField extends StatefulWidget {
         this.readOnly = false,
         this.maxLine = 1,
         this.minLine = 1,
-        this.fillColor = ColorsManager.labelTextFormField,
-        this.textFieldHintColor = ColorsManager.greyMed,
+        this.fillColor = CupertinoColors.white,
+        this.textFieldHintColor = ColorsManager.gray,
         this.helperText,
         this.filled=false,
         this.inputBorder,this.suffixIconData});
