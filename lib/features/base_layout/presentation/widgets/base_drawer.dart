@@ -9,7 +9,7 @@ Widget baseDrawer({required StatefulNavigationShell navigationShell}) {
   return Drawer(
     elevation: 20,
     shadowColor: ColorsManager.primary,
-    shape: RoundedRectangleBorder(
+    shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.zero,
     ),
     backgroundColor: ColorsManager.white,
@@ -25,6 +25,7 @@ Widget baseDrawer({required StatefulNavigationShell navigationShell}) {
           navigationShell: navigationShell,
         ),
         drawerCell(
+          
           spIndex: 1,
           title: "Groups",
           icon: CupertinoIcons.group,

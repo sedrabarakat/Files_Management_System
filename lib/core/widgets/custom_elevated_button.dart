@@ -5,21 +5,20 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/colors.dart';
 import '../utils/style_manager.dart';
 
-
 class CustomElevatedButton extends StatelessWidget {
   const CustomElevatedButton(
       {super.key,
-        required this.onPressed,
-        required this.label,
-        this.icon,
-        this.buttonColor,
-        this.iconColor,
-        this.elevation = 2.0,
-        this.borderRadius = 13,
-        this.padding = const EdgeInsets.all(16.0),
-        this.minimumSize,
-        this.maximumSize,
-        this.textStyle});
+      required this.onPressed,
+      required this.label,
+      this.icon,
+      this.buttonColor,
+      this.iconColor,
+      this.elevation = 2.0,
+      this.borderRadius = 13,
+      this.padding = const EdgeInsets.all(16.0),
+      this.minimumSize,
+      this.maximumSize,
+      this.textStyle});
 
   final VoidCallback onPressed;
   final String label;
@@ -30,15 +29,15 @@ class CustomElevatedButton extends StatelessWidget {
   final double elevation;
   final double borderRadius;
   final EdgeInsetsGeometry padding;
-  final Size ? minimumSize;
-  final Size ?maximumSize;
+  final Size? minimumSize;
+  final Size? maximumSize;
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        minimumSize: minimumSize ??  Size(120.w, 60.h),
-      //  maximumSize: maximumSize ??  Size(400.w, 20.h),
+        minimumSize: minimumSize ?? Size(120.w, 60.h),
+        //  maximumSize: maximumSize ??  Size(400.w, 20.h),
         backgroundColor: buttonColor ?? ColorsManager.primary,
         elevation: elevation,
         shape: RoundedRectangleBorder(
@@ -49,22 +48,20 @@ class CustomElevatedButton extends StatelessWidget {
       onPressed: onPressed,
       child: icon != null
           ? Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: iconColor ?? Colors.white),
-           SizedBox(width: 8.w),
-          Text(
-            label,
-            style: textStyle?? StyleManager.getMediumStyle(color: ColorsManager.white),
-          ),
-        ],
-      )
-          : Text(
-        label,
-        style: textStyle?? StyleManager.getMediumStyle(
-         color: ColorsManager.white
-        )
-      ),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, color: iconColor ?? Colors.white),
+                SizedBox(width: 8.w),
+                Text(
+                  label,
+                  style: textStyle ??
+                      StyleManager.getMediumStyle(color: ColorsManager.white),
+                ),
+              ],
+            )
+          : Text(label,
+              style: textStyle ??
+                  StyleManager.getMediumStyle(color: ColorsManager.white)),
     );
   }
 }
