@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 class FontManager {
   static const String fontFamily = 'Inter';
+  static const String lobsterFamily = 'Lobster';
 
 }
 

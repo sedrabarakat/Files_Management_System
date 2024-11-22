@@ -7,9 +7,10 @@ import '../theme/fonts.dart';
 
 class StyleManager {
   static TextStyle _getTextStyle(
-      double fontSize, FontWeight fontWeight, Color color) {
+      {required double fontSize,required FontWeight fontWeight,required Color color,
+        String ? fontFamily}) {
     return TextStyle(
-      fontFamily: FontManager.fontFamily,
+      fontFamily: fontFamily ?? FontManager.fontFamily,
       color: color,
       fontSize: fontSize,
       fontWeight: fontWeight,
@@ -19,33 +20,41 @@ class StyleManager {
 // regular style
   static TextStyle getRegularStyle(
       {double fontSize = FontSize.s12, required Color color}) {
-    return _getTextStyle(fontSize, FontWeightManager.regular, color);
+    return _getTextStyle(fontSize: fontSize,fontWeight:
+    FontWeightManager.regular, color: color);
   }
 
 // light style
   static TextStyle getLightStyle(
       {double fontSize = FontSize.s12, required Color color}) {
-    return _getTextStyle(fontSize, FontWeightManager.light, color);
+    return _getTextStyle(fontSize: fontSize,fontWeight: FontWeightManager.light,color:  color);
   }
 
 // medium style
   static TextStyle getMediumStyle(
       {double fontSize = FontSize.s12, required Color color}) {
-    return _getTextStyle(fontSize, FontWeightManager.medium, color);
+    return _getTextStyle(fontSize:fontSize, fontWeight :FontWeightManager.medium, color:  color);
   }
 
 // bold style
   static TextStyle getBoldStyle(
       {double fontSize = FontSize.s12, required Color color}) {
-    return _getTextStyle(fontSize, FontWeightManager.bold, color);
+    return _getTextStyle(fontSize: fontSize, fontWeight :FontWeightManager.bold, color:  color);
   }
 
 // semibold style
   static TextStyle getSemiBoldStyle(
       {double fontSize = FontSize.s12, required Color color}) {
-    return _getTextStyle(fontSize, FontWeightManager.semiBold, color);
+    return _getTextStyle(fontSize: fontSize, fontWeight :FontWeightManager.semiBold, color:  color);
   }
 
+  static TextStyle mediumLobsterStyle(){
+    return _getTextStyle(
+        fontSize: 17.sp,
+        fontWeight: FontWeight.w500,
+        color:ColorsManager.white,
+        fontFamily : FontManager.lobsterFamily);
+  }
   //>>>>>>>>>borders<<<<<<<<<<<
   static OutlineInputBorder defaultBorderFields() {
     return OutlineInputBorder(
