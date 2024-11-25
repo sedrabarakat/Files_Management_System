@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 class FontManager {
   static const String fontFamily = 'Inter';
   static const String lobsterFamily = 'Lobster';
+  static const String poppinsFamily='Poppins';
 
 }
 
 class FontWeightManager {
+  static const FontWeight thin = FontWeight.w100;
   static const FontWeight light = FontWeight.w300;
   static const FontWeight regular = FontWeight.w400;
   static const FontWeight medium = FontWeight.w500;

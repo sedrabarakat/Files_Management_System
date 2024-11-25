@@ -1,0 +1,26 @@
+{
+    "welcome_back": "Welcome Back",
+
+    "email_address": "Email Address",
+    "email": "Email",
+    "email_is_required": "Email is required",
+    "password": "Password",
+    "password_is_required": "Password is required",
+
+    "sign_in": "Sign In",
+    "login": "Login",
+
+    "don't_have_an account?": "Don't have an account?",
+
+
+    "user_name": "User Name",
+    "username_is_required": "Username is required",
+    "please_enter_your_email": "Please enter your email",
+    "please_enter_a_valid_email": "Please enter a valid email",
+    "please_enter_a_password": "Please enter a password",
+    "password_must_be_at_least": "Password must be at least {} characters long",
+    "password_must_contain_at_least_one_digit": "Password must contain at least one digit",
+    "tap_your_email_address_here": "Tap your email address here",
+    "tap_your_password_here": "Tap your password here"
+
+}

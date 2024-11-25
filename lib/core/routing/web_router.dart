@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:internet_apps/features/auth/presentation/screen/login_screen.dart';
 import 'package:internet_apps/features/groupes/presentation/screen/group_list_screen.dart';
 import 'package:internet_apps/features/home/presentation/screen/home_screen.dart';
+import 'package:internet_apps/features/reports/presentation/screen/reports_list_screen.dart';
 import '../../features/auth/presentation/screen/sign_up_screen.dart';
 import '../../features/base_layout/presentation/screen/base_layout.dart';
 import '../../features/files/presentation/screen/files_list_screen.dart';
+import '../data/data_sources/local.dart';
 
 class WebRouter {
   static const kLogin = '/login_screen';
@@ -14,12 +16,12 @@ class WebRouter {
   static const kHomeScreen='/home_screen';
   static const kGroupListScreen='/Groups';
   static const kFilesListScreen='/Files';
+  static const kReportsListScreen='/Reports';
 
   static final router = GoRouter(
-      /* initialLocation: (HiveService.Auth_Box!.get('token') != null)
-          ? kHome
-          : kLogin,*/
-      initialLocation: kHomeScreen,
+       initialLocation: (HiveService.Auth_Box!.get('token') != null)
+          ? kHomeScreen
+          : kLogin,
       routes: [
         GoRoute(
           path: kLogin,
@@ -66,7 +68,18 @@ class WebRouter {
                     )
                   ]
                 ),
-              ])
+              ]),
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: kReportsListScreen,
+                    name: kReportsListScreen,
+                    builder: (context, state) {
+                      return const ReportsListScreen();
+                    },
+                  ),
+                ],
+              ),
             ])
       ]);
 }

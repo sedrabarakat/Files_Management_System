@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import '../theme/colors.dart';
 import '../theme/fonts.dart';
 
@@ -48,23 +48,64 @@ class StyleManager {
     return _getTextStyle(fontSize: fontSize, fontWeight :FontWeightManager.semiBold, color:  color);
   }
 
-  static TextStyle mediumLobsterStyle(){
+  static TextStyle mediumLobsterStyle({
+    required BuildContext context,
+    double ? fontSize,
+    Color ? color
+}){
     return _getTextStyle(
-        fontSize: 17.sp,
+        fontSize: DimensionsHelper.fontSize(context,fontSize ?? 2.5),
         fontWeight: FontWeight.w500,
-        color:ColorsManager.white,
+        color: color ?? ColorsManager.white,
         fontFamily : FontManager.lobsterFamily);
+  }
+
+
+  static TextStyle boldPoppinsStyle(
+      { required BuildContext context,Color color = Colors.white, double ? fontSize }) {
+    return TextStyle(
+        color: color,
+        fontSize: DimensionsHelper.fontSize(context,fontSize ?? 2.2),
+        fontWeight: FontWeightManager.bold,
+        fontFamily: FontManager.poppinsFamily);
+  }
+
+  static TextStyle mediumPoppinsStyle(
+      { required BuildContext context,Color color = Colors.white, double ? fontSize,FontWeight ? fontWeight}) {
+    return TextStyle(
+        color: color,
+        fontSize:  DimensionsHelper.fontSize(context,fontSize ?? 1.8),
+        fontWeight: fontWeight ?? FontWeightManager.medium,
+        fontFamily: FontManager.poppinsFamily);
+  }
+
+  static TextStyle regularPoppinsStyle(
+      { required BuildContext context,Color color = Colors.white, double ? fontSize,FontWeight ? fontWeight}) {
+    return TextStyle(
+        color: color,
+        fontSize:  DimensionsHelper.fontSize(context,fontSize ?? 1.6),
+        fontWeight: fontWeight ?? FontWeightManager.regular,
+        fontFamily: FontManager.poppinsFamily);
+  }
+
+  static TextStyle thinPoppinsStyle(
+      { required BuildContext context,Color  ? color, double ? fontSize}) {
+    return TextStyle(
+        color: color ?? ColorsManager.white,
+        fontSize:  DimensionsHelper.fontSize(context,fontSize ?? 1),
+        fontWeight: FontWeightManager.thin,
+        fontFamily: FontManager.poppinsFamily);
   }
   //>>>>>>>>>borders<<<<<<<<<<<
   static OutlineInputBorder defaultBorderFields() {
     return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8.r),
+        borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(color: ColorsManager.primary.withOpacity(.6)));
   }
 
   static OutlineInputBorder withoutBorderFields() {
     return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20.r), borderSide: BorderSide.none);
+        borderRadius: BorderRadius.circular(20), borderSide: BorderSide.none);
   }
 
 }

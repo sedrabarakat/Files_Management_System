@@ -98,5 +98,20 @@ class DioHelper {
     print('Access token removed');
   }
 
+  static void setLanguage({
+   required String lang
+}){
+    _dio.options.headers["Accept-Language"]=lang;
+  }
+
+  static void setBytesResponseType(){
+    _dio.options.responseType =ResponseType.bytes;
+    _dio.options.connectTimeout = const Duration(seconds: 60);
+  }
+  static void setPlainResponseType(){
+    _dio.options.responseType =ResponseType.plain;
+    _dio.options.connectTimeout = const Duration(seconds: 10);
+  }
+
   Dio get dio => _dio;
 }

@@ -1,8 +1,6 @@
 // ignore_for_file: must_be_immutable
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../theme/colors.dart';
 import '../../utils/style_manager.dart';
 
@@ -16,7 +14,7 @@ class CustomText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: style ?? StyleManager.getBoldStyle(color: ColorsManager.black, fontSize: 30.sp),
+      style: style ?? StyleManager.getBoldStyle(color: ColorsManager.black, fontSize: 30),
       maxLines: maxLines,
       overflow: TextOverflow.ellipsis,
     );

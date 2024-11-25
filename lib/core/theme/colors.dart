@@ -9,12 +9,17 @@ class ColorsManager {
 
   static const Color white= Color(0xfffcfcfd);
   static const gray =   Color(0xff808085);
-  static const Color black =  Color(0xFF101010);
+  static const Color black =  Color(0xFF02050A);
 
 
-  static const Color primary =  Color(0xff566ae1);
+ // static const Color primary =  Color(0xff566ae1);
+  static const Color primary = Color.fromARGB(255, 74, 0, 183);
+ // static const Color primary = Color(0xff5407a6);
+  static const Color accentLight = Color(0xFF4376AB);
 
-  static const Color red =  Color(0xFFFA1737);
+
+  static const Color red =  Color(0xFFC5112B);
+  static const Color yellow =  Color(0xFFFDC52F);
 
 
 

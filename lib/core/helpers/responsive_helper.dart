@@ -6,9 +6,9 @@ class ResponsiveHelper {
       MediaQuery.of(context).size.width < 768;
 
   static bool isTablet(BuildContext context) =>
-      MediaQuery.of(context).size.width < 992 &&
+      MediaQuery.of(context).size.width < 1092 &&
       MediaQuery.of(context).size.width >= 768;
 
   static bool isDesktop(BuildContext context) =>
-      MediaQuery.of(context).size.width >= 992;
+      MediaQuery.of(context).size.width >= 1092;
 }

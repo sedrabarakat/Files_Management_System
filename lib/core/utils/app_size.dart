@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 
 class AppSizes {
-  static final double _verticalPadding = 20.h;
-  static final double _horizontalPadding = 16.w;
+  static const double _verticalPadding = 20;
+  static const double _horizontalPadding = 16;
 
-  static EdgeInsets get pagePadding => EdgeInsets.symmetric(
+  static EdgeInsets get pagePadding => const EdgeInsets.symmetric(
         vertical: _verticalPadding,
         horizontal: _horizontalPadding,
       );
@@ -21,8 +21,8 @@ class AppSizes {
   static const double dialogRadius = 16;
   static const double verificationRadius = 16;
 
-  static final double productServiceCardWidth = 396.w;
-  static final double productServiceCardHeight = 131.h;
+  static const double productServiceCardWidth = 396;
+  static const double productServiceCardHeight = 131;
 
   static const double borderWidth2 = 2;
   static const double borderWidth1 = 1;

@@ -1,0 +1,25 @@
+{
+    "welcome_back": "أهلا بك مجدداََ",
+
+    "email_address": "البريد الالكتروني",
+    "email": "البريد الالكتروني",
+    "email_is_required": "يرجي ادخال الإيميل",
+    "password": "كلمة السر",
+    "password_is_required": "يرجى إدخال كلمة السر",
+
+    "sign_in": "تسجيل الدخول",
+    "login": "تسجيل الدخول",
+
+    "don't_have_an account?": "ليس لديك حساب؟",
+
+    "user_name": "الاسم",
+    "username_is_required": "يرجى إدخال الاسم",
+    "please_enter_your_email": "أدخل بريدك الإلكتروني رجاءََ",
+    "please_enter_a_valid_email": "أدخل بريد الكتروني صالح",
+    "please_enter_a_password": "أدخل كلمة السر رجاءََ",
+    "password_must_be_at_least": "يجب أن يكون طول كلمة السر {} على الأقل",
+    "password_must_contain_at_least_one_digit": "يجب أن تحوي كلمة السر رقم واحد على الأقل",
+    "tap_your_email_address_here": "أدخل البريد الإلكتروني هنا",
+    "tap_your_password_here": "أدخل كلمة السر"
+
+}

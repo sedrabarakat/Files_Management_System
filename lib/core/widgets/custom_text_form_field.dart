@@ -2,7 +2,6 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/colors.dart';
 import '../utils/app_size.dart';
 import '../utils/style_manager.dart';
@@ -83,7 +82,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       controller: widget.controller,
       cursorColor: ColorsManager.primary,
       style: TextStyle(
-        fontSize: 15.sp,color: ColorsManager.primary
+        fontSize: 15,color: ColorsManager.primary
       ),
       decoration: InputDecoration(
           helperMaxLines: 2,
@@ -95,7 +94,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           focusedBorder:  widget.inputBorder?? StyleManager.defaultBorderFields(),
           filled: widget.filled,
           fillColor: widget.fillColor,
-          hintStyle: TextStyle(fontSize: 15.sp, color: widget.textFieldHintColor),
+          hintStyle: TextStyle(fontSize: 15, color: widget.textFieldHintColor),
           prefixIcon: widget.prefixIconData == null
               ? null
               : Icon(

@@ -3,12 +3,13 @@ import 'package:easy_localization/easy_localization.dart';
 class DateHelper{
 
   static String dateFormatYYMMDD({
-    DateTime  ? pickedDate
+    String ? pickedDate
 }){
     if(pickedDate!=null){
-      String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
+      DateTime dateTime=DateTime.parse(pickedDate);
+      String formattedDate = DateFormat('yyyy-MM-dd').format(dateTime);
       return formattedDate;
     }
-   return pickedDate.toString();
+     return pickedDate.toString();
     }
 }

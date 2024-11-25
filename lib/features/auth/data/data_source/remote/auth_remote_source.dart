@@ -1,15 +1,16 @@
+import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/network/services/api_service.dart';
 import '../../../../../core/domain/api/api_config.dart';
 import '../../models/api_response.dart';
 
 abstract class AuthRemoteSource{
 
-  Future<ApiResponse>login({
+  Future<BaseModel>login({
     required String email,
     required String password,
 });
 
-  Future<ApiResponse>signUp({
+  Future<BaseModel>signUp({
     required String email,
     required String password,
     required String firstName,
@@ -24,17 +25,18 @@ class AuthRemoteSourceImpl extends AuthRemoteSource{
   AuthRemoteSourceImpl(this.apiServices);
 
   @override
-  Future<ApiResponse> login({required String email, required String password}) async{
+  Future<BaseModel> login({required String email, required String password}) async{
     final response= await apiServices.post(ApiConfig.login,
     body: {
       "email":email,
       "password":password
     });
-    return ApiResponse.fomJson(response);
+    return BaseModel(data: response['data'],result: response['success'],
+    msg: response['message']);
   }
 
   @override
-  Future<ApiResponse> signUp({required String email, required String password, required String firstName, required String lastName, required String phoneNumber})
+  Future<BaseModel> signUp({required String email, required String password, required String firstName, required String lastName, required String phoneNumber})
   async{
     final response= await apiServices.post(ApiConfig.register,
         body: {
@@ -45,7 +47,8 @@ class AuthRemoteSourceImpl extends AuthRemoteSource{
           "phone_number":phoneNumber,
           "role_id":1,
         });
-    return ApiResponse.fomJson(response);
+    return BaseModel(data: response['data'],result: response['success'],
+        msg: response['message']);
   }
 
   }

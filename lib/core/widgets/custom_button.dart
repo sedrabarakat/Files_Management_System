@@ -1,7 +1,6 @@
 // ignore_for_file: must_be_immutable
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/colors.dart';
 import '../utils/style_manager.dart';
 import 'custom_text/custom_text.dart';
@@ -28,17 +27,17 @@ class CustomButton extends StatelessWidget {
       },
       child: Container(
         alignment: Alignment.center,
-        height: height ?? 70.h,
+        height: height ?? 70,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
           color: ColorsManager.primary,
-          borderRadius: BorderRadius.circular(30.r),
+          borderRadius: BorderRadius.circular(30),
         ),
         child: CustomText(
           title: title,
           style: StyleManager.getSemiBoldStyle(
             color: Colors.white,
-            fontSize: 20.sp,
+            fontSize: 20,
           ),
         ),
       ),

@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../theme/colors.dart';
 import '../utils/style_manager.dart';
 
@@ -47,7 +45,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
                 fontSize: 14, color: ColorsManager.gray
             )
         ),
-        SizedBox(height: 10.h,),
+        SizedBox(height: 10,),
         DropdownButtonFormField(
           padding: EdgeInsets.zero,
           isDense: false,

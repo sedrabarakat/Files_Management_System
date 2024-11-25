@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import '../theme/colors.dart';
 import '../utils/style_manager.dart';
 
@@ -37,7 +36,9 @@ class CustomElevatedButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        minimumSize: minimumSize ??  Size(120.w, 60.h),
+        minimumSize: minimumSize ?? Size(
+            DimensionsHelper.widthPercentage(context, 20),
+            DimensionsHelper.heightPercentage(context, 5.5)),
       //  maximumSize: maximumSize ??  Size(400.w, 20.h),
         backgroundColor: buttonColor ?? ColorsManager.primary,
         elevation: elevation,
@@ -52,7 +53,7 @@ class CustomElevatedButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, color: iconColor ?? Colors.white),
-           SizedBox(width: 8.w),
+           SizedBox(width: 8),
           Text(
             label,
             style: textStyle?? StyleManager.getMediumStyle(color: ColorsManager.white),
@@ -61,8 +62,8 @@ class CustomElevatedButton extends StatelessWidget {
       )
           : Text(
         label,
-        style: textStyle?? StyleManager.getMediumStyle(
-         color: ColorsManager.white
+        style: textStyle?? StyleManager.mediumPoppinsStyle(
+         color: ColorsManager.white,context: context
         )
       ),
     );

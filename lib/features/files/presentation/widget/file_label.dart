@@ -1,0 +1,173 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:internet_apps/core/helpers/dimensions_helper.dart';
+import 'package:internet_apps/core/utils/box_decoration_manager.dart';
+import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_event.dart';
+import '../../../../core/helpers/responsive_helper.dart';
+import '../../../../core/theme/colors.dart';
+import '../../../../core/utils/style_manager.dart';
+import '../../../../core/widgets/custom_divider.dart';
+import '../../data/model/file_model.dart';
+import '../bloc/files_bloc/bloc.dart';
+
+Widget fileLabel({required BuildContext context}) {
+  FilesBloc bloc=FilesBloc.get(context);
+  return Container(
+    padding: EdgeInsets.symmetric(
+      vertical:   DimensionsHelper.heightPercentage(context, 6),
+      horizontal: DimensionsHelper.widthPercentage(context, 2),
+    ),
+    height: DimensionsHelper.heightPercentage(context, 100),
+    width: (ResponsiveHelper.isDesktop(context)) ?
+        DimensionsHelper.widthPercentage(context, 23)
+      : DimensionsHelper.widthPercentage(context, 50),
+    decoration: BoxDecorationManager.shadow(),
+    child: Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Icon(
+              CupertinoIcons.folder_fill,
+              color: ColorsManager.yellow,
+              size: DimensionsHelper.radius(context, 5),
+            ),
+            Text(
+              "  File Versions",
+              style: StyleManager.boldPoppinsStyle(
+                context: context,
+                color: ColorsManager.black,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+            const Expanded(child: SizedBox()),
+            Tooltip(
+              message: "Upload File",
+              child:IconButton(
+                  onPressed: () {
+                    bloc.pickFile().then((val){
+                    //  bloc.add(CreateFileEvent(groupId: bloc.fileVersions[0].groupId!));
+                    });
+                  },
+                  icon: const Icon(
+                    Icons.upload,
+                    color: ColorsManager.black,
+                  )),
+            ),
+            Tooltip(
+              message: "Close File",
+              child:IconButton(
+                  onPressed: () {
+                    bloc.closeFile();
+                  },
+                  icon: const Icon(
+                    Icons.close,
+                    color: ColorsManager.black,
+                  )),
+            )
+          ],
+        ),
+        SizedBox(height: DimensionsHelper.heightPercentage(context, 6)),
+        Expanded(child:
+        ListView.separated(
+            itemBuilder: (context,index)=>fileLabelCell(context: context,file: bloc.fileVersions[index]),
+            separatorBuilder: (context,index)=>customDivider(context:context,
+            ),
+            itemCount: bloc.fileVersions.length))
+      ],
+    )
+  );
+}
+
+Widget fileLabelCell({required BuildContext context,required FileModel file}){
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "${file.name}",
+            style: StyleManager.boldPoppinsStyle(
+              context: context,
+              color: ColorsManager.black,
+            ),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          ),
+          const Expanded(child: SizedBox()),
+          Tooltip(
+            message: "Download File",
+            child: IconButton(
+                onPressed: () {
+                  FilesBloc.get(context).add(DownloadFileEvent(fileId: file.id!, fileVer: file.version!,fileName: file.name!));
+                },
+                icon: const Icon(
+                  CupertinoIcons.cloud_download,
+                  color: ColorsManager.primary,
+                )),
+          ),
+          Tooltip(
+            message: "Delete File Version",
+            child: IconButton(
+                onPressed: () {
+                  FilesBloc.get(context).add(DeleteFileEvent(fileId: file.id!, fileVer: file.version!));
+                },
+                icon: const Icon(
+                  CupertinoIcons.delete,
+                  color: ColorsManager.red,
+                )),
+          ),
+        ],
+      ),
+      SizedBox(height:DimensionsHelper.heightPercentage(context, 3),),
+      labelInformation(title: "Version", data: "${file.version}", context: context),
+      labelInformation(title: "Status", data: "${file.status}", context: context),
+      labelInformation(title: "Created", data: "${file.createdAtFormatted}", context: context),
+      labelInformation(title: "Updated", data: "${file.updatedAtFormatted}", context: context),
+      Text("Path" ,style: StyleManager.regularPoppinsStyle(
+          color: ColorsManager.black,context: context
+      ),),
+      Text("${file.path}" ,style: StyleManager.mediumPoppinsStyle(
+          context: context,
+          color: ColorsManager.gray
+      ),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
+    ],
+  );
+}
+
+
+Widget labelInformation({
+  required String title,
+  required String data,
+  required BuildContext context
+}){
+  return Padding(
+    padding: EdgeInsets.only(
+        bottom:DimensionsHelper.heightPercentage(context, 2)),
+    child: Row(
+      children: [
+        Text("$title : " ,style: StyleManager.regularPoppinsStyle(
+          color: ColorsManager.black,
+          context: context
+        ),),
+        Expanded(child: SizedBox()),
+        Text("$data" ,style: StyleManager.mediumPoppinsStyle(
+            context: context,
+          color: ColorsManager.gray
+        ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        )
+      ],
+    ),
+  );
+}
+
+
+
