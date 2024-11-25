@@ -22,6 +22,13 @@ class ValidatorManager {
     }
     return null;
   }
+  
+  String? validateDescription(String value) {
+    if (value.isEmpty) {
+      return 'Please enter your Description';
+    }
+    return null;
+  }
 
   String? validateAddress(String value) {
     if (value.isEmpty) {

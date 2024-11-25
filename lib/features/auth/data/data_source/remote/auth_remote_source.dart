@@ -1,7 +1,6 @@
 import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/network/services/api_service.dart';
 import '../../../../../core/domain/api/api_config.dart';
-import '../../models/api_response.dart';
 
 abstract class AuthRemoteSource{
 

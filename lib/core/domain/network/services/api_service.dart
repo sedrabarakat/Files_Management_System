@@ -5,6 +5,7 @@ abstract class ApiServices {
     String path, {
     Map<String, dynamic>? queryParams,
     Map<String, dynamic>? body,
+    Options? options
   });
 
   Future post(
@@ -12,6 +13,7 @@ abstract class ApiServices {
     Map<String, dynamic>? queryParams,
     Map<String, dynamic>? body,
     FormData? formData,
+    Options? options
   });
 
   Future put(

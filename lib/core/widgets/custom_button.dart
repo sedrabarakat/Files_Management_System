@@ -10,11 +10,13 @@ class CustomButton extends StatelessWidget {
   CustomButton({
     super.key,
     this.height,
+    this.width,
     required this.onPress,
     required this.title,
   });
 
   double? height;
+  double? width;
   final VoidCallback onPress;
   final String title;
 
@@ -37,7 +39,7 @@ class CustomButton extends StatelessWidget {
           title: title,
           style: StyleManager.getSemiBoldStyle(
             color: Colors.white,
-            fontSize: 20,
+            fontSize: 20
           ),
         ),
       ),

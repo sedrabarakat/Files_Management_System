@@ -6,7 +6,6 @@ import '../theme/colors.dart';
 import '../utils/app_size.dart';
 import '../utils/style_manager.dart';
 
-
 class CustomTextFormField extends StatefulWidget {
   CustomTextFormField(
       {super.key,
@@ -49,7 +48,7 @@ class CustomTextFormField extends StatefulWidget {
   final Color? fillColor;
   final Color? textFieldHintColor;
   final bool? filled;
-  final OutlineInputBorder ? inputBorder;
+  final OutlineInputBorder? inputBorder;
 
   @override
   State<CustomTextFormField> createState() => _CustomTextFormFieldState();

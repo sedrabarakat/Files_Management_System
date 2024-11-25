@@ -1,8 +1,12 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_apps/core/theme/colors.dart';
 import 'package:internet_apps/core/utils/style_manager.dart';
+
+import '../../../../core/helpers/dimensions_helper.dart';
+import '../../../../core/utils/asset_manager.dart';
 
 Widget baseDrawer({required StatefulNavigationShell navigationShell,
 required BuildContext context}) {
@@ -33,6 +37,13 @@ required BuildContext context}) {
         drawerCell(
           context: context,
           spIndex: 2,
+          title: "files".tr(),
+          icon: CupertinoIcons.folder_fill,
+          navigationShell: navigationShell,
+        ),
+        drawerCell(
+          context: context,
+          spIndex: 3,
           title: "reports".tr(),
           icon: Icons.file_copy_rounded,
           navigationShell: navigationShell,

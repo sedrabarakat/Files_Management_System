@@ -89,14 +89,14 @@ Widget barMenu({
             context.setLocale(const Locale('en'));
             DioHelper.setLanguage(lang: "Eng");
           },
-          child: Text("english".tr()),
+          child: Text("english".tr(),style: StyleManager.regularPoppinsStyle(context: context,color: Colors.black)),
         ),
         PopupMenuItem(
           onTap: (){
             context.setLocale(const Locale('ar'));
             DioHelper.setLanguage(lang: "ar");
           },
-          child: Text("arabic".tr()),
+          child: Text("arabic".tr(),style: StyleManager.regularPoppinsStyle(context: context,color: Colors.black)),
         ),
         PopupMenuItem(
           enabled: false,
@@ -119,7 +119,7 @@ Widget barMenu({
             children: [
               Icon(Icons.logout,color: ColorsManager.black,),
               SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
-              Text("logout".tr()),
+              Text("logout".tr(),style: StyleManager.mediumLobsterStyle(context: context,color: Colors.black),),
             ],
           )
         ),

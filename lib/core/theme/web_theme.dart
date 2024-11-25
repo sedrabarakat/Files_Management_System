@@ -19,7 +19,7 @@ class WebTheme {
         colorScheme: ColorScheme.light(
           primary:  ColorsManager.primary,
           secondary: Colors.black,
-          tertiary: ColorsManager.second,
+          tertiary: ColorsManager.secondary,
           onPrimary: Colors.white,
           onSecondary: Colors.white,
         ),
@@ -86,7 +86,7 @@ class WebTheme {
       colorScheme: ColorScheme.dark(
         primary:   ColorsManager.black,
         secondary: ColorsManager.black,
-        tertiary: ColorsManager.second,
+        tertiary: ColorsManager.secondary,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
       ),
