@@ -1,12 +1,8 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import 'package:internet_apps/core/theme/colors.dart';
-import 'package:internet_apps/core/utils/asset_manager.dart';
 import 'package:internet_apps/core/utils/style_manager.dart';
-import 'package:internet_apps/core/widgets/custom_elevated_button.dart';
 
 Widget baseDrawer({required StatefulNavigationShell navigationShell,
 required BuildContext context}) {

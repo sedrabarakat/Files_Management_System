@@ -1,4 +1,3 @@
-import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +7,7 @@ import 'core/locator/locator.dart';
 import 'core/routing/web_router.dart';
 import 'core/theme/web_theme.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

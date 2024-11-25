@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_apps/features/auth/presentation/screen/login_screen.dart';
+import 'package:internet_apps/features/groupes/presentation/screen/group_info_screen.dart';
 import 'package:internet_apps/features/groupes/presentation/screen/group_list_screen.dart';
 import 'package:internet_apps/features/home/presentation/screen/home_screen.dart';
 import 'package:internet_apps/features/reports/presentation/screen/reports_list_screen.dart';
@@ -17,6 +18,10 @@ class WebRouter {
   static const kGroupListScreen='/Groups';
   static const kFilesListScreen='/Files';
   static const kReportsListScreen='/Reports';
+  static const kGroupListScreen='/group_list_screen';
+    static const groupInfo = '/group_info_screen';
+
+
 
   static final router = GoRouter(
        initialLocation: (HiveService.Auth_Box!.get('token') != null)
@@ -30,6 +35,10 @@ class WebRouter {
         GoRoute(
           path: kSignUpScreen,
           builder: (context, state) => SignUpScreen(),
+        ),
+          GoRoute(
+          path: groupInfo,
+          builder: (context, state) => const GroupInfoScreen(),
         ),
         StatefulShellRoute.indexedStack(
             builder: (BuildContext context, GoRouterState state,
