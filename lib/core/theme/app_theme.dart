@@ -15,7 +15,7 @@ ThemeData getApplicationTheme() {
     disabledColor: ColorsManager.black,
 
     // cardView theme
-    cardTheme:   CardTheme(
+    cardTheme:   const CardTheme(
       color: ColorsManager.white,
       elevation: AppSizeManager.s4,
       shadowColor: ColorsManager.black,
@@ -34,7 +34,7 @@ ThemeData getApplicationTheme() {
 
 
     // button theme
-    buttonTheme:  ButtonThemeData(
+    buttonTheme:  const ButtonThemeData(
       hoverColor: ColorsManager.primary,
       focusColor: ColorsManager.primary,
       splashColor: ColorsManager.primary,
@@ -78,7 +78,7 @@ ThemeData getApplicationTheme() {
       StyleManager.getRegularStyle(color: ColorsManager.red, fontSize: FontSize.s14),
 
       // enable border style
-      enabledBorder:  OutlineInputBorder(
+      enabledBorder:  const OutlineInputBorder(
           borderSide:
           BorderSide(color: ColorsManager.primary, width: AppSizeManager.s1_5),
           borderRadius: BorderRadius.all(Radius.circular(AppSizeManager.s8))),
@@ -95,7 +95,7 @@ ThemeData getApplicationTheme() {
           borderRadius: BorderRadius.all(Radius.circular(AppSizeManager.s8))),
 
       // focus error border
-      focusedErrorBorder:  OutlineInputBorder(
+      focusedErrorBorder:  const OutlineInputBorder(
           borderSide:
           BorderSide(color: ColorsManager.primary, width: AppSizeManager.s1_5),
           borderRadius: BorderRadius.all(Radius.circular(AppSizeManager.s8))),

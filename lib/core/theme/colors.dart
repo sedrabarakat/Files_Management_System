@@ -8,7 +8,7 @@ class ColorsManager {
   static const gray = Color(0xff808085);
   static const Color black = Color(0xFF101010);
 
-  static const Color primary = Color.fromARGB(255, 105, 13, 117);
+  static const Color primary = Color.fromARGB(255, 93, 9, 148);
 static const Color secondary =  Color.fromARGB(255, 208, 172, 212);
 
   static const Color red = Color(0xFFFA1737);

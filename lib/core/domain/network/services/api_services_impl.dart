@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_print
+
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import '../../error_handler/network_exceptions.dart';
@@ -10,7 +12,7 @@ class ApiServicesImp implements ApiServices {
   ApiServicesImp(this._dio);
 
   @override
-  Future delete(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body})  async {
+  Future delete(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body,Options? option})  async {
     try {
       final response =
       await _dio.delete(path, queryParameters: queryParams, data: body);
@@ -19,13 +21,13 @@ class ApiServicesImp implements ApiServices {
       }
       return _handleResponseAsJson(response);
     } catch (e) {
-      print('DELETE error Connection Exception => ${e}');
+      print('DELETE error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
   }
   @override
   Future get(String path, {Map<String, dynamic>? queryParams,
-    Map<String, dynamic>? body,})async {
+    Map<String, dynamic>? body,Options? options})async {
     try {
       final response =
           await _dio.get(path, queryParameters: queryParams, data: body);
@@ -35,7 +37,7 @@ class ApiServicesImp implements ApiServices {
       return _handleResponseAsJson(response);
     } catch (e) {
      // print(e.response?.data);
-      print('GET error Connection Exception => ${e}');
+      print('GET error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
   }
@@ -51,13 +53,13 @@ class ApiServicesImp implements ApiServices {
       }
       return _handleResponseAsJson(response);
     }  catch (e) {
-      print('PATCH error Connection Exception => ${e}');
+      print('PATCH error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
   }
 
   @override
-  Future post(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body, FormData? formData,
+  Future post(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body, FormData? formData,Options? options,
     int doneStatusCode = 201})  async {
     try {
       final response =
@@ -69,7 +71,7 @@ class ApiServicesImp implements ApiServices {
       return _handleResponseAsJson(response);
     }  catch (e) {
       //print(e.response?.data);
-      print('POST error Connection Exception => ${e}');
+      print('POST error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
   }
@@ -84,7 +86,7 @@ class ApiServicesImp implements ApiServices {
       }
       return _handleResponseAsJson(response);
     } catch (e) {
-      print('PUT error Connection Exception => ${e}');
+      print('PUT error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
   }

@@ -11,11 +11,13 @@ class CustomButton extends StatelessWidget {
   CustomButton({
     super.key,
     this.height,
+    this.width,
     required this.onPress,
     required this.title,
   });
 
   double? height;
+  double? width;
   final VoidCallback onPress;
   final String title;
 
@@ -29,7 +31,7 @@ class CustomButton extends StatelessWidget {
       child: Container(
         alignment: Alignment.center,
         height: height ?? 70.h,
-        width: MediaQuery.of(context).size.width,
+        width: width ,
         decoration: BoxDecoration(
           color: ColorsManager.primary,
           borderRadius: BorderRadius.circular(30.r),
