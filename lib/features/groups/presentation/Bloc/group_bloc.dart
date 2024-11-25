@@ -67,8 +67,8 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         final result = await membersUsecase(event.groupId);
         result.fold((failure) {
           emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
-        }, (_) {
-          emit(SuccessCreateState());
+        }, (members) {
+          emit(LoadedGroupMembersState(members:members ));
         });
       }
     });

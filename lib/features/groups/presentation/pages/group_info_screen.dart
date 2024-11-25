@@ -52,72 +52,74 @@ class GroupInfoScreen extends StatelessWidget {
           const Divider(),
           BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {
             if (state is LoadedGroupMembersState) {
-              return Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Text(
-                          '${state.members.length} Members',
-                          style: const TextStyle(fontSize: 18),
+              return Expanded(
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Text(
+                            '${state.members.length} Members',
+                            style: const TextStyle(fontSize: 18),
+                          ),
                         ),
-                      ),
-                      IconButton(
-                          tooltip: 'add member',
-                          onPressed: () {
-                            addMember(context);
-                          },
-                          icon: const Icon(Icons.person_add)),
-                    ],
-                  ),
-                  Expanded(
-                    child: ListView.builder(
-                        itemCount: state.members.length,
-                        itemBuilder: (context, index) {
-                          final GlobalKey key = GlobalKey();
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: GestureDetector(
-                              key: key,
-                              onTap: () async {
-                                final RenderBox overlay = Overlay.of(context)
-                                    .context
-                                    .findRenderObject() as RenderBox;
-                                final RenderBox renderBox = key.currentContext!
-                                    .findRenderObject() as RenderBox;
-                                final Offset offset =
-                                    renderBox.localToGlobal(Offset.zero);
-                                await showMenu(
-                                    color: ColorsManager.secondary,
-                                    context: context,
-                                    position: RelativeRect.fromLTRB(
-                                      offset.dx,
-                                      offset.dy,
-                                      overlay.size.width - offset.dx,
-                                      overlay.size.height -
-                                          offset.dy -
-                                          renderBox.size.height,
-                                    ),
-                                    items: [
-                                      const PopupMenuItem(
-                                        height: 30,
-                                        child: Text('remove user'),
-                                      )
-                                    ]);
-                              },
-                              child: ListTile(
-                                leading: const CircleAvatar(
-                                  backgroundColor: ColorsManager.gray,
+                        IconButton(
+                            tooltip: 'add member',
+                            onPressed: () {
+                              addMember(context);
+                            },
+                            icon: const Icon(Icons.person_add)),
+                      ],
+                    ),
+                    Expanded(
+                      child: ListView.builder(
+                          itemCount: state.members.length,
+                          itemBuilder: (context, index) {
+                            final GlobalKey key = GlobalKey();
+                            return Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: GestureDetector(
+                                key: key,
+                                // onTap: () async {
+                                //   final RenderBox overlay = Overlay.of(context)
+                                //       .context
+                                //       .findRenderObject() as RenderBox;
+                                //   final RenderBox renderBox = key.currentContext!
+                                //       .findRenderObject() as RenderBox;
+                                //   final Offset offset =
+                                //       renderBox.localToGlobal(Offset.zero);
+                                //   await showMenu(
+                                //       color: ColorsManager.secondary,
+                                //       context: context,
+                                //       position: RelativeRect.fromLTRB(
+                                //         offset.dx,
+                                //         offset.dy,
+                                //         overlay.size.width - offset.dx,
+                                //         overlay.size.height -
+                                //             offset.dy -
+                                //             renderBox.size.height,
+                                //       ),
+                                //       items: [
+                                //         const PopupMenuItem(
+                                //           height: 30,
+                                //           child: Text('remove user'),
+                                //         )
+                                //       ]);
+                                // },
+                                child: ListTile(
+                                  leading: const CircleAvatar(
+                                    backgroundColor: ColorsManager.gray,
+                                  ),
+                                  title: Text('${state.members[index].firstName} ${state.members[index].lastName} '),
                                 ),
-                                title: Text('${state.members[index].firstName} ${state.members[index].lastName} '),
                               ),
-                            ),
-                          );
-                        }),
-                  ),
-                ],
+                            );
+                          }),
+                    ),
+                  ],
+                ),
               );
             } 
             else{
