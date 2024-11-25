@@ -1,10 +1,8 @@
 import 'package:animated_theme_switcher/animated_theme_switcher.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_apps/core/domain/network/dio_services/dio_helper.dart';
 import 'package:internet_apps/core/helpers/responsive_helper.dart';
-import 'package:internet_apps/core/utils/asset_manager.dart';
-import 'package:internet_apps/core/utils/box_decoration_manager.dart';
-import 'package:internet_apps/core/widgets/custom_dropdown.dart';
 import '../../../../core/helpers/dimensions_helper.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/utils/style_manager.dart';
@@ -17,7 +15,7 @@ AppBar baseAppBar({required BuildContext context}) {
     leading: Builder(
       builder: (context) => Row(
         children: [
-          if (ResponsiveHelper.isMobile(context))
+          if (!ResponsiveHelper.isDesktop(context))
             IconButton(
                 onPressed: () {
                   Scaffold.of(context).openDrawer();
@@ -30,14 +28,13 @@ AppBar baseAppBar({required BuildContext context}) {
             width: DimensionsHelper.widthPercentage(context, 3),
           ),
           Text(
-            "File Matrix",
+            "file_matrix".tr(),
             style: StyleManager.mediumLobsterStyle(context: context),
             overflow: TextOverflow.ellipsis,
           ),
           SizedBox(
             width: DimensionsHelper.widthPercentage(context, 1),
-          ),
-          Icon(
+          ),Icon(
             Icons.folder_copy,
             color: ColorsManager.white,
           ),
@@ -47,20 +44,18 @@ AppBar baseAppBar({required BuildContext context}) {
     actions: [
       IconButton(
           onPressed: () {},
-          icon: Icon(
+          icon: const Icon(
             Icons.notifications,
             color: ColorsManager.white,
           )),
       SizedBox(width: DimensionsHelper.widthPercentage(context, 0.5)),
       barMenu(context: context),
-      // IconButton(onPressed: (){}, icon: Icon(Icons.keyboard_arrow_down,color: ColorsManager.white,)),
       SizedBox(width: DimensionsHelper.widthPercentage(context, 0.5)),
       /*Container(
         height: DimensionsHelper.heightPercentage(context, 4),
         decoration: BoxDecorationManager.circularShape(),
         child: Image.asset(AssetManager.userAsset,fit: BoxFit.contain,),
       ),*/
-      SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
     ],
   );
 }
@@ -76,38 +71,41 @@ Widget barMenu({
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(30),
       ),
-      itemBuilder: (context) => [
+      color: ColorsManager.white,
+      itemBuilder: (ctx) => [
         PopupMenuItem(
           enabled: false,
           child: Row(
             children: [
               Icon(Icons.language,color: ColorsManager.black,),
               SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
-              Text("Language Settings",style: StyleManager.mediumPoppinsStyle(context: context,
+              Text("language_settings".tr(),style: StyleManager.mediumPoppinsStyle(context: context,
                   color: ColorsManager.black),),
             ],
           )
         ),
         PopupMenuItem(
           onTap: (){
+            context.setLocale(const Locale('en'));
             DioHelper.setLanguage(lang: "Eng");
           },
-          child: Text("English"),
+          child: Text("english".tr()),
         ),
         PopupMenuItem(
           onTap: (){
+            context.setLocale(const Locale('ar'));
             DioHelper.setLanguage(lang: "ar");
           },
-          child: Text("Arabic"),
+          child: Text("arabic".tr()),
         ),
         PopupMenuItem(
           enabled: false,
           child: Row(
             children: [
-              Text("Mode",style: StyleManager.mediumPoppinsStyle(context: context,
+              Text("theme".tr(),style: StyleManager.mediumPoppinsStyle(context: context,
                   color: ColorsManager.black),),
-              Expanded(child: SizedBox()),
-              DarkLightToggleWidget()
+              const Expanded(child: SizedBox()),
+             DarkLightToggleWidget()
             ],
           )
         ),
@@ -121,7 +119,7 @@ Widget barMenu({
             children: [
               Icon(Icons.logout,color: ColorsManager.black,),
               SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
-              Text("Logout"),
+              Text("logout".tr()),
             ],
           )
         ),

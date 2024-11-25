@@ -12,7 +12,13 @@ class ValidatorManager {
 
   String? validateName(String value) {
     if (value.isEmpty) {
-      return 'Please enter your name';
+      return 'Please_enter_your_first_name'.tr();
+    }
+    return null;
+  }
+  String? validateLastName(String value) {
+    if (value.isEmpty) {
+      return 'Please_enter_your_last_name'.tr();
     }
     return null;
   }
@@ -36,10 +42,10 @@ class ValidatorManager {
 
   String? validatePhone(String value) {
     if (value.isEmpty) {
-      return 'Please enter your phone number';
+      return 'Please_enter_your_phone_number'.tr();
     }
     if (!regExp.phoneRegex.hasMatch(value)) {
-      return 'Please enter a valid 10-digit phone number';
+      return 'Please enter a valid phone number'.tr(args: ['10']);
     }
     return null;
   }

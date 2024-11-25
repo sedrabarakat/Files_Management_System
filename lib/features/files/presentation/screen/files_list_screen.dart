@@ -35,9 +35,11 @@ class FilesListScreen extends StatelessWidget {
                     ],
                   ),
               fallback: (context) =>
-                  Lottie.asset("assets/animation/loading.json",
-                      height: DimensionsHelper.heightPercentage(context, 50),
-                  width: DimensionsHelper.widthPercentage(context, 50)));
+                  Image.asset("assets/animation/file_loading.gif",
+                  height: DimensionsHelper.heightPercentage(context, 50),
+                    width: DimensionsHelper.widthPercentage(context, 50),
+                  )
+                  );
         },
       ),
 

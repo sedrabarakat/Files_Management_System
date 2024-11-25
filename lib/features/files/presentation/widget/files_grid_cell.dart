@@ -2,12 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import 'package:internet_apps/core/theme/colors.dart';
-import 'package:internet_apps/core/utils/asset_manager.dart';
 import 'package:internet_apps/core/utils/box_decoration_manager.dart';
 import 'package:internet_apps/core/utils/style_manager.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_event.dart';
-
 import '../../../../core/widgets/file_asset.dart';
 import '../../data/model/file_model.dart';
 
@@ -16,6 +14,7 @@ Widget fileCell({
   required int index,
   required FileModel file
 }){
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
   return GestureDetector(
     onTap: (){
       FilesBloc.get(context).add(GetFileEvent(file.id!));
@@ -28,7 +27,9 @@ Widget fileCell({
       ),
       //height: DimensionsHelper.heightPercentage(context, 20),
       width: DimensionsHelper.widthPercentage(context, 10),
-      decoration: BoxDecorationManager.rounded20WithShadow(),
+      decoration: BoxDecorationManager.rounded20WithShadow(
+        shadowColor: isDarkMode? ColorsManager.black.withOpacity(.3) : null
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

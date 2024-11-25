@@ -26,7 +26,7 @@ class BoxDecorationManager {
         color: color ?? ColorsManager.white,
         boxShadow: [
           BoxShadow(
-            color: ColorsManager.primary.withOpacity(.35),
+            color: shadowColor ?? ColorsManager.primary.withOpacity(.35),
             offset: Offset(4, 5),
             blurRadius: 10
           )
@@ -34,12 +34,12 @@ class BoxDecorationManager {
     );
   }
 
-  static BoxDecoration shadow({Color? color,Color ? shadowColor}) {
+  static BoxDecoration shadow({Color? color,Color ? shadowColor,required context}) {
     return BoxDecoration(
       color: color ?? ColorsManager.white,
       boxShadow: [
         BoxShadow(
-            color: shadowColor ?? ColorsManager.primary.withOpacity(.5),
+            color: shadowColor ?? Theme.of(context).shadowColor,
             offset: Offset(4, 5),
             blurRadius: 10
         )

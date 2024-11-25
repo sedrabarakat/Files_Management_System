@@ -1,5 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
-
 import '../../../../core/helpers/dimensions_helper.dart';
 import '../../../../core/helpers/responsive_helper.dart';
 import '../../../../core/theme/colors.dart';
@@ -10,6 +10,7 @@ import '../../../../core/widgets/custom_elevated_button.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
+
 
 Widget signupContainer({
   required BuildContext context,
@@ -39,42 +40,42 @@ Widget signupContainer({
             SizedBox(
               height: DimensionsHelper.heightPercentage(context, 5),
             ),
-            Text("Sign Up",style: StyleManager.mediumLobsterStyle(context: context,color: ColorsManager.primary),),
+            Text("sign_in".tr(),style: StyleManager.mediumLobsterStyle(context: context,color: ColorsManager.primary),),
             SizedBox(
               height: DimensionsHelper.heightPercentage(context, 3),
             ),
             CustomTextFormField(
               textFieldHintColor: ColorsManager.primary.withOpacity(.4),
               controller: firstNameController,
-              hintText: "First Name",
+              hintText: "first_name".tr(),
               validator: (value)=>ValidatorManager.instance.validateName(firstNameController.text),
             ),
              SizedBox(height: DimensionsHelper.heightPercentage(context, 2)),
             CustomTextFormField(
               textFieldHintColor: ColorsManager.primary.withOpacity(.4),
               controller: lastNameController,
-              hintText: "Last Name",
+              hintText: "last_name".tr(),
               validator: (value)=>ValidatorManager.instance.validateName(lastNameController.text),
             ),
              SizedBox(height: DimensionsHelper.heightPercentage(context, 2)),
             CustomTextFormField(
               textFieldHintColor: ColorsManager.primary.withOpacity(.4),
               controller: emailController,
-              hintText: "Email",
+              hintText: "email".tr(),
               validator: (value)=>ValidatorManager.instance.validateEmail(emailController.text),
             ),
              SizedBox(height: DimensionsHelper.heightPercentage(context, 2)),
             CustomTextFormField(
               textFieldHintColor: ColorsManager.primary.withOpacity(.4),
               controller: phoneController,
-              hintText: "Phone Number",
+              hintText: "phone_number".tr(),
               validator: (value)=>ValidatorManager.instance.validateName(phoneController.text),
             ),
              SizedBox(height: DimensionsHelper.heightPercentage(context, 2)),
             CustomTextFormField(
               textFieldHintColor: ColorsManager.primary.withOpacity(.4),
               controller: passwordController,
-              hintText: "Password",
+              hintText: "password".tr(),
               validator: (value)=>ValidatorManager.instance.validatePassword(passwordController.text),
               suffixIcon: true,
             ),
@@ -84,11 +85,13 @@ Widget signupContainer({
                   top: DimensionsHelper.heightPercentage(context, 3),
               ),
               child: CustomElevatedButton(onPressed: (){
-                AuthBloc.get(context).add(
-                    SignupEvent(emailController.text,
-                        phoneController.text,
-                        passwordController.text, firstNameController.text, lastNameController.text, phoneController.text));
-              }, label: "sign up",),
+               if(formKey.currentState!.validate()){
+                 AuthBloc.get(context).add(
+                     SignupEvent(emailController.text,
+                         phoneController.text,
+                         passwordController.text, firstNameController.text, lastNameController.text, phoneController.text));
+               }
+              }, label: "sign_up".tr(),),
             ),
             SizedBox(height: DimensionsHelper.heightPercentage(context, 2)),
           ],

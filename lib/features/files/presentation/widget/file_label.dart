@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_apps/core/helpers/dimensions_helper.dart';
@@ -21,7 +22,7 @@ Widget fileLabel({required BuildContext context}) {
     width: (ResponsiveHelper.isDesktop(context)) ?
         DimensionsHelper.widthPercentage(context, 23)
       : DimensionsHelper.widthPercentage(context, 50),
-    decoration: BoxDecorationManager.shadow(),
+    decoration: BoxDecorationManager.shadow(context: context),
     child: Column(
       children: [
         Row(
@@ -34,7 +35,7 @@ Widget fileLabel({required BuildContext context}) {
               size: DimensionsHelper.radius(context, 5),
             ),
             Text(
-              "  File Versions",
+              "  ${"file_versions".tr()}",
               style: StyleManager.boldPoppinsStyle(
                 context: context,
                 color: ColorsManager.black,
@@ -43,7 +44,7 @@ Widget fileLabel({required BuildContext context}) {
             ),
             const Expanded(child: SizedBox()),
             Tooltip(
-              message: "Upload File",
+              message: "upload_file".tr(),
               child:IconButton(
                   onPressed: () {
                     bloc.pickFile().then((val){
@@ -56,7 +57,7 @@ Widget fileLabel({required BuildContext context}) {
                   )),
             ),
             Tooltip(
-              message: "Close File",
+              message: "close_file".tr(),
               child:IconButton(
                   onPressed: () {
                     bloc.closeFile();
@@ -99,7 +100,7 @@ Widget fileLabelCell({required BuildContext context,required FileModel file}){
           ),
           const Expanded(child: SizedBox()),
           Tooltip(
-            message: "Download File",
+            message: "download_file".tr(),
             child: IconButton(
                 onPressed: () {
                   FilesBloc.get(context).add(DownloadFileEvent(fileId: file.id!, fileVer: file.version!,fileName: file.name!));
@@ -110,7 +111,7 @@ Widget fileLabelCell({required BuildContext context,required FileModel file}){
                 )),
           ),
           Tooltip(
-            message: "Delete File Version",
+            message: "delete_file_version".tr(),
             child: IconButton(
                 onPressed: () {
                   FilesBloc.get(context).add(DeleteFileEvent(fileId: file.id!, fileVer: file.version!));
@@ -123,11 +124,11 @@ Widget fileLabelCell({required BuildContext context,required FileModel file}){
         ],
       ),
       SizedBox(height:DimensionsHelper.heightPercentage(context, 3),),
-      labelInformation(title: "Version", data: "${file.version}", context: context),
-      labelInformation(title: "Status", data: "${file.status}", context: context),
-      labelInformation(title: "Created", data: "${file.createdAtFormatted}", context: context),
-      labelInformation(title: "Updated", data: "${file.updatedAtFormatted}", context: context),
-      Text("Path" ,style: StyleManager.regularPoppinsStyle(
+      labelInformation(title: "version".tr(), data: "${file.version}", context: context),
+      labelInformation(title: "status".tr(), data: "${file.status}", context: context),
+      labelInformation(title: "created".tr(), data: "${file.createdAtFormatted}", context: context),
+      labelInformation(title: "updated".tr(), data: "${file.updatedAtFormatted}", context: context),
+      Text("path".tr() ,style: StyleManager.regularPoppinsStyle(
           color: ColorsManager.black,context: context
       ),),
       Text("${file.path}" ,style: StyleManager.mediumPoppinsStyle(

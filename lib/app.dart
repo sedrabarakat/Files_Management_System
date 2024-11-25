@@ -23,16 +23,19 @@ class MyApp extends StatelessWidget {
           ),
         ],
         child: EasyLocalization(
-          supportedLocales: const [Locale('en', 'US'), Locale('ar')],
+          supportedLocales: const [Locale('en'), Locale('ar')],
           path: 'assets/i18n',
-          fallbackLocale: const Locale('en', 'US'),
+          fallbackLocale: const Locale('en'),
           startLocale: const Locale('ar'),
           saveLocale: false,
           useOnlyLangCode: false,
           child: ThemeProvider(
-            initTheme: WebTheme.lightTheme,
+            initTheme: WebTheme.lightTheme(context),
             builder: (context, theme) {
-              return MaterialApp.router(
+              return  MaterialApp.router(
+                locale: context.locale,
+                supportedLocales: context.supportedLocales,
+                localizationsDelegates: context.localizationDelegates,
                 theme: theme,
                 debugShowCheckedModeBanner: false,
                 title: 'Internet App Project',

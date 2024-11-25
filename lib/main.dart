@@ -13,6 +13,7 @@ void main()async {
   await locatorSetUp();
   await Hive.initFlutter();
   await HiveService.initilized();
+
   await EasyLocalization.ensureInitialized();
   Bloc.observer = MyBlocObserver();
   runApp(const MyApp());

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -22,21 +23,21 @@ required BuildContext context}) {
         drawerCell(
           context: context,
           spIndex: 0,
-          title: "Home",
+          title: "home".tr(),
           icon: CupertinoIcons.house_fill,
           navigationShell: navigationShell,
         ),
         drawerCell(
           context: context,
           spIndex: 1,
-          title: "Groups",
+          title: "groups".tr(),
           icon: CupertinoIcons.group,
           navigationShell: navigationShell,
         ),
         drawerCell(
           context: context,
           spIndex: 2,
-          title: "Reports",
+          title: "reports".tr(),
           icon: Icons.file_copy_rounded,
           navigationShell: navigationShell,
         ),
@@ -54,6 +55,7 @@ Widget drawerCell(
     double radius = 30}) {
   int index = navigationShell.currentIndex;
   bool selected=spIndex==index;
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
   return Padding(
     padding: EdgeInsets.symmetric(
         horizontal: DimensionsHelper.widthPercentage(context, 0.7),
@@ -71,14 +73,11 @@ Widget drawerCell(
         title,
         style: StyleManager.mediumPoppinsStyle(
             context: context,
-            color: selected ? ColorsManager.white: ColorsManager.primary,
+            color: selected ? ColorsManager.white: (isDarkMode)? ColorsManager.black:ColorsManager.primary,
         ),
       ),
       selected: selected,
       leading: Icon(icon,color: selected ? ColorsManager.white :ColorsManager.primary,),
-      selectedColor: ColorsManager.primary,
-      tileColor: ColorsManager.white,
-      selectedTileColor: ColorsManager.primary,
       horizontalTitleGap: 40,
     ),
   );

@@ -11,6 +11,7 @@ class HiveService{
     Auth_Box = await Hive.openBox('AuthBox');
     //todo make user adapter
     userBox = await Hive.openBox('userBox');
+    userBox!.put("mood", true);
 
 
 

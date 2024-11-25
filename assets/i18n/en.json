@@ -7,20 +7,50 @@
     "password": "Password",
     "password_is_required": "Password is required",
 
-    "sign_in": "Sign In",
+    "sign_up_now": "sign up now",
+    "sign_up": "Sign up",
     "login": "Login",
+    "logout": "logout",
 
     "don't_have_an account?": "Don't have an account?",
 
 
-    "user_name": "User Name",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "phone_number": "Phone Number",
+
     "username_is_required": "Username is required",
     "please_enter_your_email": "Please enter your email",
     "please_enter_a_valid_email": "Please enter a valid email",
     "please_enter_a_password": "Please enter a password",
     "password_must_be_at_least": "Password must be at least {} characters long",
     "password_must_contain_at_least_one_digit": "Password must contain at least one digit",
-    "tap_your_email_address_here": "Tap your email address here",
-    "tap_your_password_here": "Tap your password here"
+    "Please_enter_your_first_name": "Please enter your first name",
+    "Please_enter_your_last_name": "Please enter your last name",
+    "Please_enter_your_phone_number": "Please enter your phone number",
+    "Please enter a valid phone number": "phone number must be at least {} numbers",
+
+
+    "file_matrix": "File Matrix",
+    "home": "Home",
+    "groups": "Groups",
+    "reports" : "Reports",
+    "language_settings": "Language Settings",
+    "theme": "Theme",
+
+    "file_versions": "File Versions",
+    "upload_file":"Upload File",
+    "download_file": "Download File",
+    "close_file": "Close File",
+    "delete_file_version": "Delete File Version",
+
+    "version": "Version",
+    "status": "Status",
+    "created": "Created",
+    "updated": "Updated",
+    "path": "Path",
+
+    "arabic": "Arabic",
+    "english": "English"
 
 }

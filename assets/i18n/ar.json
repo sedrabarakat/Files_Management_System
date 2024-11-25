@@ -1,5 +1,5 @@
 {
-    "welcome_back": "أهلا بك مجدداََ",
+    "welcome_back": "أهلا بك",
 
     "email_address": "البريد الالكتروني",
     "email": "البريد الالكتروني",
@@ -7,19 +7,47 @@
     "password": "كلمة السر",
     "password_is_required": "يرجى إدخال كلمة السر",
 
-    "sign_in": "تسجيل الدخول",
+    "sign_up_now": "سجل الان",
+    "sign_up": "تسجيل الدخول",
     "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
 
     "don't_have_an account?": "ليس لديك حساب؟",
 
-    "user_name": "الاسم",
+    "first_name": "الاسم",
+    "last_name": "الكنية",
+    "phone_number": "رقم الهاتف",
     "username_is_required": "يرجى إدخال الاسم",
     "please_enter_your_email": "أدخل بريدك الإلكتروني رجاءََ",
     "please_enter_a_valid_email": "أدخل بريد الكتروني صالح",
     "please_enter_a_password": "أدخل كلمة السر رجاءََ",
     "password_must_be_at_least": "يجب أن يكون طول كلمة السر {} على الأقل",
-    "password_must_contain_at_least_one_digit": "يجب أن تحوي كلمة السر رقم واحد على الأقل",
-    "tap_your_email_address_here": "أدخل البريد الإلكتروني هنا",
-    "tap_your_password_here": "أدخل كلمة السر"
+    "password_must_contain_at_least_one_digit": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
+    "Please_enter_your_first_name": "يرجى إدخال اسمك الأول",
+    "Please_enter_your_last_name": "يرجى إدخال اسمك الأخير",
+    "Please_enter_your_phone_number": "يرجى إدخال رقم هاتفك",
+    "Please enter a valid phone number": "يجب أن يحتوي رقم الهاتف على {} رقمًا على الأقل",
 
+
+    "file_matrix": "ملفاتي",
+    "home": "الصفحة الرئيسية",
+    "groups": "المجموعات",
+    "reports" : "التقارير",
+    "language_settings": "اعدادات اللغة",
+    "theme": "السمة",
+
+    "file_versions": "إصدارات الملف",
+    "upload_file": "رفع الملف",
+    "download_file": "تحميل الملف",
+    "close_file": "إغلاق الملف",
+    "delete_file_version": "حذف إصدار الملف",
+
+    "version": "الإصدار",
+    "status": "الحالة",
+    "created": "تاريخ الإنشاء",
+    "updated": "تاريخ التحديث",
+    "path": "المسار",
+
+    "arabic": "العربية",
+    "english": "الإنكليزية"
 }

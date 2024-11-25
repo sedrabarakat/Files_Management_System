@@ -15,7 +15,8 @@ class ColorsManager {
  // static const Color primary =  Color(0xff566ae1);
   static const Color primary = Color.fromARGB(255, 74, 0, 183);
  // static const Color primary = Color(0xff5407a6);
-  static const Color accentLight = Color(0xFF4376AB);
+  static const Color second = Color.fromARGB(255, 52, 4, 126);
+
 
 
   static const Color red =  Color(0xFFC5112B);

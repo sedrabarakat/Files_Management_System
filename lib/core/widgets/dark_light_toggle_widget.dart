@@ -1,9 +1,13 @@
+import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_switch/flutter_switch.dart';
+import 'package:internet_apps/core/data/data_sources/local.dart';
 import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import 'package:internet_apps/core/theme/colors.dart';
+
+import '../theme/web_theme.dart';
 
 class DarkLightToggleWidget extends StatefulWidget {
   const DarkLightToggleWidget({super.key});
@@ -14,11 +18,11 @@ class DarkLightToggleWidget extends StatefulWidget {
 
 class _DarkLightToggleWidget extends State<DarkLightToggleWidget>{
 
-  bool status = false;
+  bool status = HiveService.userBox!.get('mood');
 
   @override
   Widget build(BuildContext context) {
-    return FlutterSwitch(
+    return ThemeSwitcher(builder: (context)=>FlutterSwitch(
         width: DimensionsHelper.widthPercentage(context, 5),
         height:DimensionsHelper.heightPercentage(context, 4),
         valueFontSize: DimensionsHelper.fontSize(context, 1),
@@ -34,10 +38,15 @@ class _DarkLightToggleWidget extends State<DarkLightToggleWidget>{
         padding: 8.0,
         showOnOff: true,
         onToggle: (val) {
-      setState(() {
-        status = val;
-      });
-  });
+          setState(() {
+            status = val;
+          });
+          HiveService.userBox!.put("mood", val);
+          ThemeSwitcher.of(context).changeTheme(
+              theme: (val==false)? WebTheme.darkTheme(context) : WebTheme.lightTheme(context),
+              isReversed: false // default: false
+          );
+        }));
   }
 
 }

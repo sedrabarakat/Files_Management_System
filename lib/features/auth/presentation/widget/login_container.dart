@@ -1,8 +1,7 @@
-import 'package:flutter/cupertino.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_apps/core/helpers/responsive_helper.dart';
-
 import '../../../../core/helpers/dimensions_helper.dart';
 import '../../../../core/routing/web_router.dart';
 import '../../../../core/theme/colors.dart';
@@ -41,7 +40,7 @@ Widget loginContainer({
               height: DimensionsHelper.heightPercentage(context, 10),
             ),
             Text(
-              "Welcome Back",
+              "welcome_back".tr(),
               style: StyleManager.mediumLobsterStyle(
                   context: context,
                   color: ColorsManager.primary,
@@ -53,7 +52,7 @@ Widget loginContainer({
             CustomTextFormField(
               textFieldHintColor: ColorsManager.primary.withOpacity(.4),
               controller: emailController,
-              hintText: "Email",
+              hintText: "email".tr(),
               validator: (value) =>
                   ValidatorManager.instance.validateEmail(emailController.text),
             ),
@@ -61,7 +60,7 @@ Widget loginContainer({
             CustomTextFormField(
               textFieldHintColor: ColorsManager.primary.withOpacity(.4),
               controller: passwordController,
-              hintText: "Password",
+              hintText: "password".tr(),
               validator: (value) => ValidatorManager.instance
                   .validatePassword(passwordController.text),
               suffixIcon: true,
@@ -72,18 +71,19 @@ Widget loginContainer({
                   top: DimensionsHelper.heightPercentage(context, 5)),
               child: CustomElevatedButton(
                 onPressed: () {
+
                   if (formKey.currentState!.validate()) {
                     AuthBloc.get(context).add(LoginEvent(
                         email: emailController.text,
                         password: passwordController.text));
                   }
                 },
-                label: "Login",
+                label: "login".tr(),
               ),
             ),
             SizedBox(height: DimensionsHelper.heightPercentage(context, 3)),
             Text(
-              "Don\'t Have an Account ?",
+              "don't_have_an account?".tr(),
               style: StyleManager.regularPoppinsStyle(
                   context: context, color: ColorsManager.black),
             ),
@@ -91,7 +91,7 @@ Widget loginContainer({
               onPressed: () {
                 GoRouter.of(context).push(WebRouter.kSignUpScreen);
               },
-              child: Text("Sign Up !",
+              child: Text("${"sign_up_now".tr()} !",
                   style: StyleManager.regularPoppinsStyle(
                       context: context, color: ColorsManager.primary)),
             ),
