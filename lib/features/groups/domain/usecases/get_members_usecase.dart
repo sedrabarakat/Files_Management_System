@@ -8,7 +8,7 @@ import '../../../auth/data/models/user_model.dart';
 
 class GetMembersUsecase {
   GroupsRepository groupsRepository;
-  GetMembersUsecase({
+  GetMembersUsecase( {
     required this.groupsRepository,
   });
   Future<Either<NetworkExceptions, List<UserModel>>> call(int groupId) {

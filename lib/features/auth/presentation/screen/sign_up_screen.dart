@@ -9,42 +9,42 @@ import '../../../../core/routing/web_router.dart';
 import '../../../../core/utils/asset_manager.dart';
 import '../widget/signup_container.dart';
 
-class SignUpScreen extends StatelessWidget{
-   SignUpScreen({super.key});
+class SignUpScreen extends StatelessWidget {
+  SignUpScreen({super.key});
 
-   var formKey= GlobalKey<FormState>();
+  var formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AuthBloc,AuthState>(
-      listener: (context,state){
-        if(state is SuccessSignupState){
+    return BlocConsumer<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is SuccessSignupState) {
           GoRouter.of(context).go(WebRouter.kHomeScreen);
         }
       },
-      builder: (context,state){
+      builder: (context, state) {
         return Scaffold(
             body: Stack(
-              children: [
-                Image.asset(AssetManager.loginBackground,fit: BoxFit.cover,
-                   width:   DimensionsHelper.widthPercentage(context, 100)
-                  ,height: DimensionsHelper.heightPercentage(context, 100),),
-                Padding(
-                  padding: (ResponsiveHelper.isMobile(context))?
-                  EdgeInsets.only(
-                      top:   DimensionsHelper.heightPercentage(context, 10),
-                      left:  DimensionsHelper.widthPercentage(context, 10)
-                  )
-                      :EdgeInsets.symmetric(
-                      vertical: DimensionsHelper.heightPercentage(context, 20),
-                      horizontal: DimensionsHelper.widthPercentage(context, 12)
-                  ),
-                  child:signupContainer(context: context, formKey: formKey)
-                ),
-
-              ],
-            )
-        );
+          children: [
+            Image.asset(
+              AssetManager.loginBackground,
+              fit: BoxFit.cover,
+              width: DimensionsHelper.widthPercentage(context, 100),
+              height: DimensionsHelper.heightPercentage(context, 100),
+            ),
+            Padding(
+                padding: (ResponsiveHelper.isMobile(context))
+                    ? EdgeInsets.only(
+                        top: DimensionsHelper.heightPercentage(context, 10),
+                        left: DimensionsHelper.widthPercentage(context, 10))
+                    : EdgeInsets.symmetric(
+                        vertical:
+                            DimensionsHelper.heightPercentage(context, 20),
+                        horizontal:
+                            DimensionsHelper.widthPercentage(context, 12)),
+                child: signupContainer(context: context, formKey: formKey)),
+          ],
+        ));
       },
     );
   }

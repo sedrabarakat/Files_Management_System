@@ -1,12 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import 'package:internet_apps/features/groups/domain/usecases/create_group_usecase.dart';
 import 'package:internet_apps/features/groups/domain/usecases/groups_usecases.dart';
-import 'package:internet_apps/features/groups/domain/usecases/get_members_usecase.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_event.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_state.dart';
-
 import '../../../../core/domain/error_handler/network_exceptions.dart';
 
 class GroupBloc extends Bloc<GroupEvent, GroupState> {
@@ -40,7 +36,8 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
       }
       if (event is CreateGroupEvent) {
         emit(LoadingState());
-        final result = await groupsUseCases.createGroupUseCase(event.name, event.description);
+        final result = await groupsUseCases.createGroupUseCase(
+            event.name, event.description);
         result.fold((failure) {
           emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
         }, (_) {
@@ -64,7 +61,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         result.fold((failure) {
           emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
         }, (members) {
-          emit(LoadedGroupMembersState(members:members ));
+          emit(LoadedGroupMembersState(members: members));
         });
       }
     });

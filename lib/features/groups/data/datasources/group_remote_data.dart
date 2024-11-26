@@ -24,9 +24,9 @@ class GroupRemoteDataImp implements GroupRemoteData {
 
   @override
   Future<GroupModel> createGroup(String name, String discription) async {
-    final response = await apiServices.post(
+    final response = await getIt<DioClient>().post(
       ApiConfig.createGroup,
-      body: {'name': name, 'description': discription},
+      data: {'name': name, 'description': discription},
     );
     print(response.data);
     return GroupModel.fromMap(response.data['data']);

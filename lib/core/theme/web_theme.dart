@@ -1,101 +1,88 @@
-
 import 'package:flutter/material.dart';
 import '../utils/style_manager.dart';
 import 'colors.dart';
 
-
 class WebTheme {
-
   // Light Theme
-  static ThemeData lightTheme(BuildContext context){
+  static ThemeData lightTheme(BuildContext context) {
     return ThemeData(
         brightness: Brightness.light,
-        primaryColor:     ColorsManager.primary,
+        primaryColor: ColorsManager.primary,
         scaffoldBackgroundColor: Colors.white,
-        appBarTheme:const AppBarTheme(
+        appBarTheme: const AppBarTheme(
           color: ColorsManager.primary,
           iconTheme: IconThemeData(color: Colors.white),
         ),
-        colorScheme: ColorScheme.light(
-          primary:  ColorsManager.primary,
+        colorScheme: const ColorScheme.light(
+          primary: ColorsManager.primary,
           secondary: Colors.black,
           tertiary: ColorsManager.secondary,
           onPrimary: Colors.white,
           onSecondary: Colors.white,
         ),
-        buttonTheme: ButtonThemeData(
+        buttonTheme: const ButtonThemeData(
           buttonColor: ColorsManager.yellow,
           textTheme: ButtonTextTheme.primary,
         ),
-        floatingActionButtonTheme: FloatingActionButtonThemeData(
+        floatingActionButtonTheme: const FloatingActionButtonThemeData(
           backgroundColor: ColorsManager.yellow,
         ),
         listTileTheme: ListTileThemeData(
           titleTextStyle: StyleManager.mediumPoppinsStyle(
-              context: context,
-              color: ColorsManager.primary
-          ),
+              context: context, color: ColorsManager.primary),
           textColor: ColorsManager.primary,
           selectedColor: ColorsManager.primary,
           tileColor: ColorsManager.white,
           selectedTileColor: ColorsManager.primary,
         ),
-      shadowColor: ColorsManager.primary.withOpacity(.5)
-    );
+        shadowColor: ColorsManager.primary.withOpacity(.5));
   }
 
   // Dark Theme
-  static ThemeData darkTheme(context){
-    return  ThemeData(
-      brightness: Brightness.dark,
-      primaryColor: ColorsManager.black,
-      scaffoldBackgroundColor:ColorsManager.basicBackground,
-      appBarTheme: const  AppBarTheme(
-        color: Colors.black,
-        titleTextStyle: TextStyle(
-          color: Colors.white,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
+  static ThemeData darkTheme(context) {
+    return ThemeData(
+        brightness: Brightness.dark,
+        primaryColor: ColorsManager.black,
+        scaffoldBackgroundColor: ColorsManager.basicBackground,
+        appBarTheme: const AppBarTheme(
+          color: Colors.black,
+          titleTextStyle: TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+          iconTheme: IconThemeData(color: Colors.white),
         ),
-        iconTheme: IconThemeData(color: Colors.white),
-      ),
-      iconTheme: IconThemeData(
-          color: ColorsManager.white
-      ),
-
-      textTheme: TextTheme(
-        titleMedium: TextStyle(color: ColorsManager.white),
-        titleLarge: TextStyle(color: ColorsManager.white),
-        labelLarge: TextStyle(color: ColorsManager.white),
-        labelMedium: TextStyle(color: ColorsManager.white),
-      ),
-      listTileTheme: ListTileThemeData(
-        titleTextStyle: StyleManager.mediumPoppinsStyle(
-            context: context,
-            color: ColorsManager.black
+        iconTheme: const IconThemeData(color: ColorsManager.white),
+        textTheme: const TextTheme(
+          titleMedium: TextStyle(color: ColorsManager.white),
+          titleLarge: TextStyle(color: ColorsManager.white),
+          labelLarge: TextStyle(color: ColorsManager.white),
+          labelMedium: TextStyle(color: ColorsManager.white),
         ),
-        textColor: ColorsManager.white,
-        iconColor: ColorsManager.black,
-        selectedColor: ColorsManager.black,
-        tileColor: ColorsManager.white,
-        selectedTileColor: ColorsManager.black,
-      ),
-      drawerTheme: DrawerThemeData(
-          shadowColor: ColorsManager.black.withOpacity(.2)
-      ),
-      colorScheme: ColorScheme.dark(
-        primary:   ColorsManager.black,
-        secondary: ColorsManager.black,
-        tertiary: ColorsManager.secondary,
-        onPrimary: Colors.white,
-        onSecondary: Colors.white,
-      ),
-      buttonTheme: ButtonThemeData(
-        buttonColor: ColorsManager.yellow,
-        textTheme: ButtonTextTheme.primary,
-      ),
-      shadowColor: ColorsManager.black.withOpacity(.5)
-    );
+        listTileTheme: ListTileThemeData(
+          titleTextStyle: StyleManager.mediumPoppinsStyle(
+              context: context, color: ColorsManager.black),
+          textColor: ColorsManager.white,
+          iconColor: ColorsManager.black,
+          selectedColor: ColorsManager.black,
+          tileColor: ColorsManager.white,
+          selectedTileColor: ColorsManager.black,
+        ),
+        drawerTheme:
+            DrawerThemeData(shadowColor: ColorsManager.black.withOpacity(.2)),
+        colorScheme: const ColorScheme.dark(
+          primary: ColorsManager.black,
+          secondary: ColorsManager.black,
+          tertiary: ColorsManager.secondary,
+          onPrimary: Colors.white,
+          onSecondary: Colors.white,
+        ),
+        buttonTheme: const ButtonThemeData(
+          buttonColor: ColorsManager.yellow,
+          textTheme: ButtonTextTheme.primary,
+        ),
+        shadowColor: ColorsManager.black.withOpacity(.5));
   }
 }
 
