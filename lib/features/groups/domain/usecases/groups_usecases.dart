@@ -9,11 +9,6 @@ class GetGroupsUseCases {
   GroupsRepository groupsRepository;
   GetGroupsUseCases(this.groupsRepository);
 
-  Future<Either<NetworkExceptions, Group>> addGroupUseCase(
-      int groupId, List<int> usersIds) {
-    return groupsRepository.addUsers(groupId, usersIds);
-  }
-
   Future<Either<NetworkExceptions, Group>> createGroupUseCase(
       String name, String description) {
     return groupsRepository.createGroup(name, description);
@@ -35,5 +30,8 @@ class GetGroupsUseCases {
 
   Future<Either<NetworkExceptions, List<Group>>> getInvitations(int userId) {
     return groupsRepository.getInvitations(userId);
+  }
+  Future <Either<NetworkExceptions, List<Group>>> getMyGroup(){
+    return groupsRepository.getMyGroups();
   }
 }

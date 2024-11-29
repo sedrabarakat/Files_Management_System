@@ -1,3 +1,5 @@
+
+
 // ignore_for_file: non_constant_identifier_names
 
 class Group {
@@ -5,10 +7,15 @@ class Group {
   final String name;
   final String description;
   final String created_at;
+  final String role;
+  Group({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.created_at,
+    required this.role,
+  });
 
-  Group(
-      {required this.id,
-      required this.name,
-      required this.description,
-      required this.created_at});
+ 
+
 }

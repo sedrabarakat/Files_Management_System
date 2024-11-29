@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:internet_apps/core/data/data_sources/local.dart';
 import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/network/dio_services/dio_helper.dart';
 import 'package:internet_apps/features/auth/data/data_source/remote/auth_remote_source.dart';
@@ -21,7 +22,7 @@ class AuthRepositoryImpl extends AuthRepository {
       BaseModel baseModel= await authRemoteSource.login(email: email, password: password);
       UserModel userModel= UserModel.fromJson(baseModel.data['user']);
       DioHelper.setToken(baseModel.data['token']);
-     // await HiveService.Auth_Box!.put('id', baseModel.data['id']);
+      HiveService.userBox!.put("user", userModel);
       return Right(userModel);
     }
     catch (error) {

@@ -16,7 +16,7 @@ class DarkLightToggleWidget extends StatefulWidget {
 }
 
 class _DarkLightToggleWidget extends State<DarkLightToggleWidget> {
-  bool status = HiveService.userBox!.get('mood');
+  bool status = HiveService.authBox!.get('mood');
 
   @override
   Widget build(BuildContext context) {
@@ -27,11 +27,11 @@ class _DarkLightToggleWidget extends State<DarkLightToggleWidget> {
             valueFontSize: DimensionsHelper.fontSize(context, 1),
             activeColor: ColorsManager.primary,
             inactiveColor: ColorsManager.gray,
-            inactiveIcon: Icon(
+            inactiveIcon: const Icon(
               CupertinoIcons.moon_fill,
               color: ColorsManager.black,
             ),
-            activeIcon: Icon(
+            activeIcon: const Icon(
               Icons.sunny,
               color: ColorsManager.yellow,
             ),
@@ -46,7 +46,7 @@ class _DarkLightToggleWidget extends State<DarkLightToggleWidget> {
               setState(() {
                 status = val;
               });
-              HiveService.userBox!.put("mood", val);
+              HiveService.authBox!.put("mood", val);
               ThemeSwitcher.of(context).changeTheme(
                   theme: (val == false)
                       ? WebTheme.darkTheme(context)

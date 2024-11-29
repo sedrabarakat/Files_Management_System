@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import '../theme/colors.dart';
@@ -53,7 +52,7 @@ class CustomElevatedButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, color: iconColor ?? Colors.white),
-           SizedBox(width: 8),
+           const SizedBox(width: 8),
           Text(
             label,
             style: textStyle?? StyleManager.getMediumStyle(color: ColorsManager.white),

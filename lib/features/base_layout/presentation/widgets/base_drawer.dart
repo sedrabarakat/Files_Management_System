@@ -34,16 +34,16 @@ required BuildContext context}) {
           icon: CupertinoIcons.group,
           navigationShell: navigationShell,
         ),
-        drawerCell(
+       /* drawerCell(
           context: context,
           spIndex: 2,
           title: "files".tr(),
           icon: CupertinoIcons.folder_fill,
           navigationShell: navigationShell,
-        ),
+        ),*/
         drawerCell(
           context: context,
-          spIndex: 3,
+          spIndex: 2,
           title: "reports".tr(),
           icon: Icons.file_copy_rounded,
           navigationShell: navigationShell,

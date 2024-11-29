@@ -21,7 +21,7 @@ class WebRouter {
 
   static final router = GoRouter(
       initialLocation:
-          (HiveService.Auth_Box!.get('token') != null) ? kHomeScreen : kLogin,
+          (HiveService.authBox!.get('token') != null) ? kHomeScreen : kLogin,
       routes: [
         GoRoute(
           path: kLogin,
@@ -31,6 +31,7 @@ class WebRouter {
           path: kSignUpScreen,
           builder: (context, state) => SignUpScreen(),
         ),
+
         StatefulShellRoute.indexedStack(
             builder: (BuildContext context, GoRouterState state,
                 StatefulNavigationShell navigationShell) {
@@ -40,24 +41,25 @@ class WebRouter {
             },
             branches: [
               StatefulShellBranch(
-                routes: [
-                  GoRoute(
-                    path: kHomeScreen,
-                    name: kHomeScreen,
-                    builder: (context, state) {
-                      return const HomeScreen();
-                    },
-                  ),
-                ],
-              ),
-              StatefulShellBranch(routes: [
+                          routes: [
+                            GoRoute(
+                              path: kHomeScreen,
+                              name: kHomeScreen,
+                              builder: (context, state) {
+                                return const HomeScreen();
+                              },
+                            ),
+                          ],
+                        ),
+              StatefulShellBranch(
+                  routes: [
                 GoRoute(
                   path: kGroupListScreen,
                   name: kGroupListScreen,
                   builder: (context, state) {
                     return const GroupListScreen();
                   },
-                  /* routes: [
+                  routes: [
                     GoRoute(
                     path: kFilesListScreen,
                     name: kFilesListScreen,
@@ -65,10 +67,10 @@ class WebRouter {
                       return const FilesListScreen();
                     }
                     )
-                  ]*/
+                  ]
                 ),
               ]),
-              StatefulShellBranch(
+              /*StatefulShellBranch(
                 routes: [
                   GoRoute(
                     path: kFilesListScreen,
@@ -78,7 +80,7 @@ class WebRouter {
                     },
                   ),
                 ],
-              ),
+              ),*/
               StatefulShellBranch(
                 routes: [
                   GoRoute(

@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 
@@ -13,7 +12,7 @@ Widget customCashedImage({
     height: height,width:width,
     imageUrl: imageUrl,
     fit: fit ?? BoxFit.contain,
-    placeholder: (context, url) => SizedBox(),
+    placeholder: (context, url) => const SizedBox(),
     errorWidget: (context, url, error) =>const Icon(Icons.error),
   );
 }

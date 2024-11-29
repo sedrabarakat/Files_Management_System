@@ -48,7 +48,7 @@ Widget fileLabel({required BuildContext context}) {
               child:IconButton(
                   onPressed: () {
                     bloc.pickFile().then((val){
-                    //  bloc.add(CreateFileEvent(groupId: bloc.fileVersions[0].groupId!));
+                      bloc.add(CreateFileEvent(groupId: bloc.fileVersions[0].groupId!));
                     });
                   },
                   icon: const Icon(
@@ -157,8 +157,8 @@ Widget labelInformation({
           color: ColorsManager.black,
           context: context
         ),),
-        Expanded(child: SizedBox()),
-        Text("$data" ,style: StyleManager.mediumPoppinsStyle(
+        const Expanded(child: SizedBox()),
+        Text(data ,style: StyleManager.mediumPoppinsStyle(
             context: context,
           color: ColorsManager.gray
         ),

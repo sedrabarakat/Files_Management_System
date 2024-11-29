@@ -1,8 +1,6 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
-import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/error_handler/network_exceptions.dart';
 
 import '../../data/model/file_model.dart';
@@ -20,7 +18,7 @@ abstract class FileRepo {
  Future<Either<NetworkExceptions,String>>saveFile({
    required String name,
    required int groupId,
-   required File file,
+   required List<int> file,
    int ? id
  });
 

@@ -7,6 +7,7 @@ import 'core/locator/locator.dart';
 import 'core/routing/web_router.dart';
 import 'core/theme/web_theme.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/files/presentation/bloc/files_bloc/bloc.dart';
 
 
 class MyApp extends StatelessWidget {
@@ -21,6 +22,7 @@ class MyApp extends StatelessWidget {
           BlocProvider(
             create: (context) => AuthBloc(getIt()),
           ),
+          BlocProvider(create: (context) => FilesBloc(getIt()),)
         ],
         child: EasyLocalization(
           supportedLocales: const [Locale('en'), Locale('ar')],

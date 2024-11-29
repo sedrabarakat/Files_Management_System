@@ -1,21 +1,18 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first, avoid_print
 import 'package:dartz/dartz.dart';
-import 'package:dio/dio.dart';
 import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/api/api_config.dart';
-import 'package:internet_apps/core/domain/error_handler/network_exceptions.dart';
-import 'package:internet_apps/core/locator/locator.dart';
-import 'package:internet_apps/features/auth/data/models/user_model.dart';
-import 'package:internet_apps/features/groups/data/models/group_model.dart';
 import '../../../../core/domain/network/services/api_service.dart';
-import '../../../../core/domain/network/services/dio_client.dart';
 
 abstract class GroupRemoteData {
   Future<BaseModel> createGroup(String name, String discription);
   Future<BaseModel> getAllGroups(int userId);
-  Future<List<GroupModel>> getInvitations(int userId);
+  Future<BaseModel> getInvitations(int userId);
   Future<Unit> deleteGroup(int groupId);
-  Future<List<UserModel>> getGroupMembers(int groupId);
+  Future<BaseModel> getGroupMembers(int groupId);
+  Future<BaseModel> getMyGroup();
+  Future<BaseModel> inviteusers(List<int> usersIds, int groupIds);
+  Future<BaseModel> getAllUsers();
 }
 
 class GroupRemoteDataImp implements GroupRemoteData {
@@ -41,65 +38,37 @@ class GroupRemoteDataImp implements GroupRemoteData {
 
   @override
   Future<Unit> deleteGroup(int groupId) async {
-    try {
-      var response = await getIt<DioClient>().delete(
-          ApiConfig.deleteGroup(groupId),
-          options: Options(headers: {"Authorization": "Bearer $token"}));
-
-      print(response.data);
-      if (response.statusCode == 200) {
-        print(response.data['message']);
-        return unit;
-      } else {
-        throw Exception(response.data['message'] ?? 'Unknown error occurred');
-      }
-    } on DioException catch (e) {
-      print('DioException: ${e.message}');
-      throw Exception(e.toString());
-    }
+    final response = await apiServices.delete(ApiConfig.deleteGroup(groupId));
+    return response;
   }
 
   @override
-  Future<List<UserModel>> getGroupMembers(int groupId) async {
-    try {
-      var response =
-          await getIt<DioClient>().get(ApiConfig.groupMembers(groupId),
-              options: Options(
-                headers: {"Authorization": "Bearer $token"},
-              ));
-      if (response.statusCode == 200) {
-        List<dynamic> body = response.data['data'];
-        List<UserModel> users = body.map((item) {
-          return UserModel.fromJson(item);
-        }).toList();
-        return users;
-      } else {
-        throw Exception(response.data['message'] ?? 'Unknown error occurred');
-      }
-    } on DioException catch (e) {
-      print('DioException: ${e.message}');
-      throw Exception(e.toString());
-    }
+  Future<BaseModel> getInvitations(int userId) async {
+    final response = await apiServices.get(ApiConfig.getInvitations(userId));
+    return BaseModel(data: response['data']);
   }
 
   @override
-  Future<List<GroupModel>> getInvitations(int userId) async {
-    try {
-      var response = await getIt<DioClient>().get(
-        ApiConfig.getInvitations(userId),
-      );
-      if (response.statusCode == 200) {
-        List<dynamic> body = response.data['data'];
-        List<GroupModel> groups = body.map((item) {
-          return GroupModel.fromMap(item);
-        }).toList();
-        return groups;
-      } else {
-        throw NetworkExceptions.getAllNetworkExceptions();
-      }
-    } on DioException catch (e) {
-      print('DioException: ${e.response!.data['message']}');
-      throw Exception(e.toString());
-    }
+  Future<BaseModel> getMyGroup() async {
+    final response = await apiServices.get(ApiConfig.myGroup);
+    return BaseModel(data: response['data']);
+  }
+  @override
+  Future<BaseModel> getAllUsers() async {
+    final response = await apiServices.get(ApiConfig.allusers);
+    return BaseModel(data: response['data']);
+  }
+
+  @override
+  Future<BaseModel> getGroupMembers(int groupId) async {
+    final response = await apiServices.get(ApiConfig.groupMembers(groupId));
+    return BaseModel(data: response['data']);
+  }
+
+  @override
+  Future<BaseModel> inviteusers(List<int> usersIds, int groupIds) async {
+    final response = await apiServices.post(ApiConfig.inviteusers,
+        body: {"user_ids": usersIds, "group_id": groupIds});
+    return BaseModel(data: response['data']);
   }
 }

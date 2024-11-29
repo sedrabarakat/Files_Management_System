@@ -1,13 +1,34 @@
 import 'package:hive_flutter/adapters.dart';
 
-class HiveService {
-  static Box? Auth_Box;
-  static Box? userBox;
+import '../../../features/auth/data/models/user_model.dart';
 
-  static Future<void> initilized() async {
-    Auth_Box = await Hive.openBox('AuthBox');
-   
-    userBox = await Hive.openBox('userBox');
-    userBox!.put("mood", true);
+
+
+class HiveService{
+  static Box? authBox;
+  static Box<UserModel>? userBox;
+
+
+  static Future<void>initilized() async {
+    authBox = await Hive.openBox('AuthBox');
+    Hive.registerAdapter(UserModelAdapter());
+    userBox = await Hive.openBox<UserModel>('userBox');
+
+
+    authBox!.put("mood", true);
+
+
+
+
+
+
+
   }
+
+
+
+
+
+
+
 }

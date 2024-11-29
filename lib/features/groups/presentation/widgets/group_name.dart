@@ -19,6 +19,7 @@ class _GroupNameState extends State<GroupName> {
   @override
   Widget build(BuildContext context) {
     return MouseRegion(
+
       onEnter: (_) {
         setState(() {
           isHovered = true;

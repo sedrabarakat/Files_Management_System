@@ -22,16 +22,13 @@ class GetAllGroupsEvent extends GroupEvent {
   GetAllGroupsEvent({required this.userId});
 }
 
+class GetMyGroupsEvent extends GroupEvent {
+}
+
 class GetAllGroupsMembersEvent extends GroupEvent {
   final int groupId;
 
   GetAllGroupsMembersEvent({required this.groupId});
-}
-
-class GetMyGroupsEvent extends GroupEvent {
-  final int userId;
-
-  GetMyGroupsEvent({required this.userId});
 }
 
 class SortGroupsEvent extends GroupEvent {
@@ -41,5 +38,14 @@ class SortGroupsEvent extends GroupEvent {
   SortGroupsEvent({
     required this.sortByName,
     required this.groups,
+  });
+
+}
+
+
+class GetInvitationsEvent extends GroupEvent {
+  final int userId ;
+  GetInvitationsEvent({
+    required this.userId,
   });
 }

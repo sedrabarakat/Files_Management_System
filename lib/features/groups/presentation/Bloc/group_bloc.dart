@@ -16,7 +16,6 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     on<GroupEvent>((event, emit) async {
       if (event is GetAllGroupsEvent) {
         emit(LoadingState());
-
         final result = await groupsUseCases.getAllGroupsUseCase(event.userId);
         result.fold((failure) {
           emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
@@ -27,13 +26,24 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
 
       if (event is GetMyGroupsEvent) {
         emit(LoadingState());
-        // final result = await allGroupsUsecase(event.userId);
-        // result.fold((failure) {
-        //   emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
-        // }, (result) {
-        //   emit(LoadedGroupState(groups: result));
-        // });
+        final result = await groupsUseCases.getMyGroup();
+        result.fold((failure) {
+          emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
+        }, (result) {
+          emit(LoadedMyGroupState(groups: result));
+        });
       }
+
+      if (event is GetInvitationsEvent) {
+        emit(LoadingState());
+        final result = await groupsUseCases.getInvitations(event.userId);
+        result.fold((failure) {
+          emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
+        }, (result) {
+          emit(LoadedInvitationsGroupState(groups: result));
+        });
+      }
+
       if (event is CreateGroupEvent) {
         emit(LoadingState());
         final result = await groupsUseCases.createGroupUseCase(
@@ -64,6 +74,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
           emit(LoadedGroupMembersState(members: members));
         });
       }
+
       if (event is DeleteGroupEvent) {
         emit(LoadingState());
         final result = await groupsUseCases.deleteGroupUseCase(event.groupId);

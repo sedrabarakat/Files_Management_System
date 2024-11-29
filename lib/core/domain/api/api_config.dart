@@ -1,7 +1,8 @@
 class ApiConfig {
-  static const String baseUrl = 'http://127.0.0.1:8000/api/';
-  static const String groups = 'groups/';
-  static const String files = 'files/';
+
+  static const String baseUrl = 'http://localhost:8000/api/';
+  static const String groups='groups/';
+  static const String files='files/';
 
   //user
   static const String login = '${baseUrl}login';
@@ -13,6 +14,13 @@ class ApiConfig {
   static String deleteGroup(int groupId) => '${baseUrl}groups/$groupId';
   static String groupMembers(int groupId) => '${baseUrl}groups/$groupId/users';
   static String getInvitations(int userId) =>'${baseUrl}users/invitations/$userId';
+  static const myGroup = '${baseUrl}groups/getMyGroups';
+  static const inviteusers = '${baseUrl}groups/invitation';
+  static const allusers = '${baseUrl}users/all';
+
+
+
+
 
   //files
   static const String getGroupFiles = '$baseUrl$files$groups'; //

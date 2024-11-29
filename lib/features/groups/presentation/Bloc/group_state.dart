@@ -16,6 +16,16 @@ class LoadedGroupState extends GroupState {
 
   LoadedGroupState({required this.groups});
 }
+class LoadedInvitationsGroupState extends GroupState {
+  final List<Group> groups;
+
+  LoadedInvitationsGroupState({required this.groups});
+}
+class LoadedMyGroupState extends GroupState {
+  final List<Group> groups;
+
+  LoadedMyGroupState({required this.groups});
+}
 
 class LoadedGroupMembersState extends GroupState {
   final List<UserModel> members;
@@ -23,11 +33,7 @@ class LoadedGroupMembersState extends GroupState {
   LoadedGroupMembersState({required this.members});
 }
 
-class LoadedMyGroupState extends GroupState {
-  final List<Group> groups;
 
-  LoadedMyGroupState({required this.groups});
-}
 
 class LoadingState extends GroupState {}
 

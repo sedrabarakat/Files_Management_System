@@ -57,9 +57,10 @@ class GroupsRepositoryImp implements GroupsRepository {
       int groupId) async {
     if (await networkInfo.isConnected) {
       try {
-        final result = await groupRemoteData.getGroupMembers(groupId);
+        final BaseModel baseModel = await groupRemoteData.getGroupMembers(groupId);
+        List<UserModel> users =List.generate(baseModel.data.length, (index)=> UserModel.fromJson(baseModel.data[index]));
         print("repo right");
-        return Right(result);
+        return Right(users);
       } catch (e) {
         print("repo left");
         return Left(NetworkExceptions.getException(e));
@@ -85,16 +86,40 @@ class GroupsRepositoryImp implements GroupsRepository {
     }
   }
 
-  @override
-  Future<Either<NetworkExceptions, Group>> addUsers(
-      int groupId, List<int> usersIds) async {
-    // TODO: implement createGroup
-    throw UnimplementedError();
-  }
 
   @override
-  Future<Either<NetworkExceptions, List<Group>>> getInvitations(int userId) {
-    // TODO: implement getInvitations
-    throw UnimplementedError();
+  Future<Either<NetworkExceptions, List<Group>>> getInvitations(int userId) async{
+    if (await networkInfo.isConnected) {
+      try {
+        List<Group> groupList = [];
+        BaseModel baseModel = await groupRemoteData.getInvitations(userId);
+        for (int i = 0; i < baseModel.data.length; i++) {
+          groupList.add(GroupModel.fromMap(baseModel.data[i]));
+        }
+        return Right(groupList);
+      } catch (e) {
+        return Left(NetworkExceptions.getException(e));
+      }
+    } else {
+      return const Left(NetworkExceptions.noInternetConnection());
+    }
+  }
+  
+  @override
+  Future<Either<NetworkExceptions, List<Group>>> getMyGroups() async {
+    if (await networkInfo.isConnected) {
+      try {
+        List<Group> groupList = [];
+        BaseModel baseModel = await groupRemoteData.getMyGroup();
+        for (int i = 0; i < baseModel.data.length; i++) {
+          groupList.add(GroupModel.fromMap(baseModel.data[i]));
+        }
+        return Right(groupList);
+      } catch (e) {
+        return Left(NetworkExceptions.getException(e));
+      }
+    } else {
+      return const Left(NetworkExceptions.noInternetConnection());
+    }
   }
 }

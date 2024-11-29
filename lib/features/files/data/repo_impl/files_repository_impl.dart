@@ -1,12 +1,12 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:dartz/dartz.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/error_handler/network_exceptions.dart';
 import 'package:internet_apps/features/files/data/model/file_model.dart';
 import 'package:internet_apps/features/files/domain/repo/files_repository.dart';
 import '../data_source/remote.dart';
-
+import 'package:universal_html/html.dart' as universal_html;
 class FileRepoImpl extends FileRepo{
   FilesRemoteSource filesRemoteSource;
 
@@ -44,19 +44,40 @@ class FileRepoImpl extends FileRepo{
   @override
   Future<Either<NetworkExceptions,File>> downloadFile({required int fileId, required int fileVer,
   required String fileName})async {
+    try{
+      var list =await filesRemoteSource.downloadFile(fileId: fileId, fileVer: fileVer);
+      print(list);
+      Uint8List uint8list = Uint8List.fromList(list);
+      // Create a Blob object
+      final blob = universal_html.Blob([uint8list],'application/pdf');
 
-      /*var list =await filesRemoteSource.downloadFile(fileId: fileId, fileVer: fileVer);
-      String utf8String = utf8.decode(list);
-      List<int> binaryData = utf8.encode(utf8String);*/
+      // Generate a URL for the Blob
+      final url = universal_html.Url.createObjectUrlFromBlob(blob);
 
-    String? selectedDirectory = await FilePicker.platform.getDirectoryPath();
+      // Create an anchor element and configure it
+      final anchor = universal_html.AnchorElement(href: url)
+        ..download = fileName // Set the suggested file name
+        ..style.display = 'none'; // Hide the anchor element
 
+      // Add the anchor element to the document
+      universal_html.document.body?.append(anchor);
+
+      // Trigger the "Save As" dialog by simulating a click
+      anchor.click();
+
+      // Clean up: remove the anchor element and release the object URL
+      anchor.remove();
+      universal_html.Url.revokeObjectUrl(url);
 
       File file = File("");
-      /*await file.writeAsBytes(binaryData);*/
-      print('File downloaded and saved at:');
+
+      print('PDF saved as $fileName');
 
       return Right(file);
+    }
+    catch(error){
+      return left(NetworkExceptions.getException(error));
+    }
 
 
   }
@@ -80,7 +101,7 @@ class FileRepoImpl extends FileRepo{
 
   @override
   Future<Either<NetworkExceptions, String>> saveFile({
-    required String name, required int groupId, required File file, int? id})
+    required String name, required int groupId, required List<int> file, int? id})
   async{
     try{
       BaseModel baseModel=await filesRemoteSource.saveFile(name: name, groupId: groupId,id: id,file: file);

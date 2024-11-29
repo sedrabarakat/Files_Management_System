@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:internet_apps/features/groups/domain/entities/group.dart';
-
 import '../../../../core/helpers/dimensions_helper.dart';
 import '../../../../core/helpers/responsive_helper.dart';
 import 'group_item.dart';
@@ -25,15 +24,13 @@ class GroupBuilder extends StatelessWidget {
                   : ResponsiveHelper.isMobile(context)
                       ? 1
                       : 0,
-          mainAxisExtent: DimensionsHelper.heightPercentage(context, 23),
+          mainAxisExtent: DimensionsHelper.heightPercentage(context, 30),
           mainAxisSpacing: DimensionsHelper.heightPercentage(context, 5),
           crossAxisSpacing: DimensionsHelper.widthPercentage(context, 2),
         ),
         itemCount: groups.length,
         itemBuilder: (context, index) {
-          return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: GroupItem(group: groups[index]));
+          return GroupItem(group: groups[index]);
         },
       ),
     );

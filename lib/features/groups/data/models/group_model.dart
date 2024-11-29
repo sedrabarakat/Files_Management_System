@@ -9,19 +9,22 @@ class GroupModel extends Group {
       {required super.id,
       required super.name,
       required super.description,
-      required super.created_at});
+      required super.created_at,
+      required super.role});
 
   Group copyWith({
     int? id,
     String? name,
     String? description,
     String? created_at,
+    String? role,
   }) {
     return Group(
-    id:   id ?? this.id,
-    name:   name ?? this.name,
-    description:   description ?? this.description,
-      created_at:  created_at ?? this.created_at,
+      id: id ?? this.id,
+      name: name ?? this.name,
+      description: description ?? this.description,
+      created_at: created_at ?? this.created_at,
+      role: role ?? this.role,
     );
   }
 
@@ -31,24 +34,19 @@ class GroupModel extends Group {
       'name': name,
       'description': description,
       'created_at': created_at,
+      'role': role,
     };
   }
 
- factory GroupModel.fromMap(Map<String, dynamic> map) {
-    try {
-      return GroupModel(
-        id: map['id'] as int, 
-        name: map['name'] as String,
-        description: map['description'] as String,
-        created_at: map['created_at'] as String,
-      );
-    } catch (e) {
-      print('Error parsing GroupModel: $e');
-      throw Exception('Failed to parse GroupModel: $e');
-    }
+  factory GroupModel.fromMap(Map<String, dynamic> map) {
+    return GroupModel(
+      id: map['id'] as int,
+      name: map['name'] as String,
+      description: map['description'] as String,
+      created_at: map['created_at'] as String,
+      role: map['pivot']['role'] as String,
+    );
   }
-
-
 
   String toJson() => json.encode(toMap());
 
@@ -57,7 +55,7 @@ class GroupModel extends Group {
 
   @override
   String toString() {
-    return 'Group(id: $id, name: $name, description: $description, created_at: $created_at)';
+    return 'Group(id: $id, name: $name, description: $description, created_at: $created_at, role: $role)';
   }
 
   @override
@@ -67,7 +65,8 @@ class GroupModel extends Group {
     return other.id == id &&
         other.name == name &&
         other.description == description &&
-        other.created_at == created_at;
+        other.created_at == created_at &&
+        other.role == role;
   }
 
   @override
@@ -75,8 +74,7 @@ class GroupModel extends Group {
     return id.hashCode ^
         name.hashCode ^
         description.hashCode ^
-        created_at.hashCode;
+        created_at.hashCode ^
+        role.hashCode;
   }
-  }
-  
-
+}

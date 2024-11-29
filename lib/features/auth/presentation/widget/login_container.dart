@@ -60,6 +60,7 @@ Widget loginContainer({
             CustomTextFormField(
               textFieldHintColor: ColorsManager.primary.withOpacity(.4),
               controller: passwordController,
+              obscureText: true,
               hintText: "password".tr(),
               validator: (value) => ValidatorManager.instance
                   .validatePassword(passwordController.text),

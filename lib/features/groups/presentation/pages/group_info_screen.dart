@@ -40,23 +40,33 @@ class GroupInfoScreen extends StatelessWidget {
                       const SizedBox(
                         width: 10,
                       ),
-                      IconButton(
-                          onPressed: () {
-                            editGroupName(context, group.id, group.name);
-                          },
-                          icon: const Icon(
-                            Icons.edit,
-                            color: ColorsManager.primary,
-                          )),
+                      group.role == "Admin"
+                          ? IconButton(
+                              onPressed: () {
+                                editGroupName(context, group.id, group.name);
+                              },
+                              icon: const Icon(
+                                Icons.edit,
+                                color: ColorsManager.primary,
+                              ))
+                          : const SizedBox(),
                     ],
                   ),
-                  IconButton(
-                      tooltip: 'delete group',
-                      onPressed: () {},
-                      icon: const Icon(
-                        Icons.delete_outline,
-                        color: ColorsManager.red,
-                      ))
+                  group.role == "Admin"
+                      ? IconButton(
+                          tooltip: 'delete group',
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            color: ColorsManager.red,
+                          ))
+                      : IconButton(
+                          tooltip: "leave group",
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.logout_rounded,
+                            color: ColorsManager.red,
+                          ))
                 ],
               ),
               const SizedBox(
@@ -78,12 +88,14 @@ class GroupInfoScreen extends StatelessWidget {
                                 style: const TextStyle(fontSize: 18),
                               ),
                             ),
-                            IconButton(
-                                tooltip: 'add_member'.tr(),
-                                onPressed: () {
-                                  addMember(context);
-                                },
-                                icon: const Icon(Icons.person_add)),
+                            group.role == "Admin"
+                                ? IconButton(
+                                    tooltip: 'add_member'.tr(),
+                                    onPressed: () {
+                                      addMember(context);
+                                    },
+                                    icon: const Icon(Icons.person_add))
+                                : const SizedBox(),
                           ],
                         ),
                         Expanded(

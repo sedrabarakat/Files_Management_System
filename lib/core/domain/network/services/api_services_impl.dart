@@ -5,17 +5,17 @@ import 'package:dio/dio.dart';
 import '../../error_handler/network_exceptions.dart';
 import 'api_service.dart';
 
-
 class ApiServicesImp implements ApiServices {
   final Dio _dio;
 
   ApiServicesImp(this._dio);
 
   @override
-  Future delete(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body,Options? option})  async {
+  Future delete(String path,
+      {Map<String, dynamic>? queryParams, Map<String, dynamic>? body}) async {
     try {
       final response =
-      await _dio.delete(path, queryParameters: queryParams, data: body);
+          await _dio.delete(path, queryParameters: queryParams, data: body);
       if (response.statusCode != 200) {
         throw NetworkExceptions.handleResponse(response);
       }
@@ -25,51 +25,62 @@ class ApiServicesImp implements ApiServices {
       throw NetworkExceptions.getException(e);
     }
   }
+
   @override
-  Future get(String path, {Map<String, dynamic>? queryParams,
-    Map<String, dynamic>? body,Options? options})async {
+  Future get(String path,
+      {Map<String, dynamic>? queryParams, Map<String, dynamic>? body}) async {
     try {
       final response =
           await _dio.get(path, queryParameters: queryParams, data: body);
+
+      if (response.statusCode == 201) {
+        return _handleResponseAsJson(response);
+      }
       if (response.statusCode != 200) {
         throw NetworkExceptions.handleResponse(response);
       }
+
       return _handleResponseAsJson(response);
     } catch (e) {
-     // print(e.response?.data);
+      // print(e.response?.data);
       print('GET error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
   }
 
   @override
-  Future patch(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body, FormData? formData})
-  async {
+  Future patch(String path,
+      {Map<String, dynamic>? queryParams,
+      Map<String, dynamic>? body,
+      FormData? formData}) async {
     try {
       final response =
-      await _dio.patch(path, queryParameters: queryParams, data: body);
+          await _dio.patch(path, queryParameters: queryParams, data: body);
       if (response.statusCode != 200) {
         throw NetworkExceptions.handleResponse(response);
       }
       return _handleResponseAsJson(response);
-    }  catch (e) {
+    } catch (e) {
       print('PATCH error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
   }
 
   @override
-  Future post(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body, FormData? formData,Options? options,
-    int doneStatusCode = 201})  async {
+  Future post(String path,
+      {Map<String, dynamic>? queryParams,
+      Map<String, dynamic>? body,
+      FormData? formData,
+      int doneStatusCode = 201}) async {
     try {
       final response =
-      await _dio.post(path, queryParameters: queryParams, data: body);
+          await _dio.post(path, queryParameters: queryParams, data: body);
       print(response.statusCode);
       if (response.statusCode != doneStatusCode && response.statusCode != 200) {
         throw NetworkExceptions.handleResponse(response);
       }
       return _handleResponseAsJson(response);
-    }  catch (e) {
+    } catch (e) {
       //print(e.response?.data);
       print('POST error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
@@ -77,10 +88,13 @@ class ApiServicesImp implements ApiServices {
   }
 
   @override
-  Future put(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body, FormData? formData}) async {
+  Future put(String path,
+      {Map<String, dynamic>? queryParams,
+      Map<String, dynamic>? body,
+      FormData? formData}) async {
     try {
       final response =
-      await _dio.put(path, queryParameters: queryParams, data: body);
+          await _dio.put(path, queryParameters: queryParams, data: body);
       if (response.statusCode != 200) {
         throw NetworkExceptions.handleResponse(response);
       }
@@ -91,6 +105,25 @@ class ApiServicesImp implements ApiServices {
     }
   }
 
+  @override
+  Future getFile(String path,
+      {Map<String, dynamic>? queryParams,
+      Map<String, dynamic>? body,
+      Options? options}) async {
+    try {
+      _dio.options.responseType = ResponseType.bytes;
+      _dio.options.connectTimeout = const Duration(seconds: 20);
+      final response =
+          await _dio.get(path, queryParameters: queryParams, data: body);
+      if (response.statusCode != 201) {
+        throw NetworkExceptions.handleResponse(response);
+      }
+      return response.data;
+    } catch (e) {
+      print('GET error Connection Exception => $e');
+      throw NetworkExceptions.getException(e);
+    }
+  }
 
   dynamic _handleResponseAsJson(Response response) {
     final responseAsJson = response.data.toString().isEmpty
