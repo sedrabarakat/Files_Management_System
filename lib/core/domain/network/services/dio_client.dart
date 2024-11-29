@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:internet_apps/core/data/data_sources/local.dart';
 
-const token = '1|JFKUyfCdlaTByXjPUvwvYR9QpRzGfgtiNUIMBwF7778c64aa';
+final token = HiveService.Auth_Box!.get('token');
 
 class DioClient {
   late final Dio _dio;

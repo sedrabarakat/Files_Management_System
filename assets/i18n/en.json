@@ -52,6 +52,13 @@
     "path": "Path",
 
     "arabic": "Arabic",
-    "english": "English"
+    "english": "English",
+
+    "delete_Group" : "delete group ",
+    "members":"Members",
+    "add_member":" add member",
+    "sraech_member":"srech member",
+    "group": "Groups"
+    
 
 }

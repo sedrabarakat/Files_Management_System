@@ -5,21 +5,17 @@ import 'package:dio/dio.dart';
 
 import 'package:flutter/foundation.dart';
 
+// ignore: depend_on_referenced_packages
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../data/models/error_model.dart';
-
-
-
-
 
 part 'network_exceptions.freezed.dart';
 
 @freezed
 abstract class NetworkExceptions with _$NetworkExceptions implements Exception {
   const factory NetworkExceptions.requestCancelled() = RequestCancelled;
-  const factory NetworkExceptions.unauthorizedRequest(String reason) =
-      UnauthorizedRequest;
+  const factory NetworkExceptions.unauthorizedRequest(String reason) = UnauthorizedRequest;
   const factory NetworkExceptions.loggingInRequired() = LoggingInRequired;
 
   const factory NetworkExceptions.badRequest() = BadRequest;

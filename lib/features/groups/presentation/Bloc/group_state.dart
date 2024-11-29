@@ -7,6 +7,8 @@ class InitialState extends GroupState {}
 
 
 class SuccessCreateState extends GroupState {}
+class SuccessDeleteState extends GroupState {}
+
 class InitialCreateState extends GroupState{}
 
 class LoadedGroupState extends GroupState {

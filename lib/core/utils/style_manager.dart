@@ -99,7 +99,7 @@ class StyleManager {
   //>>>>>>>>>borders<<<<<<<<<<<
   static OutlineInputBorder defaultBorderFields() {
     return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: ColorsManager.primary.withOpacity(.6)));
   }
 

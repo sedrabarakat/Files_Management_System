@@ -3,12 +3,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import 'package:internet_apps/core/locator/locator.dart';
-import 'package:internet_apps/features/files/domain/usecases/files_usecases.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_event.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_states.dart';
 import 'package:internet_apps/features/files/presentation/widget/file_label.dart';
-import 'package:lottie/lottie.dart';
 import '../widget/file_grid.dart';
 
 class FilesListScreen extends StatelessWidget {

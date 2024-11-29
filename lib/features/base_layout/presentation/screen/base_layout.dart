@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_apps/core/helpers/responsive_helper.dart';
@@ -19,14 +18,15 @@ class BaseLayout extends StatelessWidget {
             appBar: baseAppBar(context: context),
             body: Row(
               children: [
-                baseDrawer(navigationShell: navigationShell,context: context),
+                baseDrawer(navigationShell: navigationShell, context: context),
                 Expanded(child: navigationShell)
               ],
             ),
           )
         : Scaffold(
             appBar: baseAppBar(context: context),
-            drawer: baseDrawer(navigationShell: navigationShell,context: context),
+            drawer:
+                baseDrawer(navigationShell: navigationShell, context: context),
             body: navigationShell,
           );
   }

@@ -36,10 +36,11 @@ class DioHelper {
     _dio.options.headers['Content-Type'] = 'application/json';
     _dio.options.baseUrl = ApiConfig.baseUrl;
     _dio.options.responseType = ResponseType.plain;
-    _dio.options.connectTimeout = const Duration(seconds: 10);
+    _dio.options.connectTimeout = const Duration(seconds: 20);
     _dio.interceptors.add(PrettyDioLogger(
         requestHeader: true,
         requestBody: true,
+        
         responseBody: true,
         responseHeader: false,
         error: true,

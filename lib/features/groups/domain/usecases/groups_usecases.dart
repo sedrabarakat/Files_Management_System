@@ -23,11 +23,17 @@ class GetGroupsUseCases {
     return groupsRepository.deleteGroup(groupId);
   }
 
-  Future<Either<NetworkExceptions, List<UserModel>>> getMembersUseCase(int groupId) {
+  Future<Either<NetworkExceptions, List<UserModel>>> getMembersUseCase(
+      int groupId) {
     return groupsRepository.getMembers(groupId);
   }
 
-  Future<Either<NetworkExceptions, List<Group>>> getAllGroupsUseCase(int userId) {
+  Future<Either<NetworkExceptions, List<Group>>> getAllGroupsUseCase(
+      int userId) {
     return groupsRepository.getAllGroups(userId);
+  }
+
+  Future<Either<NetworkExceptions, List<Group>>> getInvitations(int userId) {
+    return groupsRepository.getInvitations(userId);
   }
 }

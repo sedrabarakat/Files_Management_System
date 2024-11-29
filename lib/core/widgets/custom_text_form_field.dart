@@ -9,25 +9,26 @@ import '../utils/style_manager.dart';
 class CustomTextFormField extends StatefulWidget {
   CustomTextFormField(
       {super.key,
-        this.textInputAction = TextInputAction.next,
-        this.keyboardType = TextInputType.text,
-        this.controller,
-        this.prefixIconData,
-        this.hintText,
-        this.obscureText = false,
-        this.suffixIcon = false,
-        this.validator,
-        this.onChanged,
-        this.onTap,
-        this.autofocus = false,
-        this.readOnly = false,
-        this.maxLine = 1,
-        this.minLine = 1,
-        this.fillColor = CupertinoColors.white,
-        this.textFieldHintColor = ColorsManager.gray,
-        this.helperText,
-        this.filled=false,
-        this.inputBorder,this.suffixIconData});
+      this.textInputAction = TextInputAction.next,
+      this.keyboardType = TextInputType.text,
+      this.controller,
+      this.prefixIconData,
+      this.hintText,
+      this.obscureText = false,
+      this.suffixIcon = false,
+      this.validator,
+      this.onChanged,
+      this.onTap,
+      this.autofocus = false,
+      this.readOnly = false,
+      this.maxLine = 1,
+      this.minLine = 1,
+      this.fillColor = CupertinoColors.white,
+      this.textFieldHintColor = ColorsManager.gray,
+      this.helperText,
+      this.filled = false,
+      this.inputBorder,
+      this.suffixIconData});
 
   final TextInputAction textInputAction;
   final TextInputType keyboardType;
@@ -69,7 +70,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       readOnly: widget.readOnly,
       autofocus: widget.autofocus,
       validator: widget.validator ??
-              (String? val) {
+          (String? val) {
             if (val!.trim().isEmpty) return 'Filed is required*';
             return null;
           },
@@ -80,45 +81,44 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       obscureText: widget.obscureText,
       controller: widget.controller,
       cursorColor: ColorsManager.primary,
-      style: TextStyle(
-        fontSize: 15,color: ColorsManager.primary
-      ),
+      style: const TextStyle(fontSize: 15, color: ColorsManager.primary),
       decoration: InputDecoration(
-          helperMaxLines: 2,
-          helperText: widget.helperText,
-          contentPadding:
-          const EdgeInsets.symmetric(horizontal: AppPadding.p12),
-          border: widget.inputBorder?? StyleManager.defaultBorderFields(),
-          enabledBorder:  widget.inputBorder?? StyleManager.defaultBorderFields(),
-          focusedBorder:  widget.inputBorder?? StyleManager.defaultBorderFields(),
-          filled: widget.filled,
-          fillColor: widget.fillColor,
-          hintStyle: TextStyle(fontSize: 15, color: widget.textFieldHintColor),
-          prefixIcon: widget.prefixIconData == null
-              ? null
-              : Icon(
-            widget.prefixIconData,
-            color: widget.readOnly ?ColorsManager.gray :ColorsManager.primary ,
-            // size:  AppSize.s24,
-          ),
-          suffixIcon:
-          (widget.suffixIconData!=null)
-              ? Icon(widget.suffixIconData)
-              : widget.suffixIcon
-              ? IconButton(
-              onPressed: () {
-                showPassword();
-              },
-              icon: Icon(
-                widget.obscureText ? CupertinoIcons.eye_slash :Icons.remove_red_eye ,
-                color: !widget.obscureText
-                    ? ColorsManager.primary
+        helperMaxLines: 2,
+        helperText: widget.helperText,
+        contentPadding: const EdgeInsets.symmetric(horizontal: AppPadding.p12),
+        border: widget.inputBorder ?? StyleManager.defaultBorderFields(),
+        enabledBorder: widget.inputBorder ?? StyleManager.defaultBorderFields(),
+        focusedBorder: widget.inputBorder ?? StyleManager.defaultBorderFields(),
+        filled: widget.filled,
+        fillColor: widget.fillColor,
+        hintStyle: TextStyle(fontSize: 15, color: widget.textFieldHintColor),
+        prefixIcon: widget.prefixIconData == null
+            ? null
+            : Icon(
+                widget.prefixIconData,
+                color: widget.readOnly
+                    ? ColorsManager.gray
                     : ColorsManager.primary,
-              ))
-              : null,
-          hintText: widget.hintText,),
+                // size:  AppSize.s24,
+              ),
+        suffixIcon: (widget.suffixIconData != null)
+            ? Icon(widget.suffixIconData)
+            : widget.suffixIcon
+                ? IconButton(
+                    onPressed: () {
+                      showPassword();
+                    },
+                    icon: Icon(
+                      widget.obscureText
+                          ? CupertinoIcons.eye_slash
+                          : Icons.remove_red_eye,
+                      color: !widget.obscureText
+                          ? ColorsManager.primary
+                          : ColorsManager.primary,
+                    ))
+                : null,
+        hintText: widget.hintText,
+      ),
     );
   }
 }
-
-

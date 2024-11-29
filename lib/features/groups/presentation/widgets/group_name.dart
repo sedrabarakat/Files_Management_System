@@ -1,12 +1,13 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
-import '../../../../core/theme/colors.dart';
 
 class GroupName extends StatefulWidget {
-  const GroupName({super.key, required this.name, required this.date});
+  const GroupName({
+    super.key,
+    required this.name,
+  });
   final String name;
-  final String date;
 
   @override
   State<GroupName> createState() => _GroupNameState();
@@ -23,27 +24,19 @@ class _GroupNameState extends State<GroupName> {
           isHovered = true;
         });
       },
+      
       onExit: (_) {
         setState(() {
           isHovered = false;
         });
       },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            widget.name,
-            style: TextStyle(
-              fontSize: 18,
-              decoration:
-                  isHovered ? TextDecoration.underline : TextDecoration.none,
-            ),
-          ),
-          Text(
-            "created at: ${DateFormat('yyyy-MM-dd').format(DateTime.parse((widget.date)))}",
-            style: const TextStyle(color: ColorsManager.gray, fontSize: 14),
-          ),
-        ],
+      child: Text(
+        widget.name,
+        style: TextStyle(
+          fontSize: 18,
+          decoration:
+              isHovered ? TextDecoration.underline : TextDecoration.none,
+        ),
       ),
     );
   }

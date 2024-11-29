@@ -11,7 +11,7 @@ class ColorsManager {
 
 
   static const Color primary = Color.fromARGB(255, 74, 0, 183);
-  static const Color secondary = Color.fromARGB(255, 52, 4, 126);
+  static const Color secondary = Color.fromARGB(255, 177, 144, 226);
 
 /*  static const Color primary = Color.fromARGB(255, 93, 9, 148);
   static const Color secondary =  Color.fromARGB(255, 208, 172, 212);*/

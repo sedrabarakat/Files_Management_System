@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
           supportedLocales: const [Locale('en'), Locale('ar')],
           path: 'assets/i18n',
           fallbackLocale: const Locale('en'),
-          startLocale: const Locale('ar'),
+          startLocale: const Locale('en'),
           saveLocale: false,
           useOnlyLangCode: false,
           child: ThemeProvider(

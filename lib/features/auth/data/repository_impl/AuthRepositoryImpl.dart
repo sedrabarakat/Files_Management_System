@@ -21,6 +21,7 @@ class AuthRepositoryImpl extends AuthRepository {
       BaseModel baseModel= await authRemoteSource.login(email: email, password: password);
       UserModel userModel= UserModel.fromJson(baseModel.data['user']);
       DioHelper.setToken(baseModel.data['token']);
+     // await HiveService.Auth_Box!.put('id', baseModel.data['id']);
       return Right(userModel);
     }
     catch (error) {

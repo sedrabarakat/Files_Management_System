@@ -46,7 +46,7 @@ class CreateIcon extends StatelessWidget {
                                     .validateName(name.text),
                               ),
                               const SizedBox(
-                                height: 25,
+                                height: 20,
                               ),
                               CustomTextFormField(
                                 controller: description,
@@ -89,6 +89,7 @@ class CreateIcon extends StatelessWidget {
                         return Center(
                           child: CustomButton(
                             width: 300,
+                            height: 50,
                             onPress: () {
                               if (formKey.currentState!.validate()) {
                                 GroupBloc.get(context).add(CreateGroupEvent(
@@ -107,7 +108,7 @@ class CreateIcon extends StatelessWidget {
             });
       },
       icon: const Icon(
-        Icons.group_outlined,
+        Icons.group_add_outlined,
         color: ColorsManager.primary,
       ),
     );

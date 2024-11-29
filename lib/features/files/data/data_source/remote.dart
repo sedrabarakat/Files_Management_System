@@ -1,7 +1,5 @@
 import 'dart:io';
-import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/api/api_config.dart';
 import 'package:internet_apps/core/domain/network/dio_services/dio_helper.dart';

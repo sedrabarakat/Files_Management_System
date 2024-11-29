@@ -77,4 +77,6 @@ class GroupModel extends Group {
         description.hashCode ^
         created_at.hashCode;
   }
-}
+  }
+  
+

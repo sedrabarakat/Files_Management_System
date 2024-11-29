@@ -30,10 +30,10 @@ class CustomButton extends StatelessWidget {
       child: Container(
         alignment: Alignment.center,
         height: height ?? 70,
-        width: MediaQuery.of(context).size.width,
+        width:width,
         decoration: BoxDecoration(
           color: ColorsManager.primary,
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: CustomText(
           title: title,

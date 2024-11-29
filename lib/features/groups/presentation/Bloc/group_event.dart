@@ -10,6 +10,12 @@ class CreateGroupEvent extends GroupEvent {
   CreateGroupEvent({required this.name, required this.description});
 }
 
+class DeleteGroupEvent extends GroupEvent {
+  final int groupId;
+
+  DeleteGroupEvent({required this.groupId});
+}
+
 class GetAllGroupsEvent extends GroupEvent {
   final int userId;
 

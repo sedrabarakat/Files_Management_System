@@ -1,14 +1,10 @@
-import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
-
 import 'package:dartz/dartz.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/error_handler/network_exceptions.dart';
 import 'package:internet_apps/features/files/data/model/file_model.dart';
 import 'package:internet_apps/features/files/domain/repo/files_repository.dart';
-import 'package:path_provider/path_provider.dart';
 import '../data_source/remote.dart';
 
 class FileRepoImpl extends FileRepo{

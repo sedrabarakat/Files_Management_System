@@ -64,6 +64,15 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
           emit(LoadedGroupMembersState(members: members));
         });
       }
+      if (event is DeleteGroupEvent) {
+        emit(LoadingState());
+        final result = await groupsUseCases.deleteGroupUseCase(event.groupId);
+        result.fold((failure) {
+          emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
+        }, (members) {
+          emit(SuccessDeleteState());
+        });
+      }
     });
   }
 }

@@ -35,7 +35,11 @@ class WebTheme {
           tileColor: ColorsManager.white,
           selectedTileColor: ColorsManager.primary,
         ),
-        shadowColor: ColorsManager.primary.withOpacity(.5));
+        shadowColor: ColorsManager.primary.withOpacity(.5),
+        iconTheme: IconThemeData(color: ColorsManager.primary)
+        );
+        
+        
   }
 
   // Dark Theme
