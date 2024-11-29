@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_apps/core/data/data_sources/local.dart';
+import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import 'package:internet_apps/core/locator/locator.dart';
 import 'package:internet_apps/core/theme/colors.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
@@ -14,10 +16,9 @@ class GroupListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          getIt<GroupBloc>()..add(GetAllGroupsEvent(userId: 1)),
+      create: (context) => getIt<GroupBloc>()..add(GetAllGroupsEvent(userId: HiveService.userBox!.get('user')!.id)),
       child: Container(
-        margin: const EdgeInsets.all(12),
+        margin: EdgeInsets.all(DimensionsHelper.widthPercentage(context, 2)),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             color: ColorsManager.gray.withOpacity(0.1)),

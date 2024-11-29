@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../theme/colors.dart';
 
@@ -27,7 +26,7 @@ class BoxDecorationManager {
         boxShadow: [
           BoxShadow(
             color: shadowColor ?? ColorsManager.primary.withOpacity(.35),
-            offset: Offset(4, 5),
+            offset: const Offset(4, 5),
             blurRadius: 10
           )
         ],
@@ -40,7 +39,7 @@ class BoxDecorationManager {
       boxShadow: [
         BoxShadow(
             color: shadowColor ?? Theme.of(context).shadowColor,
-            offset: Offset(4, 5),
+            offset: const Offset(4, 5),
             blurRadius: 10
         )
       ],

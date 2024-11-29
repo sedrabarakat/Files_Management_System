@@ -1,8 +1,6 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
-import '../../../../core/data/models/base_model.dart';
 import '../../../../core/domain/error_handler/network_exceptions.dart';
 import '../../data/model/file_model.dart';
 import '../repo/files_repository.dart';
@@ -26,7 +24,7 @@ class FilesUseCases{
   Future<Either<NetworkExceptions,String>>saveFile({
     required String name,
     required int groupId,
-    required File file,
+    required List<int> file,
     required int id
   }){
     return fileRepo.saveFile(name: name, groupId: groupId,file: file,id: id);
@@ -34,7 +32,7 @@ class FilesUseCases{
   Future<Either<NetworkExceptions,String>>createFile({
     required String name,
     required int groupId,
-    required File file,
+    required List<int> file,
   }){
     return fileRepo.saveFile(name: name, groupId: groupId,file: file);
   }

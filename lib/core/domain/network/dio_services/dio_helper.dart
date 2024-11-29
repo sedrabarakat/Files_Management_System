@@ -1,8 +1,5 @@
 import 'package:dio/dio.dart';
-
-
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-
 import '../../../data/data_sources/local.dart';
 import '../../api/api_config.dart';
 
@@ -18,8 +15,8 @@ class DioHelper {
 
   static Future<void> init() async {
     _dio = Dio();
-    if (HiveService.Auth_Box!.get('token')!=null) {
-      _token = HiveService.Auth_Box!.get('token');
+    if (HiveService.authBox!.get('token')!=null) {
+      _token = HiveService.authBox!.get('token');
     }
     _initApiClient();
   }
@@ -36,7 +33,7 @@ class DioHelper {
     _dio.options.headers['Content-Type'] = 'application/json';
     _dio.options.baseUrl = ApiConfig.baseUrl;
     _dio.options.responseType = ResponseType.plain;
-    _dio.options.connectTimeout = const Duration(seconds: 10);
+    _dio.options.connectTimeout = const Duration(seconds: 30);
     _dio.interceptors.add(PrettyDioLogger(
         requestHeader: true,
         requestBody: true,
@@ -50,7 +47,7 @@ class DioHelper {
       try {
         if (error.response?.statusCode == 401 &&
             !error.requestOptions.path.contains('refresh') &&
-            HiveService.Auth_Box!.get('token')!=null) {
+            HiveService.authBox!.get('token')!=null) {
           // final responseBody = await post(ApiConfig.refreshToken,
           //     body: {'refreshToken': CacheHelper.getString('refresh-token')});
           setTokenHeader();
@@ -80,7 +77,7 @@ class DioHelper {
   }
 
   static Future<void> setToken(String token) async {
-    HiveService.Auth_Box!.put('token', token);
+    HiveService.authBox!.put('token', token);
     _token = token;
     _dio.options.headers["Authorization"] = "Bearer $_token";
     print('Access token set');
@@ -92,7 +89,7 @@ class DioHelper {
   }
 
   static void removeToken() {
-    HiveService.Auth_Box!.delete('token');
+    HiveService.authBox!.delete('token');
     _token = null;
     _dio.options.headers["Authorization"] = null;
     print('Access token removed');
@@ -104,14 +101,6 @@ class DioHelper {
     _dio.options.headers["Accept-Language"]=lang;
   }
 
-  static void setBytesResponseType(){
-    _dio.options.responseType =ResponseType.bytes;
-    _dio.options.connectTimeout = const Duration(seconds: 60);
-  }
-  static void setPlainResponseType(){
-    _dio.options.responseType =ResponseType.plain;
-    _dio.options.connectTimeout = const Duration(seconds: 10);
-  }
 
   Dio get dio => _dio;
 }

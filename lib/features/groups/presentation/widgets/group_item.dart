@@ -1,7 +1,11 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:internet_apps/core/routing/web_router.dart';
 
 import 'package:internet_apps/core/theme/colors.dart';
+import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc.dart';
+import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_event.dart';
 import 'package:internet_apps/features/groups/domain/entities/group.dart';
 import 'package:internet_apps/features/groups/presentation/pages/group_info_screen.dart';
 
@@ -53,7 +57,13 @@ class GroupItem extends StatelessWidget {
       },
       child: Stack(
         children: [
-          const ListTile(),
+           ListTile(
+             selectedColor: ColorsManager.basicBackground,
+            onTap: (){
+              FilesBloc.get(context).add(GetGroupFilesEvent(group.id));
+              GoRouter.of(context).push("${WebRouter.kGroupListScreen}${WebRouter.kFilesListScreen}");
+            },
+          ),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: InkWell(

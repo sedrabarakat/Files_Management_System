@@ -1,4 +1,3 @@
-import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_apps/core/domain/network/dio_services/dio_helper.dart';
@@ -34,7 +33,7 @@ AppBar baseAppBar({required BuildContext context}) {
           ),
           SizedBox(
             width: DimensionsHelper.widthPercentage(context, 1),
-          ),Icon(
+          ),const Icon(
             Icons.folder_copy,
             color: ColorsManager.white,
           ),
@@ -77,7 +76,7 @@ Widget barMenu({
           enabled: false,
           child: Row(
             children: [
-              Icon(Icons.language,color: ColorsManager.black,),
+              const Icon(Icons.language,color: ColorsManager.black,),
               SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
               Text("language_settings".tr(),style: StyleManager.mediumPoppinsStyle(context: context,
                   color: ColorsManager.black),),
@@ -105,7 +104,7 @@ Widget barMenu({
               Text("theme".tr(),style: StyleManager.mediumPoppinsStyle(context: context,
                   color: ColorsManager.black),),
               const Expanded(child: SizedBox()),
-             DarkLightToggleWidget()
+             const DarkLightToggleWidget()
             ],
           )
         ),
@@ -117,7 +116,7 @@ Widget barMenu({
         PopupMenuItem(
           child:Row(
             children: [
-              Icon(Icons.logout,color: ColorsManager.black,),
+              const Icon(Icons.logout,color: ColorsManager.black,),
               SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
               Text("logout".tr(),style: StyleManager.mediumLobsterStyle(context: context,color: Colors.black),),
             ],

@@ -1,23 +1,27 @@
 
 
+import 'package:hive_flutter/adapters.dart';
 import 'package:json_annotation/json_annotation.dart';
 part 'user_model.g.dart';
 
 @JsonSerializable()
-class UserModel {
+@HiveType(typeId: 1)
+class UserModel  extends HiveObject{
+  @HiveField(0)
   final int id;
-  @JsonKey(name: "created_at")
+  @JsonKey(name: "created_at") @HiveField(1)
   final String createdAt;
-  @JsonKey(name: "updated_at")
+  @JsonKey(name: "updated_at") @HiveField(2)
   final String updatedAt;
-  @JsonKey(name: "role_id")
+  @JsonKey(name: "role_id") @HiveField(3)
   final int roleId;
-  @JsonKey(name: "first_name")
+  @JsonKey(name: "first_name") @HiveField(4)
   final String firstName;
-  @JsonKey(name: "last_name")
+  @JsonKey(name: "last_name") @HiveField(5)
   final String lastName;
+  @HiveField(6)
   final String email;
-  @JsonKey(name: "phone_number")
+  @JsonKey(name: "phone_number") @HiveField(7)
   final String phoneNumber;
 
   UserModel({

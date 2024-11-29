@@ -12,7 +12,7 @@ class ApiServicesImp implements ApiServices {
   ApiServicesImp(this._dio);
 
   @override
-  Future delete(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body,Options? option})  async {
+  Future delete(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body})  async {
     try {
       final response =
       await _dio.delete(path, queryParameters: queryParams, data: body);
@@ -27,7 +27,7 @@ class ApiServicesImp implements ApiServices {
   }
   @override
   Future get(String path, {Map<String, dynamic>? queryParams,
-    Map<String, dynamic>? body,Options? options})async {
+    Map<String, dynamic>? body})async {
     try {
       final response =
           await _dio.get(path, queryParameters: queryParams, data: body);
@@ -41,6 +41,7 @@ class ApiServicesImp implements ApiServices {
       throw NetworkExceptions.getException(e);
     }
   }
+
 
   @override
   Future patch(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body, FormData? formData})
@@ -59,7 +60,7 @@ class ApiServicesImp implements ApiServices {
   }
 
   @override
-  Future post(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body, FormData? formData,Options? options,
+  Future post(String path, {Map<String, dynamic>? queryParams, Map<String, dynamic>? body, FormData? formData,
     int doneStatusCode = 201})  async {
     try {
       final response =
@@ -87,6 +88,23 @@ class ApiServicesImp implements ApiServices {
       return _handleResponseAsJson(response);
     } catch (e) {
       print('PUT error Connection Exception => $e');
+      throw NetworkExceptions.getException(e);
+    }
+  }
+
+  @override
+  Future getFile(String path, {Map<String, dynamic>? queryParams,
+    Map<String, dynamic>? body,Options? options})async {
+    try {
+      _dio.options.responseType =ResponseType.bytes;
+      _dio.options.connectTimeout = const Duration(seconds: 20);
+      final response = await _dio.get(path, queryParameters: queryParams, data: body);
+      if (response.statusCode != 201) {
+        throw NetworkExceptions.handleResponse(response);
+      }
+      return response.data;
+    } catch (e) {
+      print('GET error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
   }

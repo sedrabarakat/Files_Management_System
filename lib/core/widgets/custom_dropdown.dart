@@ -45,7 +45,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
                 fontSize: 14, color: ColorsManager.gray
             )
         ),
-        SizedBox(height: 10,),
+        const SizedBox(height: 10,),
         DropdownButtonFormField(
           padding: EdgeInsets.zero,
           isDense: false,

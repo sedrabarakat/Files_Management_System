@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:bloc/bloc.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/features/files/domain/usecases/files_usecases.dart';
@@ -36,9 +35,10 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
   }
 
   List<FileModel>filesList=[];
+  int ? groupId;
   Future<void>getGroupFiles(GetGroupFilesEvent event,Emitter<FilesStates>emit)async{
     emit(LoadingGetGroupFilesState());
-    await filesUseCases.getGroupFiles(groupId: event.groupId).then(
+    await filesUseCases.getGroupFiles(groupId: 3).then(
         (value){
           value.fold((error){
             emit(ErrorGetGroupFilesState(error));
@@ -83,7 +83,6 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
     fileName: event.fileName)
         .then((value){
       value.fold((error){
-        print('hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh $error');
         emit(ErrorDownloadFilesState(error));
       }, (msg){
         emit (SuccessDownloadFilesState());
@@ -93,12 +92,13 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
 
   Future<void>createFile(CreateFileEvent event,Emitter<FilesStates>emit)async{
     emit(LoadingCreateFilesState());
-    await filesUseCases.createFile(name: chosenFileName!, groupId: event.groupId, file: chosenFile!)
+    await filesUseCases.createFile(name: chosenFileName!, groupId: event.groupId, file: chosenFileBytes!)
     .then((value){
       value.fold((error){
         emit(ErrorCreateFilesState(error));
       }, (msg){
         emit(SuccessCreateFilesState());
+       // add(GetGroupFilesEvent(3));
       });
     });
   }
@@ -112,14 +112,15 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       allowMultiple: false,
       type: FileType.custom,
-      allowedExtensions: ['csv', 'pdf', 'doc'],
+      allowedExtensions: ['csv', 'pdf', 'docx','txt'],
     ).then((value){
       if(value!=null) {
         chosenFileName = value.files.first.name;
        // chosenFile = File(value.files.single.path!); that will throw web error
-        chosenFileBytes=value.files.first.bytes; ///here islam
+        chosenFileBytes=value.files.first.bytes; ///here
         print(chosenFileBytes);
       }
+      return null;
     });
 
   }

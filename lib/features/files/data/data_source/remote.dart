@@ -1,11 +1,10 @@
 import 'dart:io';
-import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
 import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/api/api_config.dart';
-import 'package:internet_apps/core/domain/network/dio_services/dio_helper.dart';
 import 'package:internet_apps/core/domain/network/services/api_service.dart';
+
+import '../../../../core/domain/network/dio_services/dio_helper.dart';
 
 abstract class FilesRemoteSource{
   Future<BaseModel>getGroupFiles({
@@ -17,7 +16,7 @@ abstract class FilesRemoteSource{
   Future<BaseModel>saveFile({
     required String name,
     required int groupId,
-    required File file,
+    required List<int> file,
     int ? id
   });
   Future<BaseModel>deleteFile({
@@ -68,17 +67,17 @@ class FilesRemoteSourceImpl extends FilesRemoteSource{
   Future<BaseModel>saveFile({
     required String name,
     required int groupId,
-    required File file,
+    required List<int> file,
     int ? id
 })async{
-    final response= await apiServices.post("${ApiConfig.saveFile}",
+    final response= await apiServices.post(ApiConfig.saveFile,
     body: {
       "name":name,
       "group_id":groupId,
       if(id!=null)"id":id,
-      "file": file
+      "file": file.toString()
     }
-    //formData:  FormData.fromMap()
+   // formData: FormData.fromMap()
     );
     return BaseModel(
         data: response['data'],
@@ -105,9 +104,7 @@ class FilesRemoteSourceImpl extends FilesRemoteSource{
     required int fileId,
     required int fileVer
   })async{
-    DioHelper.setBytesResponseType();
-    List<int> response= await apiServices.get("${ApiConfig.downloadFile}$fileId/$fileVer");
-    DioHelper.setPlainResponseType();
+    var response= await apiServices.getFile("${ApiConfig.downloadFile}$fileId/$fileVer");
     return response;
   }
 

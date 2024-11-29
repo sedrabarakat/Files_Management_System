@@ -80,7 +80,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       obscureText: widget.obscureText,
       controller: widget.controller,
       cursorColor: ColorsManager.primary,
-      style: TextStyle(
+      style: const TextStyle(
         fontSize: 15,color: ColorsManager.primary
       ),
       decoration: InputDecoration(
