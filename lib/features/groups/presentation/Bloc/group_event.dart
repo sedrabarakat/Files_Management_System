@@ -10,6 +10,7 @@ class CreateGroupEvent extends GroupEvent {
   CreateGroupEvent({required this.name, required this.description});
 }
 
+
 class DeleteGroupEvent extends GroupEvent {
   final int groupId;
 
@@ -42,10 +43,31 @@ class SortGroupsEvent extends GroupEvent {
 
 }
 
-
-class GetInvitationsEvent extends GroupEvent {
-  final int userId ;
-  GetInvitationsEvent({
+class RemoveUserEvent extends GroupEvent {
+  final int groupId;
+  final int userId;
+  RemoveUserEvent({
+    required this.groupId,
     required this.userId,
+  });
+}
+
+class SearchGroupsEvent extends GroupEvent {
+String value;
+  SearchGroupsEvent({
+    required this.value,
+  });
+
+}
+
+
+class EditGroupEvent extends GroupEvent {
+  final int groupId;
+  final String name;
+  final String description;
+  EditGroupEvent({
+    required this.groupId,
+    required this.name,
+    required this.description,
   });
 }

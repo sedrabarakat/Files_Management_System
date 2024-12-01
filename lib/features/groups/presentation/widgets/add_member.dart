@@ -1,78 +1,95 @@
 import 'package:flutter/material.dart';
-
-import '../../../../core/theme/colors.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_apps/core/locator/locator.dart';
+import 'package:internet_apps/features/groups/presentation/Bloc/invitation/invitation_bloc.dart';
+import 'package:internet_apps/features/groups/presentation/Bloc/invitation/invitation_event.dart';
+import 'package:internet_apps/features/groups/presentation/Bloc/invitation/invitation_state.dart';
+import 'package:internet_apps/features/groups/presentation/widgets/custom_search_field.dart';
+import 'package:internet_apps/features/groups/presentation/widgets/user_list_builder.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/widgets/showsnackBar.dart';
 
-void addMember(BuildContext context) {
+List<int> usersIds = [];
+
+void addMember(BuildContext context, int grouopId) {
+  TextEditingController controller = TextEditingController();
+
   showDialog(
       context: context,
       builder: (context) {
-        List<bool> selectedItems = List.generate(10, (index) => false);
-        return AlertDialog(
-          title: const Text('Add Members'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Padding(
-                padding: EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Text('Members'),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 40,
-                child: TextField(
-                  decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search),
-                    filled: true,
-                    fillColor: ColorsManager.gray.withOpacity(0.2),
-                    hintText: 'sreach_member',
-                    hintStyle: const TextStyle(fontSize: 14),
-                    enabledBorder: const OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(20)),
-                        borderSide: BorderSide(color: Colors.transparent)),
-                    focusedBorder: const OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(20)),
-                        borderSide: BorderSide(color: Colors.transparent)),
+        return BlocProvider<InvitationBloc>(
+          create: (context) =>
+              InvitationBloc(groupsUseCases: getIt())..add(GetAllUsersEvent()),
+          child: AlertDialog(
+            title: const Text('Add Members'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text('Users'),
+                    ],
                   ),
                 ),
-              ),
-              Expanded(
-                child: SizedBox(
-                  width: 300,
-                  height: 100,
-                  child: ListView.builder(
-                      itemCount: 10,
-                      itemBuilder: (context, index) {
-                        return StatefulBuilder(builder: (context, setState) {
-                          return ListTile(
-                            title: Text('member $index'),
-                            trailing: selectedItems[index]
-                                ? const Icon(Icons.check_box_rounded)
-                                : const Icon(Icons.crop_square_rounded),
-                            onTap: () {
-                              setState(() {
-                                selectedItems[index] = !selectedItems[index];
-                              });
-                            },
-                          );
-                        });
-                      }),
+                CustomSearchField(
+                  controller: controller,
+                  hintText: 'search user',
                 ),
-              ),
+                BlocBuilder<InvitationBloc, InvitationState>(
+                    builder: (context, state) {
+                  if (state is LoadingInvitationState) {
+                    return const Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+                  if (state is LoadedAllUsersState) {
+                    return UserListBuilder(users: state.users);
+                  }
+                  if (state is SearchUserLoadedState) {
+                    return UserListBuilder(users: state.users);
+                  }
+                  return const SizedBox();
+                }),
+              ],
+            ),
+            actions: [
+              BlocConsumer<InvitationBloc, InvitationState>(
+                listener: (context, state) {
+                  if (state is SuccessInvitaionState) {
+                    Navigator.pop(context);
+                    showSnackBar(
+                      context,
+                      'invitation sended successfully',
+                      Colors.green,
+                    );
+                  } else if (state is ErrorState) {
+                    Navigator.pop(context);
+                    showSnackBar(context, state.message, Colors.red);
+                  }
+                },
+                builder: (context, state) {
+                  if (state is InviteLoadingState) {
+                    return const Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+
+                  return CustomButton(
+                    width: 300,
+                    height: 50,
+                    onPress: () {
+                      InvitationBloc.get(context).add(
+                          InviteUsersEvent(ids: usersIds, grouopId: grouopId));
+                    },
+                    title: 'add members',
+                  );
+                },
+              )
             ],
           ),
-          actions: [
-            CustomButton(
-              width: 300,
-              height: 50,
-              onPress: () {},
-              title: 'add members',
-            )
-          ],
         );
       });
 }

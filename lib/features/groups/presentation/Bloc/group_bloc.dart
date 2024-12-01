@@ -34,16 +34,6 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         });
       }
 
-      if (event is GetInvitationsEvent) {
-        emit(LoadingState());
-        final result = await groupsUseCases.getInvitations(event.userId);
-        result.fold((failure) {
-          emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
-        }, (result) {
-          emit(LoadedInvitationsGroupState(groups: result));
-        });
-      }
-
       if (event is CreateGroupEvent) {
         emit(LoadingState());
         final result = await groupsUseCases.createGroupUseCase(
@@ -76,12 +66,35 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
       }
 
       if (event is DeleteGroupEvent) {
-        emit(LoadingState());
+        emit(DeleteLoadingState());
         final result = await groupsUseCases.deleteGroupUseCase(event.groupId);
         result.fold((failure) {
           emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
         }, (members) {
           emit(SuccessDeleteState());
+        });
+      }
+
+      if (event is SearchGroupsEvent) {
+        emit(SearchGroupLoadingState());
+        final result = await groupsUseCases.searchGroups(event.value);
+        result.fold((failure) {
+          emit(SearchGroupErrorState(
+              message: NetworkExceptions.getErrorMessage(failure)));
+        }, (groups) {
+          emit(SearchGroupLoadedState(groups: groups));
+        });
+      }
+     
+      if (event is RemoveUserEvent) {
+        emit(RemoveUserLoadingState());
+        final result =
+            await groupsUseCases.removeUser(event.groupId, event.userId);
+        result.fold((failure) {
+          emit(RemoveUserErrorState(
+              message: NetworkExceptions.getErrorMessage(failure)));
+        }, (users) {
+          emit(SuccessRemoveUserState());
         });
       }
     });

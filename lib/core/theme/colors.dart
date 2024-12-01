@@ -18,6 +18,9 @@ class ColorsManager {
 
   static const Color red =  Color(0xFFC5112B);
   static const Color yellow =  Color(0xFFFDC52F);
+    static const Color green = Colors.green;
+
+
 
 
 

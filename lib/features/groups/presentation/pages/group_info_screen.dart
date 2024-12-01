@@ -1,12 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_apps/core/data/data_sources/local.dart';
 import 'package:internet_apps/core/locator/locator.dart';
 import 'package:internet_apps/core/theme/colors.dart';
+import 'package:internet_apps/core/widgets/showsnackBar.dart';
 import 'package:internet_apps/features/groups/domain/entities/group.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_event.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_state.dart';
+import 'package:internet_apps/features/groups/presentation/widgets/delete_icon.dart';
 import 'package:internet_apps/features/groups/presentation/widgets/edit_group_name.dart';
 import '../widgets/add_member.dart';
 
@@ -53,13 +56,7 @@ class GroupInfoScreen extends StatelessWidget {
                     ],
                   ),
                   group.role == "Admin"
-                      ? IconButton(
-                          tooltip: 'delete group',
-                          onPressed: () {},
-                          icon: const Icon(
-                            Icons.delete_outline,
-                            color: ColorsManager.red,
-                          ))
+                      ? DeleteIcon(grouopId: group.id)
                       : IconButton(
                           tooltip: "leave group",
                           onPressed: () {},
@@ -72,7 +69,17 @@ class GroupInfoScreen extends StatelessWidget {
               const SizedBox(
                 height: 10,
               ),
-              BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {
+              BlocConsumer<GroupBloc, GroupState>(
+                listener: (context,state) {
+                  if(state is SuccessDeleteState){
+                    Navigator.pop(context);
+                    showSnackBar(context, "group ${group.name} deleted successfully", ColorsManager.green);
+                  }
+                 // GroupBloc.get(context).add(GetAllGroupsEvent(userId:  HiveService.userBox!.get('user')!.id));
+                },
+                
+                builder: (context, state) {
+                
                 if (state is LoadedGroupMembersState) {
                   return Expanded(
                     child: Column(
@@ -92,7 +99,7 @@ class GroupInfoScreen extends StatelessWidget {
                                 ? IconButton(
                                     tooltip: 'add_member'.tr(),
                                     onPressed: () {
-                                      addMember(context);
+                                      addMember(context, group.id);
                                     },
                                     icon: const Icon(Icons.person_add))
                                 : const SizedBox(),

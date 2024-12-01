@@ -44,7 +44,7 @@ class GroupModel extends Group {
       name: map['name'] as String,
       description: map['description'] as String,
       created_at: map['created_at'] as String,
-      role: map['pivot']['role'] as String,
+      role: map['pivot']['role'] ?? "member",
     );
   }
 

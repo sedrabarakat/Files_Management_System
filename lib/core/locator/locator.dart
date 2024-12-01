@@ -8,6 +8,7 @@ import 'package:internet_apps/features/files/data/repo_impl/files_repository_imp
 import 'package:internet_apps/features/files/domain/repo/files_repository.dart';
 import 'package:internet_apps/features/files/domain/usecases/files_usecases.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
+import 'package:internet_apps/features/groups/presentation/Bloc/invitation/invitation_bloc.dart';
 import '../../features/groups/data/datasources/group_remote_data.dart';
 import '../../features/groups/data/repositories/groups_repository_imp.dart';
 import '../../features/groups/domain/repositories/groups_repository.dart';
@@ -68,4 +69,6 @@ Future<void> locatorSetUp() async {
 
   //Bloc
   getIt.registerFactory(() => GroupBloc(groupsUseCases: getIt()));
+  getIt.registerFactory(() => InvitationBloc(groupsUseCases: getIt()));
+
 }
