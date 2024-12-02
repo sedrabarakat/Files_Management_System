@@ -76,7 +76,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
       }
 
       if (event is SearchGroupsEvent) {
-        emit(SearchGroupLoadingState());
+        emit(LoadingState());
         final result = await groupsUseCases.searchGroups(event.value);
         result.fold((failure) {
           emit(SearchGroupErrorState(
@@ -85,7 +85,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
           emit(SearchGroupLoadedState(groups: groups));
         });
       }
-     
+
       if (event is RemoveUserEvent) {
         emit(RemoveUserLoadingState());
         final result =
@@ -95,6 +95,17 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
               message: NetworkExceptions.getErrorMessage(failure)));
         }, (users) {
           emit(SuccessRemoveUserState());
+        });
+      }
+
+      if (event is EditGroupEvent) {
+        emit(LoadingState());
+        final result = await groupsUseCases.editGroup(
+            event.groupId, event.name, event.description);
+        result.fold((failure) {
+          emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
+        }, (_) {
+          emit(SucessEditNameState());
         });
       }
     });

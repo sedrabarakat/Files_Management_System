@@ -34,10 +34,20 @@ void addMember(BuildContext context, int grouopId) {
                     ],
                   ),
                 ),
-                CustomSearchField(
-                  controller: controller,
-                  hintText: 'search user',
-                ),
+                Builder(builder: (context) {
+                  return CustomSearchField(
+                    onChanged: (_) {
+                      if (controller.text.isNotEmpty) {
+                        InvitationBloc.get(context)
+                            .add(SearchUsersEvent(value: controller.text));
+                      } else {
+                        InvitationBloc.get(context).add(GetAllUsersEvent());
+                      }
+                    },
+                    controller: controller,
+                    hintText: 'search user',
+                  );
+                }),
                 BlocBuilder<InvitationBloc, InvitationState>(
                     builder: (context, state) {
                   if (state is LoadingInvitationState) {

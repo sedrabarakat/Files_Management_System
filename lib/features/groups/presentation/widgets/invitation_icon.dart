@@ -57,70 +57,78 @@ class InvitationIcon extends StatelessWidget {
                                               itemBuilder: (context, index) {
                                                 invitationId =
                                                     state.invitations[index].id;
-                                                return ListTile(
-                                                  tileColor: Colors.purple[100],
-                                                  focusColor:
-                                                      const Color.fromARGB(
-                                                          255, 125, 100, 161),
-                                                  shape: RoundedRectangleBorder(
-                                                      side: BorderSide.none,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              20)),
-                                                  title: Text(
-                                                    state.invitations[index]
-                                                        .name,
-                                                    style: const TextStyle(
-                                                        fontSize: 16),
-                                                  ),
-                                                  trailing: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment.end,
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      IconButton(
-                                                        color: ColorsManager
-                                                            .secondary,
-                                                        onPressed: () {
-                                                          InvitationBloc.get(
-                                                                  context)
-                                                              .add(
-                                                            InvitationRespondEvent(
-                                                                invitationId:
-                                                                    invitationId,
-                                                                isAccepted: 1),
-                                                          );
-                                                        },
-                                                        icon: const Icon(
-                                                          Icons.check,
+                                                      print(state
+                                                    .invitations[index].name);
+
+                                                return Padding(
+                                                  padding: const EdgeInsets.all(8.0),
+                                                  child: ListTile(
+                                                    tileColor: Colors.purple[100],
+                                                    focusColor:
+                                                        const Color.fromARGB(
+                                                            255, 125, 100, 161),
+                                                    shape: RoundedRectangleBorder(
+                                                        side: BorderSide.none,
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                20)),
+                                                    title: Text(
+                                                      state.invitations[index]
+                                                          .name,
+                                                      style: const TextStyle(
+                                                          fontSize: 16),
+                                                    ),
+                                                    trailing: Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment.end,
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: [
+                                                        IconButton(
                                                           color: ColorsManager
-                                                              .primary,
+                                                              .secondary,
+                                                          onPressed: () {
+                                                            print(invitationId);
+                                                            InvitationBloc.get(
+                                                                    context)
+                                                                .add(
+                                                              InvitationRespondEvent(
+                                                                  invitationId:
+                                                                      invitationId,
+                                                                  isAccepted: 1),
+                                                            );
+                                                          },
+                                                          icon: const Icon(
+                                                            Icons.check,
+                                                            color: ColorsManager
+                                                                .primary,
+                                                          ),
                                                         ),
-                                                      ),
-                                                      const SizedBox(
-                                                        width: 8,
-                                                      ),
-                                                      IconButton(
-                                                        color: ColorsManager
-                                                            .secondary,
-                                                        onPressed: () {
-                                                          InvitationBloc.get(
-                                                                  context)
-                                                              .add(
-                                                            InvitationRespondEvent(
-                                                                invitationId:
-                                                                    invitationId,
-                                                                isAccepted: 1),
-                                                          );
-                                                        },
-                                                        icon: const Icon(
-                                                          Icons.close,
+                                                        const SizedBox(
+                                                          width: 8,
+                                                        ),
+                                                        IconButton(
                                                           color: ColorsManager
-                                                              .primary,
-                                                        ),
-                                                      )
-                                                    ],
+                                                              .secondary,
+                                                          onPressed: () {
+                                                            print(invitationId);
+                                                            InvitationBloc.get(
+                                                                    context)
+                                                                .add(
+                                                              InvitationRespondEvent(
+                                                                  invitationId:
+                                                                      invitationId,
+                                                                  isAccepted: 1),
+                                                            );
+                                                          },
+                                                          icon: const Icon(
+                                                            Icons.close,
+                                                            color: ColorsManager
+                                                                .primary,
+                                                          ),
+                                                        )
+                                                      ],
+                                                    ),
                                                   ),
                                                 );
                                               }),

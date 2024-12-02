@@ -1,12 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/core/locator/locator.dart';
 import 'package:internet_apps/core/theme/colors.dart';
-import 'package:internet_apps/core/utils/app_string.dart';
 import 'package:internet_apps/features/groups/domain/entities/group.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_event.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_state.dart';
+import 'package:internet_apps/features/groups/presentation/widgets/custom_search_field.dart';
 import 'package:internet_apps/features/groups/presentation/widgets/filter.dart';
 import 'package:internet_apps/features/groups/presentation/widgets/group_builder.dart';
 import 'package:internet_apps/features/groups/presentation/widgets/invitation_icon.dart';
@@ -14,9 +15,10 @@ import 'package:internet_apps/features/groups/presentation/widgets/sort_icon.dar
 import '../../../../core/data/data_sources/local.dart';
 import '../widgets/create_icon.dart';
 
+// ignore: must_be_immutable
 class GroupListScreen extends StatelessWidget {
-  const GroupListScreen({super.key});
-
+  GroupListScreen({super.key});
+  TextEditingController controller = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -35,7 +37,7 @@ class GroupListScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      AppString.grouop,
+                      'group'.tr(),
                       style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -55,6 +57,22 @@ class GroupListScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+                Builder(builder: (context) {
+                  return Expanded(
+                    child: CustomSearchField(
+                        controller: controller,
+                        hintText: 'search'.tr(),
+                        onChanged: (_) {
+                          if (controller.text.isNotEmpty) {
+                            GroupBloc.get(context)
+                                .add(SearchGroupsEvent(value: controller.text));
+                          } else {
+                            GroupBloc.get(context).add(GetAllGroupsEvent(
+                                userId: HiveService.userBox!.get('user')!.id));
+                          }
+                        }),
+                  );
+                }),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -83,10 +101,28 @@ class GroupListScreen extends StatelessWidget {
               );
             }
             if (state is LoadedMyGroupState) {
-              List<Group> myGroups = List.generate(state.groups.length, (index)=>Group(id: state.groups[index].id, name: state.groups[index].name, description: state.groups[index].description, created_at: state.groups[index].created_at, role: "Admin"));
+              List<Group> myGroups = List.generate(
+                  state.groups.length,
+                  (index) => Group(
+                      id: state.groups[index].id,
+                      name: state.groups[index].name,
+                      description: state.groups[index].description,
+                      created_at: state.groups[index].created_at,
+                      role: "Admin"));
               return GroupBuilder(
-                groups:myGroups ,
+                groups: myGroups,
               );
+            }
+            if (state is SearchGroupLoadedState) {
+              List<Group> myGroups = List.generate(
+                  state.groups.length,
+                  (index) => Group(
+                      id: state.groups[index].id,
+                      name: state.groups[index].name,
+                      description: state.groups[index].description,
+                      created_at: state.groups[index].created_at,
+                      role: " "));
+              return GroupBuilder(groups: myGroups);
             }
             if (state is ErrorState) {
               return Center(

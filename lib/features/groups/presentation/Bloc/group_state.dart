@@ -63,8 +63,6 @@ class SearchGroupErrorState extends GroupState {
   });
 }
 
-
-
 ////remove user//
 class SuccessRemoveUserState extends GroupState {}
 
@@ -76,5 +74,9 @@ class RemoveUserErrorState extends GroupState {
     required this.message,
   });
 }
+
+//edit name//
+
+class SucessEditNameState extends GroupState{}
 
 

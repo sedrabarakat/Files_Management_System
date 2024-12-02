@@ -1,13 +1,14 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
-
 import '../../../../core/theme/colors.dart';
 
 // ignore: must_be_immutable
 class CustomSearchField extends StatelessWidget {
   String hintText;
+  Function(String)? onChanged;
   CustomSearchField({
     required this.controller,
+    required this.onChanged,
     super.key,
     required this.hintText,
   });
@@ -37,6 +38,7 @@ class CustomSearchField extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(20)),
                 borderSide: BorderSide(color: Colors.transparent)),
           ),
+          onChanged: onChanged
         ),
       ),
     );
