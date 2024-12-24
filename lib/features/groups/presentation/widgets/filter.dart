@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_apps/core/data/data_sources/local.dart';
 import '../../../../core/theme/colors.dart';
@@ -27,7 +28,7 @@ class _FilterState extends State<Filter> {
       color: selected ? ColorsManager.primary : ColorsManager.white,
       hoverColor:selected? Colors.transparent: const Color.fromARGB(255, 217, 179, 226),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      child: const Text('My Groups'),
+      child:  Text('my_groups'.tr()),
     );
   }
 }

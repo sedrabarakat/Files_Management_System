@@ -3,17 +3,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/core/locator/locator.dart';
 import 'package:internet_apps/core/theme/colors.dart';
+import 'package:internet_apps/core/widgets/showsnackBar.dart';
 import 'package:internet_apps/features/groups/domain/entities/group.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_event.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_state.dart';
+import 'package:internet_apps/features/groups/presentation/widgets/delete_icon.dart';
 import 'package:internet_apps/features/groups/presentation/widgets/edit_group_name.dart';
+import '../../../../core/data/data_sources/local.dart';
 import '../widgets/add_member.dart';
 
 class GroupInfoScreen extends StatelessWidget {
   const GroupInfoScreen({super.key, required this.group});
   final Group group;
-
+  
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -41,25 +44,27 @@ class GroupInfoScreen extends StatelessWidget {
                         width: 10,
                       ),
                       group.role == "Admin"
-                          ? IconButton(
-                              onPressed: () {
-                                editGroupName(context, group.id, group.name);
-                              },
-                              icon: const Icon(
-                                Icons.edit,
-                                color: ColorsManager.primary,
-                              ))
+                          ? Builder(
+                            builder: (context) {
+                              return IconButton(
+                                  onPressed: () {
+                                    editGroupName(context, group.id, group.name);
+                                  GroupBloc.get(context).add(GetAllGroupsEvent(
+                                      userId: HiveService.userBox!
+                                          .get('user')!
+                                          .id));
+                                  },
+                                  icon: const Icon(
+                                    Icons.edit,
+                                    color: ColorsManager.primary,
+                                  ),);
+                            }
+                          )
                           : const SizedBox(),
                     ],
                   ),
                   group.role == "Admin"
-                      ? IconButton(
-                          tooltip: 'delete group',
-                          onPressed: () {},
-                          icon: const Icon(
-                            Icons.delete_outline,
-                            color: ColorsManager.red,
-                          ))
+                      ? DeleteIcon(grouopId: group.id)
                       : IconButton(
                           tooltip: "leave group",
                           onPressed: () {},
@@ -72,7 +77,15 @@ class GroupInfoScreen extends StatelessWidget {
               const SizedBox(
                 height: 10,
               ),
-              BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {
+              BlocConsumer<GroupBloc, GroupState>(listener: (context, state) {
+                if (state is SuccessDeleteState) {
+                  Navigator.pop(context);
+                  showSnackBar(
+                      context,
+                      "group ${group.name} deleted successfully",
+                      ColorsManager.green);
+                }
+              }, builder: (context, state) {
                 if (state is LoadedGroupMembersState) {
                   return Expanded(
                     child: Column(
@@ -92,7 +105,7 @@ class GroupInfoScreen extends StatelessWidget {
                                 ? IconButton(
                                     tooltip: 'add_member'.tr(),
                                     onPressed: () {
-                                      addMember(context);
+                                      addMember(context, group.id);
                                     },
                                     icon: const Icon(Icons.person_add))
                                 : const SizedBox(),
@@ -114,8 +127,51 @@ class GroupInfoScreen extends StatelessWidget {
                                         child: const Icon(Icons.more_vert),
                                         itemBuilder: (context) {
                                           return [
-                                            const PopupMenuItem(
-                                                child: Text('remove user'))
+                                            PopupMenuItem(
+                                              onTap: () {
+                                                showDialog(
+                                                    context: context,
+                                                    builder: (buildContext) {
+                                                      return AlertDialog(
+                                                          title: const Text(
+                                                              'Remove User'),
+                                                          content: Text(
+                                                              'Are you sure you want to remove this ${state.members[index].firstName}'),
+                                                          actions: [
+                                                            TextButton(
+                                                                child: const Text(
+                                                                    "remove"),
+                                                                onPressed: () {
+                                                                  GroupBloc.get(context).add(RemoveUserEvent(
+                                                                      groupId:
+                                                                          group
+                                                                              .id,
+                                                                      userId: state
+                                                                          .members[
+                                                                              index]
+                                                                          .id));
+
+                                                                  Navigator.pop(
+                                                                      buildContext);
+                                                                                            GroupBloc.get(
+                                                                          context)
+                                                                      .add(GetAllGroupsMembersEvent(
+                                                                          groupId:
+                                                                              group.id));
+
+                                                                }),
+                                                            TextButton(
+                                                                child: const Text(
+                                                                    "cancle"),
+                                                                onPressed: () {
+                                                                  Navigator.pop(
+                                                                      buildContext);
+                                                                })
+                                                          ]);
+                                                    });
+                                              },
+                                              child: const Text('remove user'),
+                                            )
                                           ];
                                         }),
                                   ),

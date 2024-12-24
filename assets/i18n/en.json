@@ -54,11 +54,12 @@
     "arabic": "Arabic",
     "english": "English",
 
-    "delete_Group" : "delete group ",
+    "delete_group" : "delete group ",
     "members":"Members",
     "add_member":" add member",
-    "sraech_member":"srech member",
-    "group": "Groups"
+    "search":"searh",
+    "group": "Groups",
+    "my_groups":"My Groups"
     
 
 }

@@ -8,6 +8,7 @@ import 'package:internet_apps/features/files/data/repo_impl/files_repository_imp
 import 'package:internet_apps/features/files/domain/repo/files_repository.dart';
 import 'package:internet_apps/features/files/domain/usecases/files_usecases.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
+import 'package:internet_apps/features/groups/presentation/Bloc/invitation/invitation_bloc.dart';
 import 'package:internet_apps/features/reports/data/data_source/reports_remote_source.dart';
 import 'package:internet_apps/features/reports/data/repo_impl/reports_repo_impl.dart';
 import 'package:internet_apps/features/reports/domain/repo/reports_repository.dart';
@@ -21,6 +22,7 @@ import '../domain/network/dio_services/dio_helper.dart';
 import '../domain/network/network_info.dart';
 import '../domain/network/services/api_service.dart';
 import '../domain/network/services/api_services_impl.dart';
+import '../domain/network/services/dio_client.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -71,7 +73,7 @@ Future<void> locatorSetUp() async {
 
   //Bloc
   getIt.registerFactory(() => GroupBloc(groupsUseCases: getIt()));
-
+  getIt.registerFactory(() => InvitationBloc(groupsUseCases: getIt()));
 
   //>>>>>>>>>>>>>>>>>>>>>>>Reports<<<<<<<<<<<<<<<<<<<<<<<<
   getIt.registerLazySingleton<ReportsRemoteSource>(
@@ -82,4 +84,6 @@ Future<void> locatorSetUp() async {
 
   getIt.registerLazySingleton<ReportsUseCases>(
           () => ReportsUseCases(getIt<ReportsRepository>()));
+  getIt.registerFactory(() => InvitationBloc(groupsUseCases: getIt()));
+
 }

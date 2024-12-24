@@ -64,6 +64,8 @@ class GroupItem extends StatelessWidget {
                 children: [
                   InkWell(
                       onTap: () {
+                        // GoRouter.of(context).push(
+                        //     "${WebRouter.kGroupListScreen}${WebRouter.kgroupInfo}");
                         showDialog(
                             context: context,
                             builder: (context) => Dialog(

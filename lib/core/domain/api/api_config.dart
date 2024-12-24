@@ -13,10 +13,19 @@ class ApiConfig {
   static String allGroups(int userId) => '${baseUrl}groups/user/$userId';
   static String deleteGroup(int groupId) => '${baseUrl}groups/$groupId';
   static String groupMembers(int groupId) => '${baseUrl}groups/$groupId/users';
-  static String getInvitations(int userId) =>'${baseUrl}users/invitations/$userId';
+  static String getInvitations(int userId) =>'${baseUrl}groups/invitations/$userId';
   static const myGroup = '${baseUrl}groups/getMyGroups';
   static const inviteusers = '${baseUrl}groups/invitation';
   static const allusers = '${baseUrl}users/all';
+  static const invitationRespond = '${baseUrl}groups/invitation/respond';
+  static  removrUser(int groupId,int userId)=> '${baseUrl}groups/$groupId/users/$userId';
+  static searchGroups (String value) => '${baseUrl}groups/search?value=$value';
+  static searchUsers(String value) => '${baseUrl}users/search?value=$value';
+  static editGroup(int groupId)=> '${baseUrl}groups/editgroup/$groupId';
+
+
+
+
 
 
 
