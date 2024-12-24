@@ -1,6 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/api/api_config.dart';
 import 'package:internet_apps/core/domain/network/services/api_service.dart';
+
 
 
 abstract class FilesRemoteSource{
@@ -13,7 +15,7 @@ abstract class FilesRemoteSource{
   Future<BaseModel>saveFile({
     required String name,
     required int groupId,
-    required List<int> file,
+    required List<int> fileBytes,
     int ? id
   });
   Future<BaseModel>deleteFile({
@@ -23,6 +25,12 @@ abstract class FilesRemoteSource{
   Future<List<int>>downloadFile({
     required int fileId,
     required int fileVer
+  });
+  Future<BaseModel>searchFile({
+    required String value,
+  });
+  Future<BaseModel>checkInFile({
+    required List<Map<String,dynamic>> files,
   });
 }
 
@@ -36,8 +44,8 @@ class FilesRemoteSourceImpl extends FilesRemoteSource{
   Future<BaseModel>getGroupFiles({
     required int groupId,
 })async{
-    final response = await apiServices.get("${ApiConfig.getGroupFiles}$groupId/files",
-    body: {
+    final response = await apiServices.get(ApiConfig.indexFile,
+    queryParams: {
       "group_id":groupId
     }
     );
@@ -52,7 +60,11 @@ class FilesRemoteSourceImpl extends FilesRemoteSource{
   Future<BaseModel>getFile({
     required int fileId
 })async{
-    final response= await apiServices.get("${ApiConfig.getFile}$fileId");
+    final response= await apiServices.get(ApiConfig.indexFile,
+    queryParams: {
+      'file_id':fileId
+    }
+    );
     return BaseModel(
         data: response['data'],
         msg: response['message'],
@@ -64,17 +76,20 @@ class FilesRemoteSourceImpl extends FilesRemoteSource{
   Future<BaseModel>saveFile({
     required String name,
     required int groupId,
-    required List<int> file,
+    required List<int> fileBytes,
     int ? id
 })async{
+    final formData = FormData.fromMap({
+      "name": name,
+      "group_id": groupId,
+      if (id != null) "id": id,
+      "file": MultipartFile.fromBytes(
+        fileBytes,
+        filename: name,
+      ),
+    });
     final response= await apiServices.post(ApiConfig.saveFile,
-    body: {
-      "name":name,
-      "group_id":groupId,
-      if(id!=null)"id":id,
-      "file": file.toString()
-    }
-   // formData: FormData.fromMap()
+    formData: formData
     );
     return BaseModel(
         data: response['data'],
@@ -88,7 +103,7 @@ class FilesRemoteSourceImpl extends FilesRemoteSource{
     required int fileId,
     required int fileVer
   })async{
-    final response= await apiServices.delete("${ApiConfig.deleteFile}$fileId$fileVer");
+    final response= await apiServices.delete("${ApiConfig.deleteFile}$fileId/$fileVer");
     return BaseModel(
         data: response['data'],
         msg: response['message'],
@@ -103,6 +118,33 @@ class FilesRemoteSourceImpl extends FilesRemoteSource{
   })async{
     var response= await apiServices.getFile("${ApiConfig.downloadFile}$fileId/$fileVer");
     return response;
+  }
+
+  @override
+  Future<BaseModel> searchFile({required String value})async {
+    final response= await apiServices.get(ApiConfig.indexFile,
+    queryParams: {
+      "name":value
+    });
+    return BaseModel(
+        data: response['data'],
+        msg: response['message'],
+        result: response['success']
+    );
+  }
+
+  @override
+  Future<BaseModel> checkInFile({required List<Map<String, dynamic>> files})async{
+    final response= await apiServices.post(ApiConfig.checkInFile,
+       body: {
+         "files":files
+       }
+    );
+    return BaseModel(
+        data: response['data'],
+        msg: response['message'],
+        result: response['success']
+    );
   }
 
 

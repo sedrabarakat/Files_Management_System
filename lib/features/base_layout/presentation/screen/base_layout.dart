@@ -24,6 +24,7 @@ class BaseLayout extends StatelessWidget {
             ),
           )
         : Scaffold(
+            backgroundColor: ColorsManager.basicBackground,
             appBar: baseAppBar(context: context),
             drawer:
                 baseDrawer(navigationShell: navigationShell, context: context),

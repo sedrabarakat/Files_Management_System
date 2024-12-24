@@ -36,7 +36,7 @@ class WebTheme {
           selectedTileColor: ColorsManager.primary,
         ),
         shadowColor: ColorsManager.primary.withOpacity(.5),
-        iconTheme: IconThemeData(color: ColorsManager.primary)
+        iconTheme: const IconThemeData(color: ColorsManager.primary)
         );
         
         

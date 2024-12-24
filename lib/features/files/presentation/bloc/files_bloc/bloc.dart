@@ -1,10 +1,10 @@
-import 'dart:io';
 import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/features/files/domain/usecases/files_usecases.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_event.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_states.dart';
+import '../../../data/model/check_in_file.dart';
 import '../../../data/model/file_model.dart';
 
 class FilesBloc extends Bloc<FilesEvents,FilesStates>{
@@ -17,6 +17,9 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
     on<DeleteFileEvent>(deleteFile);
     on<DownloadFileEvent>(downloadFile);
     on<CreateFileEvent>(createFile);
+    on<SaveFileEvent>(saveFile);
+    on<SearchFilesEvent>(searchFile);
+    on<CheckInFilesEvent>(checkInFile);
 
   }
 
@@ -35,15 +38,17 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
   }
 
   List<FileModel>filesList=[];
+  Map<int,String>filesIdNameMap={};
   int ? groupId;
   Future<void>getGroupFiles(GetGroupFilesEvent event,Emitter<FilesStates>emit)async{
     emit(LoadingGetGroupFilesState());
-    await filesUseCases.getGroupFiles(groupId: 3).then(
+    await filesUseCases.getGroupFiles(groupId: event.groupId).then(
         (value){
           value.fold((error){
             emit(ErrorGetGroupFilesState(error));
           }, (files){
             filesList=files;
+            filesIdNameMap= FileModel.getFilesMap(files: files);
             emit(SuccessGetGroupFilesState());
           });
         }
@@ -73,13 +78,15 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
         emit(ErrorDeleteFilesState(error));
       }, (msg){
         emit (SuccessDeleteFilesState(msg));
+
       });
     });
   }
 
   Future<void>downloadFile(DownloadFileEvent event,Emitter<FilesStates>emit)async{
     emit(LoadingDownloadFilesState());
-    await filesUseCases.downloadFile(fileId: event.fileId, fileVer: event.fileVer,
+    await filesUseCases.downloadFile(fileId: event.fileId,
+        fileVer: event.fileVer,
     fileName: event.fileName)
         .then((value){
       value.fold((error){
@@ -92,20 +99,113 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
 
   Future<void>createFile(CreateFileEvent event,Emitter<FilesStates>emit)async{
     emit(LoadingCreateFilesState());
-    await filesUseCases.createFile(name: chosenFileName!, groupId: event.groupId, file: chosenFileBytes!)
+    await filesUseCases.createFile(
+        name: chosenFileName!,
+        groupId: event.groupId,
+        fileBytes: chosenFileBytes!
+    )
     .then((value){
       value.fold((error){
         emit(ErrorCreateFilesState(error));
       }, (msg){
-        emit(SuccessCreateFilesState());
-       // add(GetGroupFilesEvent(3));
+         emit(SuccessCreateFilesState(msg));
+         add(GetGroupFilesEvent(groupId!));
+      });
+    });
+  }
+
+  Future<void>saveFile(SaveFileEvent event,Emitter<FilesStates>emit)async{
+    emit(LoadingSaveFilesState());
+    await filesUseCases.saveFile(
+        name: chosenFileName!,
+        groupId: event.groupId,
+        fileBytes: chosenFileBytes!,
+        id: event.id)
+        .then((value){
+      value.fold((error){
+        print(error);
+        emit(ErrorSaveFilesState(error));
+      }, (msg){
+        emit(SuccessSaveFilesState(msg));
+        add(GetFileEvent(event.id));
       });
     });
   }
 
 
+  Future<void>searchFile(SearchFilesEvent event,Emitter<FilesStates>emit)async{
+    emit(LoadingSearchFilesState());
+    await filesUseCases.fileSearch(value: event.value).then(
+            (value){
+              value.fold((error){
+                emit(ErrorSearchFilesState(error));
+              }, (files){
+                emit(SuccessSearchFilesState());
+              });
+            });
+  }
+
+  List<CheckInFileModel>checkInFilesList=[];
+
+  Future<void>checkInFile(CheckInFilesEvent event,Emitter<FilesStates>emit)async{
+    emit(LoadingCheckInFilesState());
+    await filesUseCases.checkInFile(
+        files: checkInFilesList.map((fileModel) => fileModel.toMap()).toList()
+    )
+        .then((value){
+      value.fold((error){
+        checkInFilesList=[];
+        isBookFile=false;
+        emit(ErrorCheckInFilesState(error));
+      }, (files){
+        checkInFilesList=[];
+        isBookFile=false;
+        emit(SuccessCheckInFilesState());
+      });
+    });
+  }
+
+  void addToCheckInList({
+    required int id,
+    required int version
+}){
+    checkInFilesList.add(
+        CheckInFileModel(id: id, verNum: version)
+    );
+     print(checkInFilesList.last);
+    emit(AddFilesToListState());
+  }
+
+  void removeFromCheckInList({
+    required int id,
+    required int version
+  }){
+    checkInFilesList.remove(
+        CheckInFileModel(id: id, verNum: version)
+    );
+    emit(RemoveFilesFromListState());
+  }
+
+  void cancelCheckIn(){
+    isBookFile=false;
+    checkInFilesList.clear();
+    emit(RemoveFilesFromListState());
+  }
+
+  bool containsCheckInList({
+    required int id,
+    required int version
+  }){
+    var element=CheckInFileModel(id: id, verNum: version);
+    for(int i=0;i<checkInFilesList.length;i++){
+      if(element.id == checkInFilesList[i].id) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   String ? chosenFileName;
-  File ? chosenFile;
   Uint8List? chosenFileBytes;
 
   Future pickFile()async{
@@ -116,14 +216,25 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
     ).then((value){
       if(value!=null) {
         chosenFileName = value.files.first.name;
-       // chosenFile = File(value.files.single.path!); that will throw web error
-        chosenFileBytes=value.files.first.bytes; ///here
-        print(chosenFileBytes);
+        chosenFileBytes=value.files.first.bytes;
       }
       return null;
     });
 
   }
+
+  bool isBookFile=false;
+
+  void approveBookFile(){
+    isBookFile=true;
+    emit(ApproveBookFilesState());
+  }
+
+  void cancelBookFile(){
+    isBookFile=false;
+    emit(CancelBookFilesState());
+  }
+
 
 
 }

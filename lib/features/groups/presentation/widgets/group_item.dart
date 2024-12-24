@@ -23,6 +23,7 @@ class GroupItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
+        FilesBloc.get(context).groupId=group.id;
         FilesBloc.get(context).add(GetGroupFilesEvent(group.id));
         GoRouter.of(context)
             .push("${WebRouter.kGroupListScreen}${WebRouter.kFilesListScreen}");

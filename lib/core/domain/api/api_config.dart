@@ -1,6 +1,6 @@
 class ApiConfig {
 
-  static const String baseUrl = 'http://localhost:8000/api/';
+  static const String baseUrl = 'http://localhost:8001/api/';
   static const String groups='groups/';
   static const String files='files/';
 
@@ -23,10 +23,17 @@ class ApiConfig {
 
 
   //files
-  static const String getGroupFiles = '$baseUrl$files$groups'; //
-  static const String getFile = '$baseUrl$files'; //id
+/*  static const String getGroupFiles = '$baseUrl$files$groups';
+  static const String getFile = '$baseUrl$files';
+  static const String searchFile='$baseUrl${files}search';*/
+
+  static const String indexFile='$baseUrl${files}index';
   static const String saveFile = '$baseUrl${files}save';
   static const String deleteFile = '$baseUrl$files'; //id
   static const String downloadFile = '$baseUrl${files}download/';
   static const String checkInFile = '$baseUrl${files}checkIn';
+
+  //reports
+  static const String reports='${baseUrl}reports';
+
 }

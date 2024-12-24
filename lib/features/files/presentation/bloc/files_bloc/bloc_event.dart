@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:equatable/equatable.dart';
 
 abstract class FilesEvents extends Equatable{}
@@ -23,19 +21,15 @@ class GetFileEvent extends FilesEvents{
 }
 
 class SaveFileEvent extends FilesEvents{
-  String name;
   int groupId;
   int id;
-  File file;
 
   SaveFileEvent({
-    required  this.name,
     required  this.groupId,
-    required  this.file,
     required  this.id});
 
   @override
-  List<Object?> get props => [name,groupId,file,id];
+  List<Object?> get props => [groupId,id];
 }
 
 class CreateFileEvent extends FilesEvents{
@@ -73,6 +67,22 @@ class DeleteFileEvent extends FilesEvents{
   @override
   List<Object?> get props => [fileId,fileVer];
 }
+
+class SearchFilesEvent extends FilesEvents{
+  String value;
+
+  SearchFilesEvent(this.value);
+
+  @override
+  List<Object?> get props => [value];
+}
+
+class CheckInFilesEvent extends FilesEvents{
+
+  @override
+  List<Object?> get props => [];
+}
+
 // class OpenFileEvent extends FilesEvents{
 //
 //    bool isOpen;

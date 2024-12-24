@@ -4,12 +4,14 @@ import 'package:internet_apps/features/groups/domain/usecases/groups_usecases.da
 import 'package:internet_apps/features/groups/presentation/Bloc/group_event.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_state.dart';
 import '../../../../core/domain/error_handler/network_exceptions.dart';
+import '../../domain/entities/group.dart';
 
 class GroupBloc extends Bloc<GroupEvent, GroupState> {
   GetGroupsUseCases groupsUseCases;
 
   static GroupBloc get(context) => BlocProvider.of(context);
 
+  Map<int,String>groupsNames={};
   GroupBloc({
     required this.groupsUseCases,
   }) : super(InitialState()) {
@@ -20,6 +22,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         result.fold((failure) {
           emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
         }, (groups) {
+          groupsNames=Group.getGroupsNames(groups: groups);
           emit(LoadedGroupState(groups: groups));
         });
       }

@@ -105,6 +105,7 @@ class StyleManager {
 
   static OutlineInputBorder withoutBorderFields() {
     return OutlineInputBorder(
+
         borderRadius: BorderRadius.circular(20), borderSide: BorderSide.none);
   }
 

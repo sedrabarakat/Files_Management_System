@@ -9,11 +9,23 @@ import 'core/locator/locator.dart';
 
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
+  /*await Firebase.initializeApp(
+    options: const FirebaseOptions(
+        apiKey: "AIzaSyCilejMKpGVXAN_DPGCOVXeAAxikmJZL7I",
+        authDomain: "file-management-ce92a.firebaseapp.com",
+        projectId: "file-management-ce92a",
+        storageBucket: "file-management-ce92a.firebasestorage.app",
+        messagingSenderId: "765092043440",
+        appId: "1:765092043440:web:237acd2daf83cb7c5cf975",
+        measurementId: "G-718GM2QT9F"
+    )
+  );*/
   await locatorSetUp();
- // await GroupRemoteDataImp(apiServices: ApiServicesImp(Dio())).getInvitations(1);
+
   await Hive.initFlutter();
   await HiveService.initilized();
   await EasyLocalization.ensureInitialized();
   Bloc.observer = MyBlocObserver();
+
   runApp(const MyApp());
 }

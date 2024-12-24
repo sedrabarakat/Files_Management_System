@@ -21,14 +21,22 @@ class ErrorGetFilesState extends FilesStates{
 }
 
 class LoadingCreateFilesState extends FilesStates {}
-class SuccessCreateFilesState extends FilesStates{}
+class SuccessCreateFilesState extends FilesStates{
+  String msg;
+  SuccessCreateFilesState(this.msg);
+}
 class ErrorCreateFilesState extends FilesStates{
   NetworkExceptions error;
   ErrorCreateFilesState(this.error);
 }
 
 class LoadingSaveFilesState extends FilesStates {}
-class SuccessSaveFilesState extends FilesStates{}
+class SuccessSaveFilesState extends FilesStates{
+  String msg;
+  SuccessSaveFilesState(this.msg);
+}
+
+
 class ErrorSaveFilesState extends FilesStates{
   NetworkExceptions error;
   ErrorSaveFilesState(this.error);
@@ -50,3 +58,24 @@ class ErrorDeleteFilesState extends FilesStates{
   NetworkExceptions error;
   ErrorDeleteFilesState(this.error);
 }
+
+class LoadingSearchFilesState extends FilesStates {}
+class SuccessSearchFilesState extends FilesStates{}
+class ErrorSearchFilesState extends FilesStates{
+  NetworkExceptions error;
+  ErrorSearchFilesState(this.error);
+}
+
+class LoadingCheckInFilesState extends FilesStates {}
+class SuccessCheckInFilesState extends FilesStates{}
+class ErrorCheckInFilesState extends FilesStates{
+  NetworkExceptions error;
+  ErrorCheckInFilesState(this.error);
+}
+
+class ApproveBookFilesState extends FilesStates {}
+class CancelBookFilesState extends FilesStates{}
+
+
+class AddFilesToListState extends FilesStates {}
+class RemoveFilesFromListState extends FilesStates {}

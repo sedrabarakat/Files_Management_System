@@ -8,6 +8,10 @@ import 'package:internet_apps/features/files/data/repo_impl/files_repository_imp
 import 'package:internet_apps/features/files/domain/repo/files_repository.dart';
 import 'package:internet_apps/features/files/domain/usecases/files_usecases.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
+import 'package:internet_apps/features/reports/data/data_source/reports_remote_source.dart';
+import 'package:internet_apps/features/reports/data/repo_impl/reports_repo_impl.dart';
+import 'package:internet_apps/features/reports/domain/repo/reports_repository.dart';
+import 'package:internet_apps/features/reports/domain/usecase/reports_usecases.dart';
 import '../../features/groups/data/datasources/group_remote_data.dart';
 import '../../features/groups/data/repositories/groups_repository_imp.dart';
 import '../../features/groups/domain/repositories/groups_repository.dart';
@@ -17,13 +21,12 @@ import '../domain/network/dio_services/dio_helper.dart';
 import '../domain/network/network_info.dart';
 import '../domain/network/services/api_service.dart';
 import '../domain/network/services/api_services_impl.dart';
-import '../domain/network/services/dio_client.dart';
 
 final GetIt getIt = GetIt.instance;
 
 Future<void> locatorSetUp() async {
   //core
-  getIt.registerSingleton<DioClient>(DioClient());
+  //getIt.registerSingleton<DioClient>(DioClient());
   //api services
   getIt.registerLazySingleton<ApiServices>(
       () => ApiServicesImp(DioHelper().dio));
@@ -68,4 +71,15 @@ Future<void> locatorSetUp() async {
 
   //Bloc
   getIt.registerFactory(() => GroupBloc(groupsUseCases: getIt()));
+
+
+  //>>>>>>>>>>>>>>>>>>>>>>>Reports<<<<<<<<<<<<<<<<<<<<<<<<
+  getIt.registerLazySingleton<ReportsRemoteSource>(
+          () => ReportsRemoteSourceImpl(getIt<ApiServices>()));
+
+  getIt.registerLazySingleton<ReportsRepository>(
+          () => ReportsRepositoryImpl(getIt<ReportsRemoteSource>()));
+
+  getIt.registerLazySingleton<ReportsUseCases>(
+          () => ReportsUseCases(getIt<ReportsRepository>()));
 }

@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:internet_apps/core/domain/error_handler/network_exceptions.dart';
@@ -18,7 +17,7 @@ abstract class FileRepo {
  Future<Either<NetworkExceptions,String>>saveFile({
    required String name,
    required int groupId,
-   required List<int> file,
+   required List<int> fileBytes,
    int ? id
  });
 
@@ -27,9 +26,15 @@ abstract class FileRepo {
    required int fileVer
  });
 
- Future<Either<NetworkExceptions,File>>downloadFile({
+ Future<Either<NetworkExceptions,String>>downloadFile({
    required int fileId,
    required int fileVer,
    required String fileName
  });
+
+ Future<Either<NetworkExceptions,List<FileModel>>>fileSearch({
+   required String value
+ });
+
+ Future<Either<NetworkExceptions,List<FileModel>>> checkInFile({required List<Map<String, dynamic>> files});
 }

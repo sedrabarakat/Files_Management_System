@@ -3,10 +3,10 @@ import '../theme/colors.dart';
 import '../utils/style_manager.dart';
 
 class CustomDropdown extends StatefulWidget {
-  final List<String> items;
+  final Map<int,String> items;
   final String label;
-  final Function(String value) onSelected;
-  final String? currentValue;
+  final Function(int value) onSelected;
+  final int? currentValue;
   final IconData? suffixIcon;
   final IconData? prefixIcon;
   final bool readOnly;
@@ -31,65 +31,52 @@ class _CustomDropdownState extends State<CustomDropdown> {
     _currentValue = widget.currentValue;
   }
 
-  String? _currentValue;
+  int? _currentValue;
 
   @override
   Widget build(BuildContext context) {
-    _currentValue ??= widget.items[0];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-            widget.label,
-            style: StyleManager.getLightStyle(
-                fontSize: 14, color: ColorsManager.gray
-            )
-        ),
-        const SizedBox(height: 10,),
-        DropdownButtonFormField(
-          padding: EdgeInsets.zero,
-          isDense: false,
-          value: _currentValue,
-          onChanged: widget.readOnly
-              ? null
-              : (value) {
-            if (value != null) {
-              setState(() {
-                _currentValue = value.toString();
-              });
-              widget.onSelected(value.toString());
-            }
-          },
-          decoration: InputDecoration(
-              filled: true,
-              fillColor: ColorsManager.white,
-              border: StyleManager.withoutBorderFields(),
-              suffixIcon: Icon(widget.suffixIcon),
-              prefixIcon :Icon(widget.prefixIcon,
-                color: widget.readOnly ? ColorsManager.gray :ColorsManager.primary, ),
-              enabledBorder: StyleManager.withoutBorderFields(),
-              // Removes the border when enabled
-              focusedBorder: StyleManager.withoutBorderFields(),
-              isCollapsed: true),
+    _currentValue ??= widget.items.keys.first;
+    return  DropdownButtonFormField(
+      isExpanded: true,
+      padding: EdgeInsets.zero,
+      isDense: false,
+      value: _currentValue,
+      onChanged: (value) {
+        if (value != null) {
+          setState(() {
+            _currentValue = value;
+          });
+          widget.onSelected(value);
+        }
+      },
+      hint: Text(widget.label,style: StyleManager.mediumPoppinsStyle(context: context),),
+      decoration: InputDecoration(
+          filled: true,
+          fillColor: ColorsManager.white,
+          border: StyleManager.withoutBorderFields(),
+          suffixIcon: Icon(widget.suffixIcon),
+          prefixIcon :Icon(widget.prefixIcon,
+            color: widget.readOnly ? ColorsManager.gray :ColorsManager.primary, ),
+          enabledBorder: StyleManager.withoutBorderFields(),
+          focusedBorder: StyleManager.withoutBorderFields(),
+          isCollapsed: true),
 
-          // style: CAStyles.boldTextStyle.merge(TextStyle(
-          //     color: ColorManager.black,
-          //     fontFamily: 'SST-Arabic',
-          //     fontSize: 16)),
-          items: widget.items
-              .map((e) =>
-              DropdownMenuItem(
-                value: e,
-                child: Text(
-                  e,
-                  style: StyleManager.getLightStyle(
-                      fontSize: 14, color: ColorsManager.black
-                  ),
-                ),
-              ))
-              .toList(),
-        ),
-      ],
+      // style: CAStyles.boldTextStyle.merge(TextStyle(
+      //     color: ColorManager.black,
+      //     fontFamily: 'SST-Arabic',
+      //     fontSize: 16)),
+      items: widget.items.entries
+          .map((e) =>
+          DropdownMenuItem(
+            value: e.key,
+            child: Text(
+              e.value,
+              style: StyleManager.getLightStyle(
+                  fontSize: 14, color: ColorsManager.black
+              ),
+            ),
+          ))
+          .toList(),
     );
   }
 }

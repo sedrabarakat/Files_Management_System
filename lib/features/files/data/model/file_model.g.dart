@@ -16,6 +16,7 @@ FileModel _$FileModelFromJson(Map<String, dynamic> json) => FileModel(
       json['url'] as String?,
       json['created_at'] as String?,
       json['updated_at'] as String?,
+      json['BookedByMe'] as bool?,
     );
 
 Map<String, dynamic> _$FileModelToJson(FileModel instance) => <String, dynamic>{
@@ -23,6 +24,7 @@ Map<String, dynamic> _$FileModelToJson(FileModel instance) => <String, dynamic>{
       'name': instance.name,
       'version': instance.version,
       'group_id': instance.groupId,
+      'BookedByMe': instance.bookedByMe,
       'status': instance.status,
       'path': instance.path,
       'url': instance.url,

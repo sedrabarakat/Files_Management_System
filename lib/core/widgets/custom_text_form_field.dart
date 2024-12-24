@@ -28,6 +28,7 @@ class CustomTextFormField extends StatefulWidget {
       this.helperText,
       this.filled = false,
       this.inputBorder,
+      this.textFieldColor,
       this.suffixIconData});
 
   final TextInputAction textInputAction;
@@ -48,6 +49,7 @@ class CustomTextFormField extends StatefulWidget {
   final int? minLine;
   final Color? fillColor;
   final Color? textFieldHintColor;
+  final Color? textFieldColor;
   final bool? filled;
   final OutlineInputBorder? inputBorder;
 
@@ -81,9 +83,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       obscureText: widget.obscureText,
       controller: widget.controller,
       cursorColor: ColorsManager.primary,
-      style: const TextStyle(
-        fontSize: 15,color: ColorsManager.primary
-      ),
+      style: TextStyle(fontSize: 15, color: widget.textFieldColor ??  ColorsManager.primary),
       decoration: InputDecoration(
         helperMaxLines: 2,
         helperText: widget.helperText,

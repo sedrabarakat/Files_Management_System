@@ -2,12 +2,15 @@ import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'core/data/data_sources/local.dart';
 import 'core/domain/network/bloc/network_bloc.dart';
 import 'core/locator/locator.dart';
 import 'core/routing/web_router.dart';
 import 'core/theme/web_theme.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/files/presentation/bloc/files_bloc/bloc.dart';
+import 'features/groups/presentation/Bloc/group_bloc.dart';
+import 'features/groups/presentation/Bloc/group_event.dart';
 
 
 class MyApp extends StatelessWidget {
@@ -22,6 +25,7 @@ class MyApp extends StatelessWidget {
           BlocProvider(
             create: (context) => AuthBloc(getIt()),
           ),
+          BlocProvider(create: (context) => getIt<GroupBloc>()..add(GetAllGroupsEvent(userId: HiveService.userBox!.get('user')!.id))),
           BlocProvider(create: (context) => FilesBloc(getIt()),)
         ],
         child: EasyLocalization(

@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc.dart';
-
 import '../../../../core/helpers/dimensions_helper.dart';
 import '../../../../core/helpers/responsive_helper.dart';
 import 'files_grid_cell.dart';
@@ -12,15 +11,14 @@ Widget fileGrid({
   return GridView.builder(
     padding: EdgeInsets.symmetric(
       horizontal:  DimensionsHelper.widthPercentage(context, 5),
-      vertical:  DimensionsHelper.heightPercentage(context, 5)
+      vertical:  DimensionsHelper.heightPercentage(context, 3)
     ),
     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount:
-      ResponsiveHelper.isDesktop(context) ? 4 :
-      ResponsiveHelper.isTablet(context) ? 3 :
-      ResponsiveHelper.isMobile(context) ? 1 :0
-      ,
-      mainAxisExtent: DimensionsHelper.heightPercentage(context, 23),
+      ResponsiveHelper.isDesktop(context) ? 3 :
+      ResponsiveHelper.isTablet(context) ? 2 :
+      ResponsiveHelper.isMobile(context) ? 1 :0,
+      mainAxisExtent: DimensionsHelper.heightPercentage(context, 22),
       mainAxisSpacing:  DimensionsHelper.heightPercentage(context, 5),
       crossAxisSpacing: DimensionsHelper.widthPercentage(context, 2),
     ),

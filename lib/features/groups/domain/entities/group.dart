@@ -16,6 +16,17 @@ class Group {
     required this.role,
   });
 
- 
+
+  static Map<int,String> getGroupsNames({
+    required List<Group>groups
+}){
+    Map<int,String>GroupsName={};
+    for(int i=0;i<groups.length;i++){
+      GroupsName[groups[i].id]=groups[i].name;
+    }
+    return GroupsName;
+  }
+
+
 
 }

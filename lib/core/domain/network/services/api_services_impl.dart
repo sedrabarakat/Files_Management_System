@@ -2,6 +2,7 @@
 
 import 'dart:convert';
 import 'package:dio/dio.dart';
+import 'package:internet_apps/core/helpers/files_helper.dart';
 import '../../error_handler/network_exceptions.dart';
 import 'api_service.dart';
 
@@ -33,16 +34,13 @@ class ApiServicesImp implements ApiServices {
       final response =
           await _dio.get(path, queryParameters: queryParams, data: body);
 
-      if (response.statusCode == 201) {
-        return _handleResponseAsJson(response);
-      }
       if (response.statusCode != 200) {
         throw NetworkExceptions.handleResponse(response);
       }
 
       return _handleResponseAsJson(response);
-    } catch (e) {
-      // print(e.response?.data);
+    }
+    catch (e) {
       print('GET error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
@@ -73,8 +71,9 @@ class ApiServicesImp implements ApiServices {
       FormData? formData,
       int doneStatusCode = 201}) async {
     try {
-      final response =
-          await _dio.post(path, queryParameters: queryParams, data: body);
+      final response = await _dio.post(path, queryParameters: queryParams,
+        data: body ?? formData,
+      );
       print(response.statusCode);
       if (response.statusCode != doneStatusCode && response.statusCode != 200) {
         throw NetworkExceptions.handleResponse(response);
@@ -112,17 +111,20 @@ class ApiServicesImp implements ApiServices {
       Options? options}) async {
     try {
       _dio.options.responseType = ResponseType.bytes;
-      _dio.options.connectTimeout = const Duration(seconds: 20);
-      final response =
-          await _dio.get(path, queryParameters: queryParams, data: body);
-      if (response.statusCode != 201) {
-        throw NetworkExceptions.handleResponse(response);
-      }
+      _dio.options.connectTimeout = const Duration(seconds: 30);
+      final response = await _dio.get(path, queryParameters: queryParams, data: body);
+
+      FilesHelper.mimeType=response.headers['content-type']![0];
+
+      _dio.options.responseType = ResponseType.plain;
+
       return response.data;
     } catch (e) {
+      _dio.options.responseType = ResponseType.plain;
       print('GET error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
+
   }
 
   dynamic _handleResponseAsJson(Response response) {
