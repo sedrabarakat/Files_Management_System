@@ -30,7 +30,7 @@ class GroupListScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(
                 horizontal: DimensionsHelper.widthPercentage(context, 3),
                 vertical:  DimensionsHelper.heightPercentage(context, 3)
-            )
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

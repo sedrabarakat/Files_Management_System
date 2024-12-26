@@ -93,14 +93,20 @@ Widget fileLabelCell({required BuildContext context, required FileModel file}) {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            "${file.name}",
-            style: StyleManager.boldPoppinsStyle(
-              context: context,
-              color: ColorsManager.black,
+          SizedBox(
+            width: DimensionsHelper.widthPercentage(context, 13),
+            child: Tooltip(
+              message: "${file.name}",
+              child: Text(
+                "${file.name}",
+                style: StyleManager.boldPoppinsStyle(
+                  context: context,
+                  color: ColorsManager.black,
+                ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
             ),
-            overflow: TextOverflow.ellipsis,
-            maxLines: 1,
           ),
           const Expanded(child: SizedBox()),
           Tooltip(
@@ -225,7 +231,7 @@ Widget fileOption({required BuildContext context}) {
                     ),
                   ],
                 )),
-            PopupMenuItem(
+            /*PopupMenuItem(
             onTap: (){},
             child: Row(
               children: [
@@ -237,6 +243,23 @@ Widget fileOption({required BuildContext context}) {
                 SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
                 Text(
                   "file reports",
+                  style: StyleManager.regularPoppinsStyle(
+                      context: context, color: Colors.black),
+                ),
+              ],
+            )),*/
+            PopupMenuItem(
+            onTap: (){},
+            child: Row(
+              children: [
+                Icon(
+                  Icons.file_copy,
+                  color: ColorsManager.primary,
+                  size: DimensionsHelper.radius(context, 2),
+                ),
+                SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
+                Text(
+                  "file versions Difference",
                   style: StyleManager.regularPoppinsStyle(
                       context: context, color: Colors.black),
                 ),

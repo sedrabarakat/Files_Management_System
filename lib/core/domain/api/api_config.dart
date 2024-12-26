@@ -25,12 +25,6 @@ class ApiConfig {
 
 
 
-
-
-
-
-
-
   //files
 /*  static const String getGroupFiles = '$baseUrl$files$groups';
   static const String getFile = '$baseUrl$files';
@@ -41,6 +35,7 @@ class ApiConfig {
   static const String deleteFile = '$baseUrl$files'; //id
   static const String downloadFile = '$baseUrl${files}download/';
   static const String checkInFile = '$baseUrl${files}checkIn';
+  static const String getFilesDiff='$baseUrl${files}diff/';
 
   //reports
   static const String reports='${baseUrl}reports';

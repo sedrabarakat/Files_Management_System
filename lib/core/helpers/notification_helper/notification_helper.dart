@@ -2,21 +2,67 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 
 
 class NotificationService {
-  Future<void> listenNotifications() async {
-    FirebaseMessaging.onMessage.listen(_showFlutterNotification);
+
+  static NotificationService instance= NotificationService();
+
+  static NotificationService getInstance(){
+    return instance;
   }
 
-  void _showFlutterNotification(RemoteMessage message) {
+  static FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+  static void initNotification()async{
+    getToken();
+    requestNotificationPermission();
+    setupFirebaseMessagingListeners();
+  }
+
+
+  static Future<void> getToken() async {
+    String? token = await messaging.getToken().then((token) {
+      print('FCM Token: $token');
+    }).catchError((error) {
+      print('Error obtaining token: $error');
+    });
+  }
+
+
+  static void requestNotificationPermission() async {
+    NotificationSettings settings =
+    await messaging.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+      print('User granted permission');
+    } else {
+      print('User declined or has not accepted permission');
+    }
+  }
+
+  static void setupFirebaseMessagingListeners() {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      print('Message received: ${message.notification?.title}');
+      // Handle foreground notification
+    });
+
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  }
+
+  static Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+    print('Handling a background message: ${message.notification?.title}');
+  }
+
+
+}
+/*
+
+ void _showFlutterNotification(RemoteMessage message) {
     RemoteNotification? notification = message.notification;
    // FlutterToast.successToast(notification?.body);
     // Feel free to add UI according to your preference, I am just using a custom Toast.
   }
-
-  Future<String> getToken() async {
-    return await FirebaseMessaging.instance.getToken() ?? '';
-  }
-}
-/*
 
 class NotificationHelper{
 

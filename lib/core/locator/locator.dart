@@ -73,7 +73,7 @@ Future<void> locatorSetUp() async {
 
   //Bloc
   getIt.registerFactory(() => GroupBloc(groupsUseCases: getIt()));
-  getIt.registerFactory(() => InvitationBloc(groupsUseCases: getIt()));
+
 
   //>>>>>>>>>>>>>>>>>>>>>>>Reports<<<<<<<<<<<<<<<<<<<<<<<<
   getIt.registerLazySingleton<ReportsRemoteSource>(

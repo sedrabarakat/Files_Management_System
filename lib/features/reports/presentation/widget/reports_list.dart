@@ -62,7 +62,7 @@ Widget reportCell({required context, required ReportModel report}) {
           ],
         ), //keys
         SizedBox(
-          width: DimensionsHelper.widthPercentage(context, 2),
+          width: DimensionsHelper.widthPercentage(context, 4),
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,

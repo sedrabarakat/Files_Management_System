@@ -27,7 +27,7 @@ class ReportsListScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   reportLabelText(context: context),
-                  Text("Select File",style: StyleManager.mediumPoppinsStyle(context: context,
+                  Text("Select File By its Group then Select Start-End date",style: StyleManager.mediumPoppinsStyle(context: context,
                   color: ColorsManager.gray),),
                   reportsOptions(context: context),
                   Expanded(child: reportsList(context: context)),

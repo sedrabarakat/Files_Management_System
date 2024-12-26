@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:internet_apps/core/data/models/base_model.dart';
 import 'package:internet_apps/core/domain/error_handler/network_exceptions.dart';
+import 'package:internet_apps/features/files/data/model/diffrence_model.dart';
 import 'package:internet_apps/features/files/data/model/file_model.dart';
 import 'package:internet_apps/features/files/domain/repo/files_repository.dart';
 import '../../../../core/helpers/files_helper.dart';
@@ -17,7 +18,7 @@ class FileRepoImpl extends FileRepo {
     try {
       List<FileModel> filesList = [];
       BaseModel baseModel =
-          await filesRemoteSource.getGroupFiles(groupId: groupId);
+      await filesRemoteSource.getGroupFiles(groupId: groupId);
       for (int i = 0; i < baseModel.data.length; i++) {
         filesList.add(FileModel.fromJson(baseModel.data[i]));
       }
@@ -32,7 +33,7 @@ class FileRepoImpl extends FileRepo {
       {required int fileId, required int fileVer}) async {
     try {
       BaseModel baseModel =
-          await filesRemoteSource.deleteFile(fileId: fileId, fileVer: fileVer);
+      await filesRemoteSource.deleteFile(fileId: fileId, fileVer: fileVer);
       return right(baseModel.msg);
     } catch (error) {
       return left(NetworkExceptions.getException(error));
@@ -40,10 +41,9 @@ class FileRepoImpl extends FileRepo {
   }
 
   @override
-  Future<Either<NetworkExceptions, String>> downloadFile(
-      {required int fileId,
-      required int fileVer,
-      required String fileName}) async {
+  Future<Either<NetworkExceptions, String>> downloadFile({required int fileId,
+    required int fileVer,
+    required String fileName}) async {
     try {
       var list = await filesRemoteSource.downloadFile(
           fileId: fileId, fileVer: fileVer);
@@ -72,11 +72,10 @@ class FileRepoImpl extends FileRepo {
   }
 
   @override
-  Future<Either<NetworkExceptions, String>> saveFile(
-      {required String name,
-      required int groupId,
-      required List<int> fileBytes,
-      int? id}) async {
+  Future<Either<NetworkExceptions, String>> saveFile({required String name,
+    required int groupId,
+    required List<int> fileBytes,
+    int? id}) async {
     try {
       BaseModel baseModel = await filesRemoteSource.saveFile(
           name: name, groupId: groupId, id: id, fileBytes: fileBytes);
@@ -105,10 +104,31 @@ class FileRepoImpl extends FileRepo {
     try {
       BaseModel baseModel = await filesRemoteSource.checkInFile(files: files);
       List<FileModel> filesList =
-          FileModel.getFilesList(dataList: baseModel.data);
+      FileModel.getFilesList(dataList: baseModel.data);
       return right(filesList);
     } catch (error) {
       return left(NetworkExceptions.getException(error));
     }
   }
+
+  @override
+  Future<Either<NetworkExceptions, DifferenceModel>> getFilesDifference(
+      {required int fileId, required int fileVer1, required int fileVer2}) {
+    // TODO: implement getFilesDifference
+    throw UnimplementedError();
+  }
+
+/* @override
+  Future<Either<NetworkExceptions, DifferenceModel>> getFilesDifference({required int fileId, required int fileVer1, required int fileVer2})
+  async{
+    try {
+      BaseModel baseModel = await filesRemoteSource.getFilesDifference(fileId: fileId, fileVer1: fileVer1, fileVer2: fileVer2);
+      DifferenceModel differenceModel=DifferenceModel.fomJson(baseModel.data);
+      return right(differenceModel);
+    } catch (error) {
+      return left(NetworkExceptions.getException(error));
+    }
+  }
+}*/
+
 }

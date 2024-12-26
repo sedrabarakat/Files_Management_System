@@ -20,7 +20,7 @@ Widget reportLabelText({
 }){
   return Padding(
     padding: EdgeInsets.symmetric(
-        vertical: DimensionsHelper.heightPercentage(context, 1),
+        vertical: DimensionsHelper.heightPercentage(context, 2),
     ),
     child: Text(
       "Files Reports",

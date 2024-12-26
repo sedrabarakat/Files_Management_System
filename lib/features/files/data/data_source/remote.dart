@@ -32,6 +32,12 @@ abstract class FilesRemoteSource{
   Future<BaseModel>checkInFile({
     required List<Map<String,dynamic>> files,
   });
+
+  Future<BaseModel>getFilesDifference({
+    required int fileId,
+    required int fileVer1,
+    required int fileVer2,
+  });
 }
 
 class FilesRemoteSourceImpl extends FilesRemoteSource{
@@ -145,6 +151,17 @@ class FilesRemoteSourceImpl extends FilesRemoteSource{
         msg: response['message'],
         result: response['success']
     );
+  }
+
+  @override
+  Future<BaseModel> getFilesDifference({required int fileId, required int fileVer1, required int fileVer2})async{
+   final response= await apiServices.get(
+       "${ApiConfig.getFilesDiff}$fileId$fileVer1$fileVer2");
+   return BaseModel(
+       data: response['data'],
+       msg: response['message'],
+       result: response['success']
+   );
   }
 
 

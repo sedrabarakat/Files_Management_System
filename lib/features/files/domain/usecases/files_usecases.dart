@@ -1,6 +1,7 @@
 
 import 'package:dartz/dartz.dart';
 import '../../../../core/domain/error_handler/network_exceptions.dart';
+import '../../data/model/diffrence_model.dart';
 import '../../data/model/file_model.dart';
 import '../repo/files_repository.dart';
 
@@ -61,6 +62,11 @@ class FilesUseCases{
       {required List<Map<String, dynamic>> files})
   async{
     return fileRepo.checkInFile(files: files);
+  }
+
+  Future<Either<NetworkExceptions,DifferenceModel>> getFilesDifference({required int fileId, required int fileVer1, required int fileVer2})
+  async{
+    return fileRepo.getFilesDifference(fileId: fileId, fileVer1: fileVer1, fileVer2: fileVer2);
   }
 
 

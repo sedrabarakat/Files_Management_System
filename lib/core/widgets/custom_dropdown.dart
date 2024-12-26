@@ -35,7 +35,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
 
   @override
   Widget build(BuildContext context) {
-    _currentValue ??= widget.items.keys.first;
+    //_currentValue ??= widget.items.keys.first;
     return  DropdownButtonFormField(
       isExpanded: true,
       padding: EdgeInsets.zero,
@@ -49,7 +49,8 @@ class _CustomDropdownState extends State<CustomDropdown> {
           widget.onSelected(value);
         }
       },
-      hint: Text(widget.label,style: StyleManager.mediumPoppinsStyle(context: context),),
+      hint: Text(widget.label,style: StyleManager.mediumPoppinsStyle(context: context,
+      color: ColorsManager.gray),),
       decoration: InputDecoration(
           filled: true,
           fillColor: ColorsManager.white,
