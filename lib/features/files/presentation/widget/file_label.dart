@@ -3,11 +3,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import 'package:internet_apps/core/utils/box_decoration_manager.dart';
+import 'package:internet_apps/core/widgets/custom_dropdown.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_event.dart';
 import '../../../../core/helpers/responsive_helper.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/utils/style_manager.dart';
 import '../../../../core/widgets/custom_divider.dart';
+import '../../../../core/widgets/custom_elevated_button.dart';
 import '../../data/model/file_model.dart';
 import '../bloc/files_bloc/bloc.dart';
 
@@ -249,7 +251,10 @@ Widget fileOption({required BuildContext context}) {
               ],
             )),*/
             PopupMenuItem(
-            onTap: (){},
+            onTap: (){
+                bloc.openFilesDifferenceDialog();
+                differenceFilesDialog(context: context);
+            },
             child: Row(
               children: [
                 Icon(
@@ -294,3 +299,74 @@ Widget labelInformation(
     ),
   );
 }
+
+ differenceFilesDialog({
+  required BuildContext context
+}){
+   FilesBloc bloc = FilesBloc.get(context);
+   int ? fileVer1;
+   int ? fileVer2;
+  return showDialog(
+      context: context,
+      builder: (BuildContext context)=>AlertDialog(
+        contentPadding: EdgeInsets.symmetric(
+            vertical: DimensionsHelper.heightPercentage(context, 2),
+            horizontal: DimensionsHelper.widthPercentage(context, 3)),
+        titlePadding: EdgeInsets.symmetric(
+            vertical: DimensionsHelper.heightPercentage(context, 5),
+            horizontal: DimensionsHelper.widthPercentage(context, 3)),
+        elevation: 20,
+        backgroundColor: ColorsManager.white,
+        surfaceTintColor: Colors.white70,
+        title: Text("Detect Difference Between Files",style: StyleManager.boldPoppinsStyle(context: context,
+        color: ColorsManager.primary),),
+        content: Container(
+          height: DimensionsHelper.heightPercentage(context, 60),
+          width: DimensionsHelper.widthPercentage(context, 60),
+          decoration: BoxDecorationManager.roundedBorder20(),
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text("${bloc.fileVersions[0].name}",style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.gray),),
+                  SizedBox(width: DimensionsHelper.widthPercentage(context, 4),),
+                  Expanded(
+                    child: CustomDropdown(
+                        items: bloc.versionNameMap,
+                        label: "Select Version",
+                        onSelected: (v){
+                          fileVer1=v;
+                        }),
+                  ),
+                  SizedBox(width: DimensionsHelper.widthPercentage(context, 4),),
+                  Expanded(
+                    child: CustomDropdown(
+                        items: bloc.versionNameMap,
+                        label: "Select Version",
+                        onSelected: (v){
+                          fileVer2=v;
+                        }),
+                  ),
+                  SizedBox(width: DimensionsHelper.widthPercentage(context, 4),),
+                  Expanded(
+                      child: CustomElevatedButton(
+                          buttonColor: ColorsManager.primary,
+                          onPressed: () {
+                            bloc.add(GetFilesDifferenceEvent(bloc.filesIdVersionMap.keys.first, fileVer1!, fileVer2!));
+                          },
+                          label: "Get difference")),
+                  SizedBox(
+                    width: DimensionsHelper.widthPercentage(context, 1),
+                  ),
+                ],
+              )
+            ],
+          ),
+        ),
+      )
+  );
+}
+
+
+

@@ -30,7 +30,16 @@ class ReportsListScreen extends StatelessWidget {
                   Text("Select File By its Group then Select Start-End date",style: StyleManager.mediumPoppinsStyle(context: context,
                   color: ColorsManager.gray),),
                   reportsOptions(context: context),
+                  if(ReportsBloc.get(context).reportsList.isNotEmpty)
                   Expanded(child: reportsList(context: context)),
+                  if(ReportsBloc.get(context).reportsList.isEmpty && state is SuccessGetFileReportsState)
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal:  DimensionsHelper.widthPercentage(context, 30),
+                        vertical: DimensionsHelper.heightPercentage(context, 25)
+            ),
+                      child: Text("There\'s No Reports ",style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.gray),),
+                    )
                 ],
               ),
             );

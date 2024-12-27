@@ -20,6 +20,7 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
     on<SaveFileEvent>(saveFile);
     on<SearchFilesEvent>(searchFile);
     on<CheckInFilesEvent>(checkInFile);
+    on<GetFilesDifferenceEvent>(getFilesDifference);
 
   }
 
@@ -48,7 +49,7 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
             emit(ErrorGetGroupFilesState(error));
           }, (files){
             filesList=files;
-            filesIdNameMap= FileModel.getFilesMap(files: files);
+            filesIdNameMap= FileModel.getFilesIdNameMap(files: files);
             emit(SuccessGetGroupFilesState());
           });
         }
@@ -145,6 +146,20 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
             });
   }
 
+  Future<void>getFilesDifference(GetFilesDifferenceEvent event,Emitter<FilesStates>emit)async{
+    emit(LoadingGetFilesDifferenceState());
+    await filesUseCases.getFilesDifference(fileId: event.fileId, fileVer1: event.fileVer1, fileVer2: event.fileVer2)
+    .then((response){
+      response.fold((error){
+        emit(ErrorGetFilesDifferenceState(error));
+      }, (difference){
+        emit(SuccessGetFilesDifferenceState());
+      });
+
+    });
+
+  }
+
   List<CheckInFileModel>checkInFilesList=[];
 
   Future<void>checkInFile(CheckInFilesEvent event,Emitter<FilesStates>emit)async{
@@ -233,6 +248,26 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
   void cancelBookFile(){
     isBookFile=false;
     emit(CancelBookFilesState());
+  }
+
+  Map<int,List<NameVersionFile>>filesIdVersionMap={};
+  Map<int,String>versionNameMap={};
+
+  void getVersionNameMap(Map<int, List<NameVersionFile>> filesMap) {
+    versionNameMap={};
+
+    filesMap.forEach((id, nameVersionList) {
+      for (var nameVersionFile in nameVersionList) {
+        versionNameMap[nameVersionFile.version] = '${nameVersionFile.name} / version : ${nameVersionFile.version}';
+      }
+    });
+    print(versionNameMap);
+  }
+
+  void openFilesDifferenceDialog(){
+    filesIdVersionMap=FileModel.getFilesIdVersionMap(files: fileVersions);
+    getVersionNameMap(filesIdVersionMap);
+    emit(OpenFilesDifferenceDialogState());
   }
 
 

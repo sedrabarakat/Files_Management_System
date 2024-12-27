@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_states.dart';
 
 abstract class FilesEvents extends Equatable{}
 
@@ -81,6 +82,18 @@ class CheckInFilesEvent extends FilesEvents{
 
   @override
   List<Object?> get props => [];
+}
+
+class GetFilesDifferenceEvent extends FilesEvents{
+  int fileId;
+  int fileVer1;
+  int fileVer2;
+
+  GetFilesDifferenceEvent(this.fileId, this.fileVer1, this.fileVer2);
+
+  @override
+  List<Object?> get props => [fileId,fileVer1,fileVer2];
+
 }
 
 // class OpenFileEvent extends FilesEvents{

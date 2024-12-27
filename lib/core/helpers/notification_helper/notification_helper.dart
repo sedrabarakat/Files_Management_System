@@ -1,5 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 
+import '../../data/data_sources/local.dart';
+
 
 class NotificationService {
 
@@ -20,6 +22,7 @@ class NotificationService {
 
   static Future<void> getToken() async {
     String? token = await messaging.getToken().then((token) {
+      HiveService.authBox!.put('FcmToken', token);
       print('FCM Token: $token');
     }).catchError((error) {
       print('Error obtaining token: $error');

@@ -73,9 +73,18 @@ class ErrorCheckInFilesState extends FilesStates{
   ErrorCheckInFilesState(this.error);
 }
 
+class LoadingGetFilesDifferenceState extends FilesStates {}
+class SuccessGetFilesDifferenceState extends FilesStates{}
+class ErrorGetFilesDifferenceState extends FilesStates{
+  NetworkExceptions error;
+  ErrorGetFilesDifferenceState(this.error);
+}
+
 class ApproveBookFilesState extends FilesStates {}
 class CancelBookFilesState extends FilesStates{}
 
 
 class AddFilesToListState extends FilesStates {}
 class RemoveFilesFromListState extends FilesStates {}
+
+class OpenFilesDifferenceDialogState extends FilesStates{}

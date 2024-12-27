@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:internet_apps/core/utils/date_helper.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -44,12 +46,35 @@ class FileModel {
     return filesList;
   }
 
-  static Map<int, String> getFilesMap({required List<FileModel> files}) {
+  static Map<int, String> getFilesIdNameMap({required List<FileModel> files}) {
     Map<int,String>filesMap={};
     for (int i = 0; i < files.length; i++) {
       filesMap[files[i].id!]=files[i].name!;
     }
     return filesMap;
   }
+/*  {id:{ver:"name"}},{id:{name:"name"}}
+  id:[{ver:"name"},{ver:"name"}]*/
+
+  static  Map<int,List<NameVersionFile>> getFilesIdVersionMap({required List<FileModel> files}) {
+
+    Map<int,List<NameVersionFile>>filesMap={};
+
+    filesMap[files[0].id!]=[];
+
+    for (int i = 0; i < files.length; i++) {
+      filesMap[files[0].id!]!.add(NameVersionFile(files[i].version!, files[i].name!));
+    }
+    return filesMap;
+  }
+
+}
+
+
+class NameVersionFile{
+  int version;
+  String name;
+
+  NameVersionFile(this.version, this.name);
 
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-
 import '../../../../core/helpers/dimensions_helper.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/utils/style_manager.dart';
@@ -15,7 +14,7 @@ Widget filesScreenHeader({required BuildContext context}) {
       Padding(
         padding: EdgeInsets.symmetric(
             vertical: DimensionsHelper.heightPercentage(context, 3),
-            horizontal: DimensionsHelper.widthPercentage(context, 5)),
+            horizontal: DimensionsHelper.widthPercentage(context, 4)),
         child: Text(
           "Group Files",
           style: StyleManager.mediumLobsterStyle(
