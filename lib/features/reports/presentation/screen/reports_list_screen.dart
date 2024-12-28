@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_apps/app.dart';
 import 'package:internet_apps/core/theme/colors.dart';
 import 'package:internet_apps/core/utils/style_manager.dart';
 import 'package:internet_apps/features/reports/presentation/bloc/reports_bloc.dart';
@@ -27,7 +29,8 @@ class ReportsListScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   reportLabelText(context: context),
-                  Text("Select File By its Group then Select Start-End date",style: StyleManager.mediumPoppinsStyle(context: context,
+                  Text("report_selection_phrase".tr(),
+                    style: StyleManager.mediumPoppinsStyle(context: context,
                   color: ColorsManager.gray),),
                   reportsOptions(context: context),
                   if(ReportsBloc.get(context).reportsList.isNotEmpty)
@@ -38,7 +41,7 @@ class ReportsListScreen extends StatelessWidget {
                         horizontal:  DimensionsHelper.widthPercentage(context, 30),
                         vertical: DimensionsHelper.heightPercentage(context, 25)
             ),
-                      child: Text("There\'s No Reports ",style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.gray),),
+                      child: Text("theres_no_reports".tr(),style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.gray),),
                     )
                 ],
               ),

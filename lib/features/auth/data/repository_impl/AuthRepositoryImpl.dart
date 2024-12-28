@@ -47,4 +47,17 @@ class AuthRepositoryImpl extends AuthRepository {
       return Left(NetworkExceptions.getException(error));
     }
   }
+
+  @override
+  Future<Either<NetworkExceptions, BaseModel>> logout() async{
+    try {
+      BaseModel baseModel= await authRemoteSource.logout();
+      DioHelper.removeToken();
+      HiveService.clearHiveData();
+      return Right(baseModel);
+    }
+    catch (error) {
+      return Left(NetworkExceptions.getException(error));
+    }
+  }
 }

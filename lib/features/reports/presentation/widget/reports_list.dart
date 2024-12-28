@@ -1,4 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:internet_apps/core/theme/colors.dart';
 import 'package:internet_apps/core/utils/box_decoration_manager.dart';
 import 'package:internet_apps/core/utils/date_helper.dart';
@@ -21,83 +23,90 @@ Widget reportsList({required BuildContext context}) {
 }
 
 Widget reportCell({required context, required ReportModel report}) {
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
   return Container(
     padding: EdgeInsets.symmetric(
         horizontal: DimensionsHelper.widthPercentage(context, 3),
         vertical: DimensionsHelper.heightPercentage(context, 4)),
-    decoration: BoxDecorationManager.rounded20WithShadow(),
-    child: Row(
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            paddingText(
-              text: "File Name",
-              context: context,
-            ),
-            paddingText(
-              text: "version",
-              context: context,
-            ),
-            paddingText(
-              text: "User Name",
-              context: context,
-            ),
-            paddingText(
-              text: "Edit Type",
-              context: context,
-            ),
-            paddingText(
-              text: "Details",
-              context: context,
-            ),
-            paddingText(
-              text: "Date",
-              context: context,
-            ),
-            paddingText(
-              text: "Time",
-              context: context,
-            ),
-          ],
-        ), //keys
-        SizedBox(
-          width: DimensionsHelper.widthPercentage(context, 4),
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            paddingText(
-                text: report.fileName,
+    decoration: BoxDecorationManager.rounded20WithShadow(
+      shadowColor: isDarkMode ? ColorsManager.basicDarkBackground : ColorsManager.primary.withOpacity(.35),
+      color:  isDarkMode ? ColorsManager.primaryDark2 : ColorsManager.white
+    ),
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              paddingText(
+                text: "file_name".tr(),
                 context: context,
-                color: ColorsManager.black),
-            paddingText(
-                text: "${report.fileVersion}",
+              ),
+              paddingText(
+                text: "version".tr(),
                 context: context,
-                color: ColorsManager.black),
-            paddingText(
-                text: report.userName,
+              ),
+              paddingText(
+                text: "user_name".tr(),
                 context: context,
-                color: ColorsManager.black),
-            paddingText(
-                text: report.action,
+              ),
+              paddingText(
+                text: "edit_type".tr(),
                 context: context,
-                color: ColorsManager.black),
-            paddingText(
-                text: report.details,
+              ),
+              paddingText(
+                text: "edit_details".tr(),
                 context: context,
-                color: ColorsManager.black),
-            paddingText(
-                text: DateHelper.dateFormatYYMMDD(pickedDate: report.timestamp),
+              ),
+              paddingText(
+                text: "edit_date".tr(),
                 context: context,
-                color: ColorsManager.black),
-            paddingText(
-                text: DateHelper.dateFormatHHMMSS(pickedDate: report.timestamp),
+              ),
+              paddingText(
+                text: "edit_time".tr(),
                 context: context,
-                color: ColorsManager.black),
-          ],
-        ), //ke //values
-      ],
+              ),
+            ],
+          ), //keys
+          SizedBox(
+            width: DimensionsHelper.widthPercentage(context, 4),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              paddingText(
+                  text: report.fileName,
+                  context: context,
+                  color: isDarkMode ? ColorsManager.white : ColorsManager.black),
+              paddingText(
+                  text: "${report.fileVersion}",
+                  context: context,
+                  color: isDarkMode ? ColorsManager.white : ColorsManager.black),
+              paddingText(
+                  text: report.userName,
+                  context: context,
+                  color: isDarkMode ? ColorsManager.white : ColorsManager.black),
+              paddingText(
+                  text: report.action,
+                  context: context,
+                  color: isDarkMode ? ColorsManager.white : ColorsManager.black),
+              paddingText(
+                  text: report.details,
+                  context: context,
+                  color: isDarkMode ? ColorsManager.white : ColorsManager.black),
+              paddingText(
+                  text: DateHelper.dateFormatYYMMDD(pickedDate: report.timestamp),
+                  context: context,
+                  color: isDarkMode ? ColorsManager.white : ColorsManager.black),
+              paddingText(
+                  text: DateHelper.dateFormatHHMMSS(pickedDate: report.timestamp),
+                  context: context,
+                  color: isDarkMode ? ColorsManager.white : ColorsManager.black),
+            ],
+          ), //ke //values
+        ],
+      ),
     ),
   );
 }
@@ -109,7 +118,8 @@ Widget paddingText({required String text, required context, Color? color}) {
     child: Text(
       text,
       style: StyleManager.mediumPoppinsStyle(
-          context: context, color: color ?? ColorsManager.gray),
+          context: context,
+          color: color ?? ColorsManager.gray),
       overflow: TextOverflow.ellipsis,
       maxLines: 2,
     ),

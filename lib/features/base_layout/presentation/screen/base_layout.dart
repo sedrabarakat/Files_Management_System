@@ -14,7 +14,6 @@ class BaseLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveHelper.isDesktop(context)
         ? Scaffold(
-            backgroundColor: ColorsManager.basicBackground,
             appBar: baseAppBar(context: context),
             body: Row(
               children: [
@@ -24,7 +23,6 @@ class BaseLayout extends StatelessWidget {
             ),
           )
         : Scaffold(
-            backgroundColor: ColorsManager.basicBackground,
             appBar: baseAppBar(context: context),
             drawer:
                 baseDrawer(navigationShell: navigationShell, context: context),

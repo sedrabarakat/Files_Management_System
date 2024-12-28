@@ -44,12 +44,21 @@
     "download_file": "Download File",
     "close_file": "Close File",
     "delete_file_version": "Delete File Version",
+    "group_files": "Group Files",
+    "add_file": "Add File",
+    "book_file": "Book File",
+    "book_files": "Book Files",
+    "submit_book": "Submit Book",
+    "compare_file_versions": "compare file versions",
+    "cancel": "Cancel",
 
     "version": "Version",
     "status": "Status",
     "created": "Created",
     "updated": "Updated",
     "path": "Path",
+    "options": "Options",
+    "search": "Search",
 
     "arabic": "Arabic",
     "english": "English",
@@ -57,9 +66,24 @@
     "delete_group" : "delete group ",
     "members":"Members",
     "add_member":" add member",
-    "search":"searh",
     "group": "Groups",
-    "my_groups":"My Groups"
+    "my_groups":"My Groups",
+
+    "files_reports": "Files Reports",
+    "report_selection_phrase": "Select File By its Group then Select Start-End date",
+    "theres_no_reports": "There's No Reports ",
+    "select_group": "Select Group",
+    "select_file" : "Select File",
+    "start_date" : "From ( Start Date )",
+    "end_date": "To ( End Date )",
+    "get_reports": "Get reports",
+    "file_name": "File Name",
+    "user_name": "User Name",
+    "edit_type": "Edit Type",
+    "edit_details": "Edit Details",
+    "edit_date": "Edit Date",
+    "edit_time": "Edit Time",
+    "get_reports_about_file_you_detected": "Get Reports About File You Detected"
     
 
 }

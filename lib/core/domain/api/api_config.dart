@@ -7,6 +7,7 @@ class ApiConfig {
   //user
   static const String login = '${baseUrl}login';
   static const String register = '${baseUrl}signup';
+  static const String logout=    '${baseUrl}logout';
 
   //groups
   static const createGroup = '${baseUrl}groups/create';

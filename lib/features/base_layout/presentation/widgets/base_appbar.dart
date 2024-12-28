@@ -64,7 +64,7 @@ Widget barMenu({
 }){
   return PopupMenuButton(
       constraints: BoxConstraints(
-          minHeight: DimensionsHelper.heightPercentage(context, 30),
+          minHeight: DimensionsHelper.heightPercentage(context, 25),
           minWidth: DimensionsHelper.widthPercentage(context, 15)
       ),
       shape: RoundedRectangleBorder(
@@ -108,7 +108,7 @@ Widget barMenu({
             ],
           )
         ),
-        PopupMenuItem(
+       /* PopupMenuItem(
           enabled: false,
           height: DimensionsHelper.heightPercentage(context, 2),
           child: customDivider(context: context,verticalPadding: 0),
@@ -121,6 +121,6 @@ Widget barMenu({
               Text("logout".tr(),style: StyleManager.mediumLobsterStyle(context: context,color: Colors.black),),
             ],
           )
-        ),
+        ),*/
       ]);
 }

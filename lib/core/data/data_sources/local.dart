@@ -18,11 +18,12 @@ class HiveService{
     authBox!.put("mood", true);
 
 
+  }
 
 
-
-
-
+  static clearHiveData()async{
+    authBox!.clear();
+    userBox!.clear();
   }
 
 

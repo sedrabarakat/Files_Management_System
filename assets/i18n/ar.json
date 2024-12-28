@@ -42,12 +42,22 @@
     "download_file": "تحميل الملف",
     "close_file": "إغلاق الملف",
     "delete_file_version": "حذف إصدار الملف",
+    "group_files": "ملفات المجموعة",
+    "add_file": "أضافة ملف",
+    "book_file": "احجز ملف",
+    "book_files": "احجز ملفات",
+    "submit_book": "احجز",
+    "compare_file_versions": "مقارنة نسخ الملف",
+    "cancel": "الغاء",
+
 
     "version": "الإصدار",
     "status": "الحالة",
     "created": "تاريخ الإنشاء",
     "updated": "تاريخ التحديث",
     "path": "المسار",
+    "options": "خيارات",
+    "search": "ابحث",
 
     "arabic": "العربية",
     "english": "الإنكليزية",
@@ -56,8 +66,24 @@
     "delete_group" : "حذف المجموعة",
     "members":"الأعضاء",
     "add_member":"اضافة عضو جديد",
-    "search": "ابحث ",
     "group":"المجموعات",
-    "my_groups":"مجموعاتي"
+    "my_groups":"مجموعاتي",
+
+
+    "files_reports": "تقارير الملفات",
+    "report_selection_phrase": "اختر ملف معين من مجموعته ثم قم بتحديد الفترة الزمنية",
+    "theres_no_reports": "لا يوجد تقارير",
+    "select_group": "اختر مجموعة",
+    "select_file" : "اختر ملف",
+    "start_date" : "منذ",
+    "end_date": "حتى",
+    "get_reports": "تأكيد",
+    "file_name": "اسم الملف",
+    "user_name": "اسم المستخدم",
+    "edit_type": "نوع التعديل",
+    "edit_details": "تفاصيل التعديل",
+    "edit_date": "تاريخ التعديل",
+    "edit_time": "وقت التعديل",
+    "get_reports_about_file_you_detected": "احصل على تقارير الملف المحدد"
     
 }

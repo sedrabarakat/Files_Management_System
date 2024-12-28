@@ -33,13 +33,14 @@ class CustomElevatedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         minimumSize: minimumSize ?? Size(
             DimensionsHelper.widthPercentage(context, 20),
             DimensionsHelper.heightPercentage(context, 5.5)),
       //  maximumSize: maximumSize ??  Size(400.w, 20.h),
-        backgroundColor: buttonColor ?? ColorsManager.primary,
+        backgroundColor: buttonColor ?? (isDarkMode ? ColorsManager.primaryDark2 : ColorsManager.primary),
         elevation: elevation,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius),

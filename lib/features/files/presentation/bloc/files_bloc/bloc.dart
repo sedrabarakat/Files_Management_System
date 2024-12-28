@@ -141,6 +141,7 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
               value.fold((error){
                 emit(ErrorSearchFilesState(error));
               }, (files){
+                filesList=files;
                 emit(SuccessSearchFilesState());
               });
             });

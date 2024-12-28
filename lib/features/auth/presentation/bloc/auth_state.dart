@@ -32,6 +32,19 @@ class SuccessSignupState extends AuthState {
 
 }
 
+// -------------------------- logout password -----------
+
+class LoadingLogoutState extends AuthState {}
+
+class ErrorLogoutState extends AuthState {
+  final String message;
+
+  ErrorLogoutState({required this.message});
+}
+
+class SuccessLogoutState extends AuthState {}
+
+
 // -------------------------- forgot password -----------
 
 class LoadingForgotPasswordState extends AuthState {}

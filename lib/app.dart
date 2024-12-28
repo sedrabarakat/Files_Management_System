@@ -33,7 +33,7 @@ class MyApp extends StatelessWidget {
           path: 'assets/i18n',
           fallbackLocale: const Locale('en'),
           startLocale: const Locale('en'),
-          saveLocale: false,
+          saveLocale: true,
           useOnlyLangCode: false,
           child: ThemeProvider(
             initTheme: WebTheme.lightTheme(context),
