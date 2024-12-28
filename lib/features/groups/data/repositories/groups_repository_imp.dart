@@ -125,6 +125,7 @@ class GroupsRepositoryImp implements GroupsRepository {
       try {
         List<GroupResponseModel> groupList = [];
         BaseModel baseModel = await groupRemoteData.getMyGroup();
+        print(1);
         for (int i = 0; i < baseModel.data.length; i++) {
           groupList.add(GroupResponseModel.fromMap(baseModel.data[i]));
         }

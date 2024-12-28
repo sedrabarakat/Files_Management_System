@@ -33,7 +33,7 @@ class InvitationModel {
 
   factory InvitationModel.fromMap(Map<String, dynamic> map) {
     return InvitationModel(
-      id: map['id'] as int,
+      id: map['pivot']['id'] as int,
       name: map['name'] as String,
       description: map['description'] as String,
     );

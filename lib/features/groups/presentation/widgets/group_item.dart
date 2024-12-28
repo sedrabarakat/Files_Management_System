@@ -8,6 +8,7 @@ import 'package:internet_apps/features/groups/presentation/widgets/group_name.da
 import 'package:intl/intl.dart';
 import '../../../../core/helpers/dimensions_helper.dart';
 import '../../../../core/routing/web_router.dart';
+import '../../../../core/utils/box_decoration_manager.dart';
 import '../../../files/presentation/bloc/files_bloc/bloc.dart';
 import '../../../files/presentation/bloc/files_bloc/bloc_event.dart';
 
@@ -21,18 +22,20 @@ class GroupItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return InkWell(
       onTap: () {
-        FilesBloc.get(context).groupId=group.id;
+        FilesBloc.get(context).groupId = group.id;
         FilesBloc.get(context).add(GetGroupFilesEvent(group.id));
         GoRouter.of(context)
             .push("${WebRouter.kGroupListScreen}${WebRouter.kFilesListScreen}");
       },
       child: Container(
         width: DimensionsHelper.widthPercentage(context, 10),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            color: ColorsManager.white),
+        decoration: BoxDecorationManager.rounded20WithShadow(
+            shadowColor:
+                isDarkMode ? ColorsManager.black.withOpacity(.3) : null),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Column(

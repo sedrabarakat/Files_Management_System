@@ -108,7 +108,7 @@ class GroupInfoScreen extends StatelessWidget {
                                       addMember(context, group.id);
                                     },
                                     icon: const Icon(Icons.person_add))
-                                : const SizedBox(),
+                                :  const SizedBox(),
                           ],
                         ),
                         Expanded(

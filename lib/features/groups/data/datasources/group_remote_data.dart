@@ -56,6 +56,8 @@ class GroupRemoteDataImp implements GroupRemoteData {
   @override
   Future<BaseModel> getMyGroup() async {
     final response = await apiServices.get(ApiConfig.myGroup);
+    print("object");
+    print(response['data']);
     return BaseModel(data: response['data']);
   }
 

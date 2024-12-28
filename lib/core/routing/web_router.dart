@@ -50,7 +50,8 @@ class WebRouter {
                   ),
                 ],
               ),
-              StatefulShellBranch(routes: [
+              StatefulShellBranch(
+                routes: [
                 GoRoute(
                     path: kGroupListScreen,
                     name: kGroupListScreen,
@@ -63,7 +64,14 @@ class WebRouter {
                           name: kFilesListScreen,
                           builder: (context, state) {
                             return const FilesListScreen();
-                          })
+                          }),
+                          //  GoRoute(
+                          // path: kFilesListScreen,
+                          // name: kFilesListScreen,
+                          // builder: (context, state) {
+                          //   return const GroupInfoScreen();
+                          // }),
+
                     ]),
               ]),
               /*StatefulShellBranch(

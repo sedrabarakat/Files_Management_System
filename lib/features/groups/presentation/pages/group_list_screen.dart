@@ -1,9 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:internet_apps/core/locator/locator.dart';
 import 'package:internet_apps/core/theme/colors.dart';
-import 'package:internet_apps/core/utils/app_string.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_event.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_state.dart';
@@ -42,6 +40,7 @@ class GroupListScreen extends StatelessWidget {
                       'group'.tr(),
                       style: const TextStyle(
                           fontSize: 24,
+                          // fontFamily: 'Lobster',
                           fontWeight: FontWeight.bold,
                           color: ColorsManager.primary),
                     ),
@@ -70,6 +69,7 @@ class GroupListScreen extends StatelessWidget {
                                 .add(SearchGroupsEvent(value: controller.text));
                           } else {
                             GroupBloc.get(context).add(GetAllGroupsEvent(
+                              
                                 userId: HiveService.userBox!.get('user')!.id));
                           }
                         }),
@@ -92,11 +92,11 @@ class GroupListScreen extends StatelessWidget {
             ),
           ),
           BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {
-            if (state is LoadingState) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
-            }
+            // if (state is LoadingState) {
+            //   return const Center(
+            //     child: CircularProgressIndicator(),
+            //   );
+            // }
             if (state is LoadedGroupState) {
               return GroupBuilder(
                 groups: state.groups,
@@ -131,7 +131,7 @@ class GroupListScreen extends StatelessWidget {
                 child: Text(state.message),
               );
             }
-            return const Text('somthig wrong');
+            return const Text('');
           })
         ],
       );

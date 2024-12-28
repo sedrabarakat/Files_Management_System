@@ -35,12 +35,15 @@ class ApiServicesImp implements ApiServices {
           await _dio.get(path, queryParameters: queryParams, data: body);
 
       if (response.statusCode != 200) {
-        throw NetworkExceptions.handleResponse(response);
+        if (response.statusCode == 201) {
+          return _handleResponseAsJson(response);
+        } else {
+          throw NetworkExceptions.handleResponse(response);
+        }
       }
 
       return _handleResponseAsJson(response);
-    }
-    catch (e) {
+    } catch (e) {
       print('GET error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
@@ -71,7 +74,9 @@ class ApiServicesImp implements ApiServices {
       FormData? formData,
       int doneStatusCode = 201}) async {
     try {
-      final response = await _dio.post(path, queryParameters: queryParams,
+      final response = await _dio.post(
+        path,
+        queryParameters: queryParams,
         data: body ?? formData,
       );
       print(response.statusCode);
@@ -112,9 +117,10 @@ class ApiServicesImp implements ApiServices {
     try {
       _dio.options.responseType = ResponseType.bytes;
       _dio.options.connectTimeout = const Duration(seconds: 30);
-      final response = await _dio.get(path, queryParameters: queryParams, data: body);
+      final response =
+          await _dio.get(path, queryParameters: queryParams, data: body);
 
-      FilesHelper.mimeType=response.headers['content-type']![0];
+      FilesHelper.mimeType = response.headers['content-type']![0];
 
       _dio.options.responseType = ResponseType.plain;
 
@@ -124,7 +130,6 @@ class ApiServicesImp implements ApiServices {
       print('GET error Connection Exception => $e');
       throw NetworkExceptions.getException(e);
     }
-
   }
 
   dynamic _handleResponseAsJson(Response response) {
