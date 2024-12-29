@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_apps/core/helpers/dimensions_helper.dart';
+import 'package:internet_apps/core/helpers/responsive_helper.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_states.dart';
 import 'package:internet_apps/features/files/presentation/widget/file_label.dart';
@@ -15,21 +17,40 @@ class FilesListScreen extends StatelessWidget {
     return BlocConsumer<FilesBloc, FilesStates>(
       listener: (context, state) {},
       builder: (context, state) {
-        return Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  filesScreenHeader(context:context),
-                  Expanded(child: fileGrid(context: context)),
-                ],
+        if(ResponsiveHelper.isDesktop(context))
+          return Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    filesScreenHeader(context:context),
+                    Expanded(child: fileGrid(context: context)),
+                  ],
+                ),
               ),
-            ),
-            if (FilesBloc.get(context).isOpened) fileLabel(context: context)
-          ],
-        );
+              if (FilesBloc.get(context).isOpened) fileLabel(context: context)
+            ],
+          );
+        else
+          return Stack(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    filesScreenHeader(context:context),
+                    Expanded(child: fileGrid(context: context)),
+                  ],
+                ),
+              ),
+              if (FilesBloc.get(context).isOpened)
+                Center(
+                    child: fileLabel(context: context))
+            ],
+          );
       },
+
     );
   }
 }

@@ -30,6 +30,8 @@ Widget fileCell(
             ? DimensionsHelper.widthPercentage(context, 10)
             : DimensionsHelper.widthPercentage(context, 20),
         decoration: BoxDecorationManager.rounded20WithShadow(
+            color:
+                isDarkMode ? ColorsManager.primaryDark2 : ColorsManager.white,
             shadowColor:
                 isDarkMode ? ColorsManager.black.withOpacity(.3) : null),
         child: Column(
@@ -51,7 +53,9 @@ Widget fileCell(
                         "${file.name}",
                         style: StyleManager.boldPoppinsStyle(
                           context: context,
-                          color: ColorsManager.black,
+                          color: isDarkMode
+                              ? ColorsManager.white
+                              : ColorsManager.black,
                         ),
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
@@ -59,7 +63,11 @@ Widget fileCell(
                       Text(
                         "${file.status}",
                         style: StyleManager.mediumPoppinsStyle(
-                            context: context, color: ColorsManager.black),
+                          context: context,
+                          color: isDarkMode
+                              ? ColorsManager.white
+                              : ColorsManager.black,
+                        ),
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                       ),

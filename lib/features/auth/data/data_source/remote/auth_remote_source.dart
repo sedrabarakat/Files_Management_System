@@ -16,6 +16,7 @@ abstract class AuthRemoteSource{
     required String lastName,
     required String phoneNumber
   });
+  Future<BaseModel>logout();
 }
 
 class AuthRemoteSourceImpl extends AuthRemoteSource{
@@ -46,6 +47,13 @@ class AuthRemoteSourceImpl extends AuthRemoteSource{
           "phone_number":phoneNumber,
           "role_id":1,
         });
+    return BaseModel(data: response['data'],result: response['success'],
+        msg: response['message']);
+  }
+
+  @override
+  Future<BaseModel> logout() async{
+    final response= await apiServices.post(ApiConfig.logout);
     return BaseModel(data: response['data'],result: response['success'],
         msg: response['message']);
   }

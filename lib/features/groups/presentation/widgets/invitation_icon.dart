@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/core/locator/locator.dart';
@@ -17,7 +18,7 @@ class InvitationIcon extends StatelessWidget {
       create: (context) => InvitationBloc(groupsUseCases: getIt()),
       child: Builder(builder: (context) {
         return IconButton(
-          tooltip: 'invitation',
+          tooltip: 'invitations'.tr(),
           onPressed: () {
             InvitationBloc.get(context).add(GetInvitationEvent(
                 userId: HiveService.userBox!.get('user')!.id));
@@ -27,12 +28,12 @@ class InvitationIcon extends StatelessWidget {
                   return BlocProvider.value(
                     value: BlocProvider.of<InvitationBloc>(context),
                     child: AlertDialog(
-                      title: const Text("Invitations"),
+                      title: Text('invitations'.tr()),
                       content: BlocConsumer<InvitationBloc, InvitationState>(
                         listener: (context, state) {
-                          if(state is SuccessRespondState){
-                            
-                            showSnackBar(context, "success Respond ", ColorsManager.green);
+                          if (state is SuccessRespondState) {
+                            showSnackBar(context, "success_respond".tr(),
+                                ColorsManager.green);
                           }
                         },
                         builder: (context, state) {
@@ -57,21 +58,26 @@ class InvitationIcon extends StatelessWidget {
                                               itemBuilder: (context, index) {
                                                 invitationId =
                                                     state.invitations[index].id;
-                                                      print(state
+                                                print(state
                                                     .invitations[index].name);
 
                                                 return Padding(
-                                                  padding: const EdgeInsets.all(8.0),
+                                                  padding:
+                                                      const EdgeInsets.all(8.0),
                                                   child: ListTile(
-                                                    tileColor: Colors.purple[100],
+                                                    tileColor:
+                                                        Colors.purple[100],
                                                     focusColor:
                                                         const Color.fromARGB(
                                                             255, 125, 100, 161),
-                                                    shape: RoundedRectangleBorder(
-                                                        side: BorderSide.none,
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                                20)),
+                                                    shape:
+                                                        RoundedRectangleBorder(
+                                                            side:
+                                                                BorderSide.none,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        20)),
                                                     title: Text(
                                                       state.invitations[index]
                                                           .name,
@@ -95,13 +101,12 @@ class InvitationIcon extends StatelessWidget {
                                                               InvitationRespondEvent(
                                                                   invitationId:
                                                                       invitationId,
-                                                                  isAccepted: 1),
+                                                                  isAccepted:
+                                                                      1),
                                                             );
                                                           },
                                                           icon: const Icon(
                                                             Icons.check,
-                                                            color: ColorsManager
-                                                                .primary,
                                                           ),
                                                         ),
                                                         const SizedBox(
@@ -118,13 +123,12 @@ class InvitationIcon extends StatelessWidget {
                                                               InvitationRespondEvent(
                                                                   invitationId:
                                                                       invitationId,
-                                                                  isAccepted: 1),
+                                                                  isAccepted:
+                                                                      1),
                                                             );
                                                           },
                                                           icon: const Icon(
                                                             Icons.close,
-                                                            color: ColorsManager
-                                                                .primary,
                                                           ),
                                                         )
                                                       ],
@@ -136,8 +140,8 @@ class InvitationIcon extends StatelessWidget {
                                       ),
                                     ],
                                   )
-                                : const Center(
-                                    child: Text("No invitation yet"),
+                                : Center(
+                                    child: Text("no_invitation_yet".tr()),
                                   );
                           }
                           return Text(state.toString());
@@ -149,7 +153,6 @@ class InvitationIcon extends StatelessWidget {
           },
           icon: const Icon(
             Icons.group_outlined,
-            color: ColorsManager.primary,
           ),
         );
       }),

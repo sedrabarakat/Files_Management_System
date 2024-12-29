@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/core/locator/locator.dart';
 import 'package:internet_apps/core/theme/colors.dart';
+import 'package:internet_apps/core/theme/fonts.dart';
 import 'package:internet_apps/core/widgets/showsnackBar.dart';
 import 'package:internet_apps/features/groups/domain/entities/group.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
@@ -16,7 +17,7 @@ import '../widgets/add_member.dart';
 class GroupInfoScreen extends StatelessWidget {
   const GroupInfoScreen({super.key, required this.group});
   final Group group;
-  
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -25,7 +26,7 @@ class GroupInfoScreen extends StatelessWidget {
       child: SizedBox(
         width: 500,
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(18),
           child: Column(
             children: [
               Row(
@@ -35,31 +36,34 @@ class GroupInfoScreen extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          group.name,
-                          style: const TextStyle(fontSize: 30),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              group.name,
+                              style: const TextStyle(
+                                fontSize: 30,
+                              ),
+                            ),
+                            Text(group.description),
+                          ],
                         ),
                       ),
                       const SizedBox(
                         width: 10,
                       ),
                       group.role == "Admin"
-                          ? Builder(
-                            builder: (context) {
+                          ? Builder(builder: (context) {
                               return IconButton(
-                                  onPressed: () {
-                                    editGroupName(context, group.id, group.name);
-                                  GroupBloc.get(context).add(GetAllGroupsEvent(
-                                      userId: HiveService.userBox!
-                                          .get('user')!
-                                          .id));
-                                  },
-                                  icon: const Icon(
-                                    Icons.edit,
-                                    color: ColorsManager.primary,
-                                  ),);
-                            }
-                          )
+                                onPressed: () {
+                                  editGroupName(context, group.id, group.name);
+                                },
+                                icon: const Icon(
+                                  Icons.edit,
+                                  //color: ColorsManager.primary,
+                                ),
+                              );
+                            })
                           : const SizedBox(),
                     ],
                   ),
@@ -88,101 +92,111 @@ class GroupInfoScreen extends StatelessWidget {
               }, builder: (context, state) {
                 if (state is LoadedGroupMembersState) {
                   return Expanded(
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 8),
-                              child: Text(
-                                '${state.members.length} members'.tr(),
-                                style: const TextStyle(fontSize: 18),
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: ColorsManager.primary.withOpacity(0.3),
+                          borderRadius: BorderRadius.circular(15)),
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 8),
+                                child: Text(
+                                  '${state.members.length} ${"members".tr()}',
+                                  style: const TextStyle(fontSize: 16),
+                                ),
                               ),
-                            ),
-                            group.role == "Admin"
-                                ? IconButton(
-                                    tooltip: 'add_member'.tr(),
-                                    onPressed: () {
-                                      addMember(context, group.id);
-                                    },
-                                    icon: const Icon(Icons.person_add))
-                                :  const SizedBox(),
-                          ],
-                        ),
-                        Expanded(
-                          child: ListView.builder(
-                              itemCount: state.members.length,
-                              itemBuilder: (context, index) {
-                                return Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: ListTile(
-                                    leading: const CircleAvatar(
-                                      backgroundColor: ColorsManager.gray,
+                              group.role == "Admin"
+                                  ? IconButton(
+                                      tooltip: 'add_member'.tr(),
+                                      onPressed: () {
+                                        addMember(context, group.id);
+                                      },
+                                      icon: const Icon(Icons.person_add))
+                                  : const SizedBox(),
+                            ],
+                          ),
+                          Expanded(
+                            child: ListView.builder(
+                                itemCount: state.members.length,
+                                itemBuilder: (context, index) {
+                                  return Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: ListTile(
+                                      leading: const CircleAvatar(
+                                        backgroundColor: ColorsManager.gray,
+                                      ),
+                                      title: Text(
+                                          '${state.members[index].firstName} ${state.members[index].lastName} '),
+                                      trailing: PopupMenuButton(
+                                          child: const Icon(Icons.more_vert),
+                                          itemBuilder: (context) {
+                                            return [
+                                              PopupMenuItem(
+                                                onTap: () {
+                                                  showDialog(
+                                                      context: context,
+                                                      builder: (buildContext) {
+                                                        return AlertDialog(
+                                                            title: Text(
+                                                                'remove_user'
+                                                                    .tr()),
+                                                            content: Text(
+                                                                'Are you sure you want to remove this ${state.members[index].firstName}'),
+                                                            actions: [
+                                                              TextButton(
+                                                                  child: Text(
+                                                                      "remove_user"
+                                                                          .tr()),
+                                                                  onPressed:
+                                                                      () {
+                                                                    GroupBloc.get(context).add(RemoveUserEvent(
+                                                                        groupId:
+                                                                            group
+                                                                                .id,
+                                                                        userId: state
+                                                                            .members[index]
+                                                                            .id));
+
+                                                                    Navigator.pop(
+                                                                        buildContext);
+                                                                    GroupBloc.get(
+                                                                            context)
+                                                                        .add(GetAllGroupsMembersEvent(
+                                                                            groupId:
+                                                                                group.id));
+                                                                  }),
+                                                              TextButton(
+                                                                  child: Text(
+                                                                    "cancle"
+                                                                        .tr(),
+                                                                    //style: TextStyle(color:),
+                                                                  ),
+                                                                  onPressed:
+                                                                      () {
+                                                                    Navigator.pop(
+                                                                        buildContext);
+                                                                  })
+                                                            ]);
+                                                      });
+                                                },
+                                                child: Text('remove_user'.tr()),
+                                              )
+                                            ];
+                                          }),
                                     ),
-                                    title: Text(
-                                        '${state.members[index].firstName} ${state.members[index].lastName} '),
-                                    trailing: PopupMenuButton(
-                                        child: const Icon(Icons.more_vert),
-                                        itemBuilder: (context) {
-                                          return [
-                                            PopupMenuItem(
-                                              onTap: () {
-                                                showDialog(
-                                                    context: context,
-                                                    builder: (buildContext) {
-                                                      return AlertDialog(
-                                                          title: const Text(
-                                                              'Remove User'),
-                                                          content: Text(
-                                                              'Are you sure you want to remove this ${state.members[index].firstName}'),
-                                                          actions: [
-                                                            TextButton(
-                                                                child: const Text(
-                                                                    "remove"),
-                                                                onPressed: () {
-                                                                  GroupBloc.get(context).add(RemoveUserEvent(
-                                                                      groupId:
-                                                                          group
-                                                                              .id,
-                                                                      userId: state
-                                                                          .members[
-                                                                              index]
-                                                                          .id));
-
-                                                                  Navigator.pop(
-                                                                      buildContext);
-                                                                                            GroupBloc.get(
-                                                                          context)
-                                                                      .add(GetAllGroupsMembersEvent(
-                                                                          groupId:
-                                                                              group.id));
-
-                                                                }),
-                                                            TextButton(
-                                                                child: const Text(
-                                                                    "cancle"),
-                                                                onPressed: () {
-                                                                  Navigator.pop(
-                                                                      buildContext);
-                                                                })
-                                                          ]);
-                                                    });
-                                              },
-                                              child: const Text('remove user'),
-                                            )
-                                          ];
-                                        }),
-                                  ),
-                                );
-                              }),
-                        ),
-                      ],
+                                  );
+                                }),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 } else {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center();
                 }
               }),
             ],

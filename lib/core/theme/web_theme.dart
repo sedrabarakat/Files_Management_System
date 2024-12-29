@@ -8,7 +8,7 @@ class WebTheme {
     return ThemeData(
         brightness: Brightness.light,
         primaryColor: ColorsManager.primary,
-        scaffoldBackgroundColor: Colors.white,
+        scaffoldBackgroundColor: ColorsManager.basicBackground,
         appBarTheme: const AppBarTheme(
           color: ColorsManager.primary,
           iconTheme: IconThemeData(color: Colors.white),
@@ -36,8 +36,13 @@ class WebTheme {
           selectedTileColor: ColorsManager.primary,
         ),
         shadowColor: ColorsManager.primary.withOpacity(.5),
-        iconTheme: const IconThemeData(color: ColorsManager.primary)
-        );
+        iconTheme: const IconThemeData(color: ColorsManager.primary),
+         
+      drawerTheme:
+      DrawerThemeData(
+        backgroundColor: ColorsManager.white,
+        shadowColor:ColorsManager.primary,
+      ),);
         
         
   }
@@ -45,17 +50,19 @@ class WebTheme {
   // Dark Theme
   static ThemeData darkTheme(context) {
     return ThemeData(
-        brightness: Brightness.dark,
-        primaryColor: ColorsManager.black,
-        scaffoldBackgroundColor: ColorsManager.basicBackground,
+        primaryColor: ColorsManager.primaryDark,
+        scaffoldBackgroundColor: ColorsManager.basicDarkBackground,
         appBarTheme: const AppBarTheme(
-          color: Colors.black,
+          color: ColorsManager.primaryDark,
           titleTextStyle: TextStyle(
             color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
           iconTheme: IconThemeData(color: Colors.white),
+        ),
+        datePickerTheme: DatePickerThemeData(
+          backgroundColor: ColorsManager.primaryDark2
         ),
         iconTheme: const IconThemeData(color: ColorsManager.white),
         textTheme: const TextTheme(
@@ -65,20 +72,24 @@ class WebTheme {
           labelMedium: TextStyle(color: ColorsManager.white),
         ),
         listTileTheme: ListTileThemeData(
-          titleTextStyle: StyleManager.mediumPoppinsStyle(
-              context: context, color: ColorsManager.black),
+          style: ListTileStyle.drawer,
+          titleTextStyle:
+          StyleManager.mediumPoppinsStyle(
+              context: context,
+              color: ColorsManager.white),
           textColor: ColorsManager.white,
-          iconColor: ColorsManager.black,
-          selectedColor: ColorsManager.black,
-          tileColor: ColorsManager.white,
-          selectedTileColor: ColorsManager.black,
+          iconColor: ColorsManager.white,
+          selectedColor: ColorsManager.basicDarkBackground,
+          selectedTileColor: ColorsManager.basicDarkBackground,
         ),
-        drawerTheme:
-            DrawerThemeData(shadowColor: ColorsManager.black.withOpacity(.2)),
+        drawerTheme: DrawerThemeData(
+              backgroundColor: ColorsManager.primaryDark,
+              shadowColor: ColorsManager.
+                primaryDark.withOpacity(.2),
+            ),
         colorScheme: const ColorScheme.dark(
-          primary: ColorsManager.black,
-          secondary: ColorsManager.black,
-          tertiary: ColorsManager.secondary,
+          primary: ColorsManager.primaryDark,
+          secondary: ColorsManager.primaryDark,
           onPrimary: Colors.white,
           onSecondary: Colors.white,
         ),

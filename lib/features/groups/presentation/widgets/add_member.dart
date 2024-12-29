@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/core/locator/locator.dart';
@@ -6,6 +7,7 @@ import 'package:internet_apps/features/groups/presentation/Bloc/invitation/invit
 import 'package:internet_apps/features/groups/presentation/Bloc/invitation/invitation_state.dart';
 import 'package:internet_apps/features/groups/presentation/widgets/custom_search_field.dart';
 import 'package:internet_apps/features/groups/presentation/widgets/user_list_builder.dart';
+import '../../../../core/theme/colors.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/showsnackBar.dart';
 
@@ -13,6 +15,7 @@ List<int> usersIds = [];
 
 void addMember(BuildContext context, int grouopId) {
   TextEditingController controller = TextEditingController();
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
   showDialog(
       context: context,
@@ -21,19 +24,12 @@ void addMember(BuildContext context, int grouopId) {
           create: (context) =>
               InvitationBloc(groupsUseCases: getIt())..add(GetAllUsersEvent()),
           child: AlertDialog(
-            title: const Text('Add Members'),
+            backgroundColor:
+                isDarkMode ? ColorsManager.primaryDark2 : ColorsManager.white,
+            title: Text('add_member'.tr()),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text('Users'),
-                    ],
-                  ),
-                ),
                 Builder(builder: (context) {
                   return CustomSearchField(
                     onChanged: (_) {
@@ -45,7 +41,7 @@ void addMember(BuildContext context, int grouopId) {
                       }
                     },
                     controller: controller,
-                    hintText: 'search user',
+                    hintText: 'search'.tr(),
                   );
                 }),
                 BlocBuilder<InvitationBloc, InvitationState>(
@@ -72,7 +68,7 @@ void addMember(BuildContext context, int grouopId) {
                     Navigator.pop(context);
                     showSnackBar(
                       context,
-                      'invitation sended successfully',
+                      'success_invite'.tr(),
                       Colors.green,
                     );
                   } else if (state is ErrorState) {
@@ -94,7 +90,7 @@ void addMember(BuildContext context, int grouopId) {
                       InvitationBloc.get(context).add(
                           InviteUsersEvent(ids: usersIds, grouopId: grouopId));
                     },
-                    title: 'add members',
+                    title: 'add_member'.tr(),
                   );
                 },
               )

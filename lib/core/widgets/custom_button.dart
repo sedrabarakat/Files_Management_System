@@ -38,8 +38,8 @@ class CustomButton extends StatelessWidget {
         child: CustomText(
           title: title,
           style: StyleManager.getSemiBoldStyle(
-            color: Colors.white,
-            fontSize: 20
+            color:  Colors.white,
+            fontSize: 18
           ),
         ),
       ),

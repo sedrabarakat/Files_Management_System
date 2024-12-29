@@ -20,6 +20,8 @@ abstract class GroupsRepository {
   Future<Either<NetworkExceptions, Unit>> invitationRespond(int isAccepted,int invitationId);
   Future<Either<NetworkExceptions, List<UserModel>>> searchUsers(String value);
   Future<Either<NetworkExceptions, List<GroupRespone>>> searchGroups(String value);
+    Future<Either<NetworkExceptions, List<GroupRespone>>> adminGetAllGroups();
+
 
 
 

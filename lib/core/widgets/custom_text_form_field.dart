@@ -66,6 +66,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark =Theme.of(context).brightness==Brightness.dark;
     return TextFormField(
       maxLines: widget.maxLine,
       minLines: widget.minLine,
@@ -82,25 +83,32 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       keyboardType: widget.keyboardType,
       obscureText: widget.obscureText,
       controller: widget.controller,
-      cursorColor: ColorsManager.primary,
-      style: TextStyle(fontSize: 15, color: widget.textFieldColor ??  ColorsManager.primary),
+      cursorColor:isDark?ColorsManager.white: ColorsManager.primary,
+      //style: TextStyle(fontSize: 15, color: widget.textFieldColor ??  ColorsManager.primary),
       decoration: InputDecoration(
         helperMaxLines: 2,
         helperText: widget.helperText,
         contentPadding: const EdgeInsets.symmetric(horizontal: AppPadding.p12),
-        border: widget.inputBorder ?? StyleManager.defaultBorderFields(),
-        enabledBorder: widget.inputBorder ?? StyleManager.defaultBorderFields(),
-        focusedBorder: widget.inputBorder ?? StyleManager.defaultBorderFields(),
+        border: widget.inputBorder ?? StyleManager.defaultBorderFields().copyWith(borderSide: BorderSide(color: isDark ? ColorsManager.white :ColorsManager.primary)),
+        enabledBorder: widget.inputBorder ?? StyleManager.defaultBorderFields().copyWith(
+                borderSide: BorderSide(
+                    color:
+                        isDark ? ColorsManager.white : ColorsManager.primary)),
+
+        focusedBorder: widget.inputBorder ?? StyleManager.defaultBorderFields().copyWith(
+                borderSide: BorderSide(
+                    color:
+                        isDark ? ColorsManager.white : ColorsManager.primary)),
         filled: widget.filled,
         fillColor: widget.fillColor,
-        hintStyle: TextStyle(fontSize: 15, color: widget.textFieldHintColor),
+        hintStyle: TextStyle(fontSize: 15, ),
         prefixIcon: widget.prefixIconData == null
             ? null
             : Icon(
                 widget.prefixIconData,
                 color: widget.readOnly
                     ? ColorsManager.gray
-                    : ColorsManager.primary,
+                    : isDark?ColorsManager.white: ColorsManager.primary,
                 // size:  AppSize.s24,
               ),
         suffixIcon: (widget.suffixIconData != null)

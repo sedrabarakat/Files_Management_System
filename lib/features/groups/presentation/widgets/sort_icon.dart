@@ -1,7 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/theme/colors.dart';
 import '../Bloc/group_bloc.dart';
 import '../Bloc/group_event.dart';
 import '../Bloc/group_state.dart';
@@ -17,14 +16,14 @@ class SortIcon extends StatelessWidget {
           if (state is LoadedGroupState) {
             return [
               PopupMenuItem<String>(
-                child: const Text('name'),
+                child: Text('name'.tr()),
                 onTap: () {
                   BlocProvider.of<GroupBloc>(context).add(
                       SortGroupsEvent(sortByName: true, groups: state.groups));
                 },
               ),
               PopupMenuItem<String>(
-                child: const Text('lastes date'),
+                child: Text('last_date'.tr()),
                 onTap: () {
                   BlocProvider.of<GroupBloc>(context).add(
                       SortGroupsEvent(sortByName: false, groups: state.groups));
@@ -37,7 +36,6 @@ class SortIcon extends StatelessWidget {
         },
         icon: const Icon(
           Icons.sort,
-          color: ColorsManager.primary,
         ),
       );
     });

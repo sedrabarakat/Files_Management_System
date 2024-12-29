@@ -12,7 +12,6 @@ import 'features/files/presentation/bloc/files_bloc/bloc.dart';
 import 'features/groups/presentation/Bloc/group_bloc.dart';
 import 'features/groups/presentation/Bloc/group_event.dart';
 
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -25,20 +24,27 @@ class MyApp extends StatelessWidget {
           BlocProvider(
             create: (context) => AuthBloc(getIt()),
           ),
-          BlocProvider(create: (context) => getIt<GroupBloc>()..add(GetAllGroupsEvent(userId: HiveService.userBox!.get('user')!.id))),
-          BlocProvider(create: (context) => FilesBloc(getIt()),)
+          BlocProvider(
+              create: (context) => getIt<GroupBloc>()
+                ..add((HiveService.userBox!.get('user')!.roleId == 2)
+                    ? AdminGetGroupsEvent()
+                    : GetAllGroupsEvent(
+                        userId: HiveService.userBox!.get('user')!.id))),
+          BlocProvider(
+            create: (context) => FilesBloc(getIt()),
+          )
         ],
         child: EasyLocalization(
           supportedLocales: const [Locale('en'), Locale('ar')],
           path: 'assets/i18n',
           fallbackLocale: const Locale('en'),
           startLocale: const Locale('en'),
-          saveLocale: false,
+          saveLocale: true,
           useOnlyLangCode: false,
           child: ThemeProvider(
             initTheme: WebTheme.lightTheme(context),
             builder: (context, theme) {
-              return  MaterialApp.router(
+              return MaterialApp.router(
                 locale: context.locale,
                 supportedLocales: context.supportedLocales,
                 localizationsDelegates: context.localizationDelegates,

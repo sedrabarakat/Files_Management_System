@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_event.dart';
@@ -13,17 +14,17 @@ String editGroupName(BuildContext context, int index, String groupName) {
     context: context,
     builder: (buildContext) {
       return AlertDialog(
-        title: const Text(' Edit Group Name'),
+        title:  Text('edit_group_name'.tr(),style: TextStyle(fontSize: 16),),
         content: CustomTextFormField(
           controller: controller,
-          hintText: 'group name',
+          hintText: 'group_name'.tr(),
         ),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.pop(buildContext);
             },
-            child: const Text('cancle'),
+            child:  Text('cancle'.tr()),
           ),
           ElevatedButton(
             onPressed: () {
@@ -32,8 +33,8 @@ String editGroupName(BuildContext context, int index, String groupName) {
               Navigator.pop(buildContext);
               Navigator.pop(context);
             },
-            child: const Text(
-              'Save',
+            child:  Text(
+              'save'.tr(),
               style: TextStyle(color: ColorsManager.primary),
             ),
           ),

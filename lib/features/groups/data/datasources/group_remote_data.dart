@@ -18,6 +18,7 @@ abstract class GroupRemoteData {
   Future<Unit> invitationRespond(int isAccepted, int invitationId);
   Future<BaseModel> searchGroups(String value);
   Future<BaseModel> searchUsers(String value);
+  Future<BaseModel> adminGetAllGroups();
 }
 
 class GroupRemoteDataImp implements GroupRemoteData {
@@ -89,15 +90,14 @@ class GroupRemoteDataImp implements GroupRemoteData {
 
   @override
   Future<Unit> editName(int groupId, String name, String description) async {
-    final response = await apiServices.post(ApiConfig.editGroup(groupId),
+    await apiServices.post(ApiConfig.editGroup(groupId),
         body: {"name": name, "description": description});
     return unit;
   }
 
   @override
   Future<Unit> removeUser(int groupId, int userId) async {
-    
-        await apiServices.delete(ApiConfig.removrUser(groupId, userId));
+    await apiServices.delete(ApiConfig.removrUser(groupId, userId));
     return unit;
   }
 
@@ -111,5 +111,11 @@ class GroupRemoteDataImp implements GroupRemoteData {
   Future<BaseModel> searchUsers(String value) async {
     final response = await apiServices.get(ApiConfig.searchUsers(value));
     return BaseModel(data: response['data']);
+  }
+
+  @override
+  Future<BaseModel> adminGetAllGroups() async {
+    final response = await apiServices.get(ApiConfig.adminAllGroup);
+    return BaseModel(data: response['data']['data']);
   }
 }

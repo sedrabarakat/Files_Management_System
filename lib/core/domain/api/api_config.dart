@@ -7,6 +7,7 @@ class ApiConfig {
   //user
   static const String login = '${baseUrl}login';
   static const String register = '${baseUrl}signup';
+  static const String logout=    '${baseUrl}logout';
 
   //groups
   static const createGroup = '${baseUrl}groups/create';
@@ -15,6 +16,7 @@ class ApiConfig {
   static String groupMembers(int groupId) => '${baseUrl}groups/$groupId/users';
   static String getInvitations(int userId) =>'${baseUrl}groups/invitations/$userId';
   static const myGroup = '${baseUrl}groups/getMyGroups';
+    static const adminAllGroup = '${baseUrl}groups/all';
   static const inviteusers = '${baseUrl}groups/invitations';
   static const allusers = '${baseUrl}users/all';
   static const invitationRespond = '${baseUrl}groups/invitation/respond';

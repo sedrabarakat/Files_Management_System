@@ -15,6 +15,7 @@ import '../bloc/files_bloc/bloc.dart';
 
 Widget fileLabel({required BuildContext context}) {
   FilesBloc bloc = FilesBloc.get(context);
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
   return Container(
       padding: EdgeInsets.symmetric(
         vertical: DimensionsHelper.heightPercentage(context, 6),
@@ -22,9 +23,11 @@ Widget fileLabel({required BuildContext context}) {
       ),
       height: DimensionsHelper.heightPercentage(context, 100),
       width: (ResponsiveHelper.isDesktop(context))
-          ? DimensionsHelper.widthPercentage(context, 23)
-          : DimensionsHelper.widthPercentage(context, 50),
-      decoration: BoxDecorationManager.shadow(context: context),
+          ? DimensionsHelper.widthPercentage(context, 30)
+          : DimensionsHelper.widthPercentage(context, 120),
+      decoration: BoxDecorationManager.shadow(
+          context: context,
+      color: isDarkMode ? ColorsManager.primaryDark2 : ColorsManager.white),
       child: Column(
         children: [
           Row(
@@ -40,7 +43,7 @@ Widget fileLabel({required BuildContext context}) {
                 "  ${"file_versions".tr()}",
                 style: StyleManager.boldPoppinsStyle(
                   context: context,
-                  color: ColorsManager.black,
+                  color: isDarkMode ? ColorsManager.white : ColorsManager.black
                 ),
                 overflow: TextOverflow.ellipsis,
               ),
@@ -67,9 +70,9 @@ Widget fileLabel({required BuildContext context}) {
                     onPressed: () {
                       bloc.closeFile();
                     },
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close,
-                      color: ColorsManager.black,
+                      color: isDarkMode ? ColorsManager.white : ColorsManager.black
                     )),
               )
             ],
@@ -88,6 +91,7 @@ Widget fileLabel({required BuildContext context}) {
 }
 
 Widget fileLabelCell({required BuildContext context, required FileModel file}) {
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -103,7 +107,7 @@ Widget fileLabelCell({required BuildContext context, required FileModel file}) {
                 "${file.name}",
                 style: StyleManager.boldPoppinsStyle(
                   context: context,
-                  color: ColorsManager.black,
+                  color: isDarkMode ? ColorsManager.white : ColorsManager.black
                 ),
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,
@@ -120,9 +124,9 @@ Widget fileLabelCell({required BuildContext context, required FileModel file}) {
                       fileVer: file.version!,
                       fileName: file.name!));
                 },
-                icon: const Icon(
+                icon: Icon(
                   CupertinoIcons.cloud_download,
-                  color: ColorsManager.primary,
+                    color: isDarkMode ? ColorsManager.white : ColorsManager.primary
                 )),
           ),
           Tooltip(
@@ -132,9 +136,9 @@ Widget fileLabelCell({required BuildContext context, required FileModel file}) {
                   FilesBloc.get(context).add(DeleteFileEvent(
                       fileId: file.id!, fileVer: file.version!));
                 },
-                icon: const Icon(
+                icon: Icon(
                   CupertinoIcons.delete,
-                  color: ColorsManager.red,
+                  color:  isDarkMode ? ColorsManager.white  : ColorsManager.red,
                 )),
           ),
         ],
@@ -171,14 +175,15 @@ Widget fileLabelCell({required BuildContext context, required FileModel file}) {
 }
 
 Widget fileOption({required BuildContext context}) {
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
   FilesBloc bloc = FilesBloc.get(context);
   return PopupMenuButton(
     menuPadding: EdgeInsets.symmetric(
         horizontal: DimensionsHelper.widthPercentage(context, 1),
         vertical:   DimensionsHelper.heightPercentage(context, 3)
     ),
-      tooltip: "options",
-      iconColor: ColorsManager.black,
+      tooltip: "options".tr(),
+      iconColor: isDarkMode ? ColorsManager.white : ColorsManager.black,
       constraints: BoxConstraints(
           minHeight: DimensionsHelper.heightPercentage(context, 10),
           minWidth:  DimensionsHelper.widthPercentage(context, 5)),
@@ -203,7 +208,7 @@ Widget fileOption({required BuildContext context}) {
                 ),
                 SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
                 Text(
-                  "check in",
+                  "book_file".tr(),
                   style: StyleManager.regularPoppinsStyle(
                       context: context, color: Colors.black),
                 ),
@@ -264,7 +269,7 @@ Widget fileOption({required BuildContext context}) {
                 ),
                 SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
                 Text(
-                  "file versions Difference",
+                  "compare_file_versions".tr(),
                   style: StyleManager.regularPoppinsStyle(
                       context: context, color: Colors.black),
                 ),

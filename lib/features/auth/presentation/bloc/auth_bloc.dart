@@ -13,6 +13,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc(this.authUseCase) : super(AuthInitial()) {
     on<LoginEvent>(loginFunction);
     on<SignupEvent>(signUpFunction);
+    on<LogoutEvent>(logoutFunction);
     /*
     on<ChangePasswordEvent>(_changePasswordFunction);
     on<EditAccountEvent>(_editAccountFunction);
@@ -55,93 +56,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     );
   }
 
-/*  FutureOr<void> _changePasswordFunction(
-      ChangePasswordEvent event, Emitter<AuthState> emit) async {
-    emit(LoadingChangePasswordState());
-    final result = await authUseCase.changePassword(
-        event.oldPassword, event.newPassword, event.confirmPassword);
+  Future<void> logoutFunction(
+      LogoutEvent event, Emitter<AuthState> emit) async {
+    emit(LoadingLogoutState());
+    final result = await authUseCase.logout();
     result.fold(
-      (failure) {
-        emit(ErrorChangePasswordState(message: failure.toString()));
-        if (failure is ServerFailure) {
-          emit(ErrorChangePasswordState(message: failure.message.toString()));
-        } else if (failure is AccountAlreadyTakenFailure) {
-          emit(ErrorChangePasswordState(
-              message: ErrorMessage.accountAlreadyTaken));
-        } else if (failure is OfflineFailure) {
-          emit(ErrorChangePasswordState(message: ErrorMessage.offline));
-        } else {
-          emit(ErrorChangePasswordState(message: ErrorMessage.server));
-        }
+          (failure) {
+        emit(ErrorLogoutState(message: NetworkExceptions.getErrorMessage(failure)));
       },
-      (right) {
-        emit(SuccessChangePasswordState());
+          (base) {
+        emit(SuccessLogoutState());
       },
     );
   }
 
-
-  FutureOr<void> _editAccountFunction(
-      EditAccountEvent event, Emitter<AuthState> emit) async {
-    emit(LoadingEditAccountState());
-    final result =
-        await authUseCase.editAccount(event.name, event.email, event.mobile);
-    result.fold(
-      (failure) {
-        emit(ErrorEditAccountState(message: failure.toString()));
-        if (failure is ServerFailure) {
-          emit(ErrorEditAccountState(message: failure.message.toString()));
-        } else if (failure is OfflineFailure) {
-          emit(ErrorEditAccountState(message: ErrorMessage.offline));
-        } else {
-          emit(ErrorEditAccountState(message: ErrorMessage.server));
-        }
-      },
-      (right) {
-        emit(SuccessEditAccountState());
-      },
-    );
-  }
-
-  FutureOr<void> _forgotPasswordFunction(
-      ForgotPasswordEvent event, Emitter<AuthState> emit) async {
-    emit(LoadingForgotPasswordState());
-    final result = await authUseCase.forgotPssword(event.email);
-    result.fold(
-      (failure) {
-        emit(ErrorForgotPasswordState(message: failure.toString()));
-        if (failure is ServerFailure) {
-          emit(ErrorForgotPasswordState(message: failure.message.toString()));
-        } else if (failure is OfflineFailure) {
-          emit(ErrorForgotPasswordState(message: ErrorMessage.offline));
-        } else {
-          emit(ErrorForgotPasswordState(message: ErrorMessage.server));
-        }
-      },
-      (right) {
-        emit(SuccessForgotPasswordState());
-      },
-    );
-  }
-
-  FutureOr<void> _verifyCodeFunction(
-      VerifyCodeEvent event, Emitter<AuthState> emit) async {
-    emit(LoadingVerifyCodeState());
-    final result = await authUseCase.verifyCode(event.code);
-    result.fold(
-      (failure) {
-        emit(ErrorVerifyCodeState(message: failure.toString()));
-        if (failure is ServerFailure) {
-          emit(ErrorVerifyCodeState(message: failure.message.toString()));
-        } else if (failure is OfflineFailure) {
-          emit(ErrorVerifyCodeState(message: ErrorMessage.offline));
-        } else {
-          emit(ErrorVerifyCodeState(message: ErrorMessage.server));
-        }
-      },
-      (right) {
-        emit(SuccessVerifyCodeState());
-      },
-    );
-  }*/
 }

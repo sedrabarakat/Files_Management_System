@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_apps/core/theme/colors.dart';
@@ -34,6 +35,8 @@ class GroupItem extends StatelessWidget {
       child: Container(
         width: DimensionsHelper.widthPercentage(context, 10),
         decoration: BoxDecorationManager.rounded20WithShadow(
+            color:
+                isDarkMode ? ColorsManager.primaryDark2 : ColorsManager.white,
             shadowColor:
                 isDarkMode ? ColorsManager.black.withOpacity(.3) : null),
         child: Padding(
@@ -42,22 +45,22 @@ class GroupItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              group.role == "Admin"
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        IconButton(
-                          onPressed: () {},
-                          icon: const Icon(Icons.more_vert_rounded),
-                        )
-                      ],
-                    )
-                  : const SizedBox(),
-              const Icon(
+              // group.role == "Admin"
+              //     ? Row(
+              //         mainAxisAlignment: MainAxisAlignment.end,
+              //         crossAxisAlignment: CrossAxisAlignment.start,
+              //         children: [
+              //           IconButton(
+              //             onPressed: () {},
+              //             icon: const Icon(Icons.more_vert_rounded),
+              //           )
+              //         ],
+              //       )
+              //     : const SizedBox(),
+              Icon(
                 Icons.group,
                 size: 50,
-                color: ColorsManager.primary,
+                color: isDarkMode ? ColorsManager.white : ColorsManager.primary,
               ),
               const SizedBox(
                 height: 10,
@@ -79,7 +82,7 @@ class GroupItem extends StatelessWidget {
                         name: group.name,
                       )),
                   Text(
-                    "created at: ${DateFormat('yyyy-MM-dd').format(DateTime.parse((group.created_at)))}",
+                    "${'created_at'.tr()} ${DateFormat('yyyy-MM-dd').format(DateTime.parse((group.created_at)))}",
                     style: const TextStyle(
                         color: ColorsManager.gray, fontSize: 14),
                   ),

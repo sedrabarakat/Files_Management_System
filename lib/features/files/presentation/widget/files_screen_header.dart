@@ -1,4 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:internet_apps/core/helpers/responsive_helper.dart';
 import '../../../../core/helpers/dimensions_helper.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/utils/style_manager.dart';
@@ -9,20 +12,23 @@ import '../bloc/files_bloc/bloc_event.dart';
 
 Widget filesScreenHeader({required BuildContext context}) {
   FilesBloc bloc = FilesBloc.get(context);
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
   return Row(
     children: [
+      if(!ResponsiveHelper.isMobile(context))
       Padding(
         padding: EdgeInsets.symmetric(
             vertical: DimensionsHelper.heightPercentage(context, 3),
             horizontal: DimensionsHelper.widthPercentage(context, 4)),
         child: Text(
-          "Group Files",
+          "group_files".tr(),
           style: StyleManager.mediumLobsterStyle(
               context: context,
-              color: ColorsManager.primary,
+              color: isDarkMode ? ColorsManager.white : ColorsManager.primary,
               fontSize: DimensionsHelper.fontSize(context, 0.5)),
         ),
       ),
+      if(ResponsiveHelper.isMobile(context))  SizedBox(width: DimensionsHelper.widthPercentage(context, 2),),
       Expanded(
           flex: 2,
           child: CustomTextFormField(
@@ -31,7 +37,7 @@ Widget filesScreenHeader({required BuildContext context}) {
             },
             inputBorder: StyleManager.withoutBorderFields(),
             filled: true,
-            hintText: "Search",
+            hintText: "search".tr(),
           )),
       SizedBox(
         width: DimensionsHelper.widthPercentage(context, 2),
@@ -44,7 +50,7 @@ Widget filesScreenHeader({required BuildContext context}) {
                   bloc.add(CreateFileEvent(groupId: bloc.groupId!));
                 });
               },
-              label: "Add File")),
+              label: "add_file".tr())),
       SizedBox(
         width: DimensionsHelper.widthPercentage(context, 1),
       ),
@@ -55,7 +61,7 @@ Widget filesScreenHeader({required BuildContext context}) {
                 onPressed: () {
                   bloc.approveBookFile();
                 },
-                label: "Book Files")),
+                label: "book_files".tr())),
       if (bloc.isBookFile)
         Expanded(
             flex: 1,
@@ -64,7 +70,7 @@ Widget filesScreenHeader({required BuildContext context}) {
                   bloc.add(CheckInFilesEvent());
                   bloc.add(GetGroupFilesEvent(bloc.groupId!));
                 },
-                label: "Check In Files")),
+                label: "submit_book".tr())),
         SizedBox(
         width: DimensionsHelper.widthPercentage(context, 1),
       ),
@@ -76,8 +82,9 @@ Widget filesScreenHeader({required BuildContext context}) {
                 onPressed: () {
                   bloc.cancelCheckIn();
                 },
-                label: "Cancel")),
-      SizedBox(width: DimensionsHelper.radius(context, 3)),
+                label: "cancel".tr()
+            )),
+      SizedBox(width: DimensionsHelper.radius(context, 2)),
     ],
   );
 }

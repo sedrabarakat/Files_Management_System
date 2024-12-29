@@ -66,8 +66,9 @@ AppBar baseAppBar({required BuildContext context}) {
 Widget barMenu({required BuildContext context}) {
   return PopupMenuButton(
       constraints: BoxConstraints(
-          minHeight: DimensionsHelper.heightPercentage(context, 30),
-          minWidth: DimensionsHelper.widthPercentage(context, 15)),
+          minHeight: DimensionsHelper.heightPercentage(context, 25),
+          minWidth: DimensionsHelper.widthPercentage(context, 15)
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(30),
       ),
@@ -135,9 +136,7 @@ Widget barMenu({required BuildContext context}) {
                       color: ColorsManager.black,
                     ),
                     onPressed: () {
-                      print("logout");
-                      HiveService.authBox!.delete('token');
-                      GoRouter.of(context).pushReplacement(WebRouter.kLogin);
+                    
                     }),
                 SizedBox(width: DimensionsHelper.widthPercentage(context, 1)),
                 Text(

@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:internet_apps/features/auth/domain/repository/auth_repository.dart';
 
+import '../../../../core/data/models/base_model.dart';
 import '../../../../core/domain/error_handler/network_exceptions.dart';
 import '../../data/models/user_model.dart';
 
@@ -28,5 +29,8 @@ class AuthUseCase {
         firstName: firstName,
         lastName: lastName,
         phoneNumber: phoneNumber);
+  }
+  Future<Either<NetworkExceptions,BaseModel>>logout(){
+    return authRepository.logout();
   }
 }
