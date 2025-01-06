@@ -57,3 +57,14 @@ class ErrorForgotPasswordState extends AuthState {
 
 class SuccessForgotPasswordState extends AuthState {}
 
+// -------------------------- Set FCM -----------
+class LoadingSetFcmState extends AuthState {}
+
+class ErrorSetFcmState extends AuthState {
+  final String message;
+
+  ErrorSetFcmState({required this.message});
+}
+
+class SuccessSetFcmState extends AuthState {}
+

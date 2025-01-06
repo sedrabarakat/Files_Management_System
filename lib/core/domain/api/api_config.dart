@@ -8,6 +8,7 @@ class ApiConfig {
   static const String login = '${baseUrl}login';
   static const String register = '${baseUrl}signup';
   static const String logout=    '${baseUrl}logout';
+  static const String setFcm='${baseUrl}updateFcmToken';
 
   //groups
   static const createGroup = '${baseUrl}groups/create';
@@ -40,5 +41,7 @@ class ApiConfig {
 
   //reports
   static const String reports='${baseUrl}reports';
+
+
 
 }

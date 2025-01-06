@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import 'package:internet_apps/core/helpers/responsive_helper.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_states.dart';
 import 'package:internet_apps/features/files/presentation/widget/file_label.dart';
+import '../../../../core/utils/toast_helper.dart';
 import '../widget/file_grid.dart';
 import '../widget/files_screen_header.dart';
 
@@ -35,14 +35,12 @@ class FilesListScreen extends StatelessWidget {
         else
           return Stack(
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    filesScreenHeader(context:context),
-                    Expanded(child: fileGrid(context: context)),
-                  ],
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  filesScreenHeader(context:context),
+                  Expanded(child: fileGrid(context: context)),
+                ],
               ),
               if (FilesBloc.get(context).isOpened)
                 Center(

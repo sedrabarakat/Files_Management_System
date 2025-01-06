@@ -25,6 +25,7 @@ void main()async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   NotificationService.initNotification();
+  NotificationService.getInstance().setupFirebaseMessagingListeners();
 
 
   runApp(const MyApp());

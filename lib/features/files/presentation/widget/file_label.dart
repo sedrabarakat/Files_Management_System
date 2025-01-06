@@ -195,9 +195,10 @@ Widget fileOption({required BuildContext context}) {
       itemBuilder: (ctx) => [
             PopupMenuItem(
             onTap: (){
-              FilesBloc.get(context).addToCheckInList(id: bloc.fileVersions.last.id!, version: bloc.fileVersions.last.version!);
-              FilesBloc.get(context).add(CheckInFilesEvent());
-              FilesBloc.get(context).add(GetFileEvent( bloc.fileVersions.last.id!));
+              bloc.addToCheckInList(id: bloc.fileVersions.last.id!, version: bloc.fileVersions.last.version!);
+              bloc.add(CheckInFilesEvent());
+              bloc.add(GetFileEvent(bloc.fileVersions.last.id!));
+              bloc.add(GetGroupFilesEvent(bloc.groupId!));
             },
             child: Row(
               children: [

@@ -33,4 +33,8 @@ class AuthUseCase {
   Future<Either<NetworkExceptions,BaseModel>>logout(){
     return authRepository.logout();
   }
+
+  Future<Either<NetworkExceptions,String>>setFcm({required String fcmToken}){
+    return authRepository.setFcm(fcmToken: fcmToken);
+  }
 }

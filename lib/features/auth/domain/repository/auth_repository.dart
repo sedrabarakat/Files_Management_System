@@ -21,5 +21,7 @@ abstract class AuthRepository{
 
   Future<Either<NetworkExceptions,BaseModel>>logout();
 
+  Future<Either<NetworkExceptions,String>>setFcm({required String fcmToken});
+
 
 }

@@ -17,6 +17,8 @@ abstract class AuthRemoteSource{
     required String phoneNumber
   });
   Future<BaseModel>logout();
+
+  Future<BaseModel>setFcmToken({required String fcmToken});
 }
 
 class AuthRemoteSourceImpl extends AuthRemoteSource{
@@ -56,6 +58,16 @@ class AuthRemoteSourceImpl extends AuthRemoteSource{
     final response= await apiServices.post(ApiConfig.logout);
     return BaseModel(data: response['data'],result: response['success'],
         msg: response['message']);
+  }
+
+  @override
+  Future<BaseModel> setFcmToken({required String fcmToken})async{
+   final response=await apiServices.post(ApiConfig.setFcm,
+     body: {
+     "fcm":fcmToken
+     }
+   );
+   return BaseModel(data: null, msg: response['message']);
   }
 
   }

@@ -60,4 +60,15 @@ class AuthRepositoryImpl extends AuthRepository {
       return Left(NetworkExceptions.getException(error));
     }
   }
+
+  @override
+  Future<Either<NetworkExceptions, String>> setFcm({required String fcmToken})async{
+    try {
+      BaseModel baseModel= await authRemoteSource.setFcmToken(fcmToken: fcmToken);
+      return right(baseModel.msg);
+    }
+    catch (error) {
+      return Left(NetworkExceptions.getException(error));
+    }
+  }
 }

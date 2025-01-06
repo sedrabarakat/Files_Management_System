@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_apps/core/data/data_sources/local.dart';
 import '../../../../core/domain/error_handler/network_exceptions.dart';
 import '../../domain/usecases/authusecases.dart';
 import 'auth_event.dart';
@@ -14,6 +15,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<LoginEvent>(loginFunction);
     on<SignupEvent>(signUpFunction);
     on<LogoutEvent>(logoutFunction);
+    on<SetFcmEvent>(setFcm);
     /*
     on<ChangePasswordEvent>(_changePasswordFunction);
     on<EditAccountEvent>(_editAccountFunction);
@@ -34,7 +36,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(ErrorLoginState(message: NetworkExceptions.getErrorMessage(failure)));
       },
       (user) {
-      emit(SuccessLoginState());
+       // add(SetFcmEvent());
+        emit(SuccessLoginState());
       },
     );
   }
@@ -68,6 +71,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(SuccessLogoutState());
       },
     );
+  }
+
+  Future<void>setFcm(SetFcmEvent event, Emitter<AuthState> emit)async{
+    emit(LoadingSetFcmState());
+    final result = await authUseCase.setFcm(
+        fcmToken: HiveService.authBox!.get("FcmToken")
+    );
+    result.fold((error){
+      emit(ErrorSetFcmState(message: NetworkExceptions.getErrorMessage(error)));
+    }, (success){
+      emit(SuccessSetFcmState());
+    });
   }
 
 }

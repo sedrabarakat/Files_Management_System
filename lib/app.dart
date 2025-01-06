@@ -1,4 +1,5 @@
 import 'package:animated_theme_switcher/animated_theme_switcher.dart';
+import 'package:bot_toast/bot_toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,14 +39,19 @@ class MyApp extends StatelessWidget {
           child: ThemeProvider(
             initTheme: WebTheme.lightTheme(context),
             builder: (context, theme) {
-              return  MaterialApp.router(
-                locale: context.locale,
-                supportedLocales: context.supportedLocales,
-                localizationsDelegates: context.localizationDelegates,
-                theme: theme,
-                debugShowCheckedModeBanner: false,
-                title: 'Internet App Project',
-                routerConfig: WebRouter.router,
+              return  Builder(
+              builder: (context){
+                return MaterialApp.router(
+                  builder:BotToastInit(),
+                  locale: context.locale,
+                  supportedLocales: context.supportedLocales,
+                  localizationsDelegates: context.localizationDelegates,
+                  theme: theme,
+                  debugShowCheckedModeBanner: false,
+                  title: 'Internet App Project',
+                  routerConfig: WebRouter.router,
+                );
+              }
               );
             },
           ),
