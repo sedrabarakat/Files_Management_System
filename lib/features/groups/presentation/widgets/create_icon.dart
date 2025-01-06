@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
@@ -19,8 +20,10 @@ class CreateIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return IconButton(
-      tooltip: 'create group',
+      tooltip: "create_group".tr(),
       onPressed: () {
         showDialog(
             context: context,
@@ -30,7 +33,10 @@ class CreateIcon extends StatelessWidget {
                 child: SizedBox(
                   width: 200,
                   child: AlertDialog(
-                    title: const Text('Create Group'),
+                    backgroundColor: isDarkMode
+                        ? ColorsManager.primaryDark2
+                        : ColorsManager.white,
+                    title: Text("create_group".tr()),
                     content: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: SizedBox(
@@ -41,7 +47,7 @@ class CreateIcon extends StatelessWidget {
                             children: [
                               CustomTextFormField(
                                 controller: name,
-                                hintText: 'Enter group Name',
+                                hintText: "enter_group_name".tr(),
                                 validator: (value) => ValidatorManager.instance
                                     .validateName(name.text),
                               ),
@@ -50,7 +56,7 @@ class CreateIcon extends StatelessWidget {
                               ),
                               CustomTextFormField(
                                 controller: description,
-                                hintText: 'Enter Group Decribtion',
+                                hintText: "enter_group_decribtion".tr(),
                                 validator: (value) => ValidatorManager.instance
                                     .validateDescription(description.text),
                               ),
@@ -68,7 +74,7 @@ class CreateIcon extends StatelessWidget {
                           description.clear();
                           showSnackBar(
                             context,
-                            'Group created successfully',
+                            "success_Create".tr(),
                             Colors.green,
                           );
                           GroupBloc.get(context)
@@ -97,7 +103,7 @@ class CreateIcon extends StatelessWidget {
                                     description: description.text));
                               }
                             },
-                            title: 'Create Group',
+                            title: "create_group".tr(),
                           ),
                         );
                       }),
@@ -109,7 +115,7 @@ class CreateIcon extends StatelessWidget {
       },
       icon: const Icon(
         Icons.group_add_outlined,
-        color: ColorsManager.primary,
+      
       ),
     );
   }

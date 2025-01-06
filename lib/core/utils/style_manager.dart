@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:internet_apps/core/helpers/dimensions_helper.dart';
+import 'package:universal_html/js.dart';
 import '../theme/colors.dart';
 import '../theme/fonts.dart';
 
@@ -100,7 +101,8 @@ class StyleManager {
   static OutlineInputBorder defaultBorderFields() {
     return OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: ColorsManager.primary.withOpacity(.6)));
+        //borderSide: BorderSide(color: ColorsManager.primary.withOpacity(.6))
+        );
   }
 
   static OutlineInputBorder withoutBorderFields() {

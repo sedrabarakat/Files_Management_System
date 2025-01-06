@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/core/locator/locator.dart';
@@ -15,36 +16,36 @@ class DeleteIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return BlocProvider(
-                create: (context)=> GroupBloc(groupsUseCases: getIt()),
+      create: (context) => GroupBloc(groupsUseCases: getIt()),
       child: IconButton(
-        tooltip: 'delete group',
+        tooltip: 'delete_group'.tr(),
         onPressed: () {
           showDialog(
               context: context,
               builder: (buildContext) {
-                
-                  return AlertDialog(
-                      title: const Text('Delete Group'),
-                      content:
-                          const Text('Are you sure you want to delete this group'),
-                      actions: [
-                        TextButton(
-                            child: const Text("delete"),
-                            onPressed: () {
-                              GroupBloc.get(context)
-                                  .add(DeleteGroupEvent(groupId: grouopId));
-                  
-                              Navigator.pop(buildContext);
-                            }),
-                        TextButton(
-                            child: const Text("cancle"),
-                            onPressed: () {
-                              Navigator.pop(buildContext);
-                            })
-                      ]
-                      );
-                
+                return AlertDialog(
+                    backgroundColor: isDarkMode
+                        ? ColorsManager.primaryDark2
+                        : ColorsManager.white,
+                    title: Text('delete_group'.tr()),
+                    content: Text('delete_confirm'.tr()),
+                    actions: [
+                      TextButton(
+                          child: Text("delete".tr()),
+                          onPressed: () {
+                            GroupBloc.get(context)
+                                .add(DeleteGroupEvent(groupId: grouopId));
+
+                            Navigator.pop(buildContext);
+                          }),
+                      TextButton(
+                          child: Text("cancle".tr()),
+                          onPressed: () {
+                            Navigator.pop(buildContext);
+                          })
+                    ]);
               });
         },
         icon: const Icon(

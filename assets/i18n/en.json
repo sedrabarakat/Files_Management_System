@@ -51,6 +51,7 @@
     "submit_book": "Submit Book",
     "compare_file_versions": "compare file versions",
     "cancel": "Cancel",
+    
 
     "version": "Version",
     "status": "Status",
@@ -68,6 +69,32 @@
     "add_member":" add member",
     "group": "Groups",
     "my_groups":"My Groups",
+    "users":"Users",
+    "success_invite":"invitation sended successfully",
+    "create_group":"Create group",
+    "enter_group_name":"Enter group Name",
+    "enter_group_decribtion":"Enter Group Decribtion",
+    "success_Create":"Group created successfully",
+    "delete_confirm":"Are you sure you want to delete this group ?",
+    "delete":"delete",
+    "cancle":"Cancle",
+    "edit_group_name":"Edit Group Name",
+    "group_name":"Group Name",
+    "save":"Save",
+    "invitations":"Invitations",
+    "success_respond":"Success Respond",
+    "no_invitation_yet":"No invitation yet",
+    "name":"Name",
+    "last_date":"Last Date",
+    "created_at": "Created at:",
+    "remove_user":"remove user",
+    
+
+
+
+
+
+
 
     "files_reports": "Files Reports",
     "report_selection_phrase": "Select File By its Group then Select Start-End date",

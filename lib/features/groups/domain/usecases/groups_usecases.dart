@@ -69,4 +69,7 @@ class GetGroupsUseCases {
       int groupId, String name, String description) {
     return groupsRepository.editGroup(groupId, name, description);
   }
+   Future<Either<NetworkExceptions, List<GroupRespone>>> adminGroups() {
+    return groupsRepository.adminGetAllGroups();
+  }
 }

@@ -18,6 +18,7 @@ class DioHelper {
     if (HiveService.authBox!.get('token')!=null) {
       _token = HiveService.authBox!.get('token');
     }
+   
     _initApiClient();
   }
 

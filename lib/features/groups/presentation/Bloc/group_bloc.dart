@@ -11,7 +11,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
 
   static GroupBloc get(context) => BlocProvider.of(context);
 
-  Map<int,String>groupsNames={};
+  Map<int, String> groupsNames = {};
   GroupBloc({
     required this.groupsUseCases,
   }) : super(InitialState()) {
@@ -22,7 +22,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         result.fold((failure) {
           emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
         }, (groups) {
-          groupsNames=Group.getGroupsNames(groups: groups);
+          groupsNames = Group.getGroupsNames(groups: groups);
           emit(LoadedGroupState(groups: groups));
         });
       }
@@ -109,6 +109,16 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
           emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
         }, (_) {
           emit(SucessEditNameState());
+        });
+      }
+
+      if (event is AdminGetGroupsEvent) {
+        emit(LoadingState());
+        final result = await groupsUseCases.adminGroups();
+        result.fold((failure) {
+          emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
+        }, (groups) {
+          emit(LoadedAdminGroupState(groups: groups));
         });
       }
     });

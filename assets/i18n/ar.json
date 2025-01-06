@@ -68,6 +68,27 @@
     "add_member":"اضافة عضو جديد",
     "group":"المجموعات",
     "my_groups":"مجموعاتي",
+    "users":"المستخدمين",
+    "success_invite":"تم إرسال الدعوة بنجاح",
+    "create_group":"إنشاء مجموعة",
+    "enter_group_name":"ادخل اسم المجموعة",
+    "enter_group_decribtion":"ادخل وصف المجموعة",
+    "success_Create":"تم إنشاء المجموعة بنجاح",
+    "delete_confirm":"هل انت متأكد انك تريد حذف هذه المجموعة",
+    "delete":"حذف",
+    "cancle":"إلغاء",
+    "edit_group_name":"تعديل اسم المجموعة",
+    "group_name":"اسم المجموعة",
+    "save":"حفظ",
+    "invitations":"الدعوات",
+    "success_respond":"تم القبول بنجاح",
+    "no_invitation_yet":"لا يوجد دعوات",
+    "name":"الاسم",
+    "last_date":"التاريخ الاحدث",
+    "created_at": "أنشئ في :",
+    "remove_user":"إزالة عضو",
+
+    
 
 
     "files_reports": "تقارير الملفات",

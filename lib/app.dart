@@ -1,5 +1,4 @@
 import 'package:animated_theme_switcher/animated_theme_switcher.dart';
-import 'package:bot_toast/bot_toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,8 +25,15 @@ class MyApp extends StatelessWidget {
           BlocProvider(
             create: (context) => AuthBloc(getIt()),
           ),
-          BlocProvider(create: (context) => getIt<GroupBloc>()..add(GetAllGroupsEvent(userId: HiveService.userBox!.get('user')!.id))),
-          BlocProvider(create: (context) => FilesBloc(getIt()),)
+          BlocProvider(
+              create: (context) => getIt<GroupBloc>()
+                ..add((HiveService.userBox!.get('user')!.roleId == 2)
+                    ? AdminGetGroupsEvent()
+                    : GetAllGroupsEvent(
+                        userId: HiveService.userBox!.get('user')!.id))),
+          BlocProvider(
+            create: (context) => FilesBloc(getIt()),
+          )
         ],
         child: EasyLocalization(
           supportedLocales: const [Locale('en'), Locale('ar')],

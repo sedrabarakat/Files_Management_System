@@ -24,6 +24,12 @@ class LoadedMyGroupState extends GroupState {
   LoadedMyGroupState({required this.groups});
 }
 
+class LoadedAdminGroupState extends GroupState {
+  final List<GroupRespone> groups;
+
+  LoadedAdminGroupState({required this.groups});
+}
+
 class LoadedGroupMembersState extends GroupState {
   final List<UserModel> members;
 

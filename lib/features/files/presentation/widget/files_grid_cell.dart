@@ -30,7 +30,8 @@ Widget fileCell(
             ? DimensionsHelper.widthPercentage(context, 10)
             : DimensionsHelper.widthPercentage(context, 20),
         decoration: BoxDecorationManager.rounded20WithShadow(
-          color: isDarkMode ? ColorsManager.primaryDark2 : ColorsManager.white,
+            color:
+                isDarkMode ? ColorsManager.primaryDark2 : ColorsManager.white,
             shadowColor:
                 isDarkMode ? ColorsManager.black.withOpacity(.3) : null),
         child: Column(
@@ -44,31 +45,41 @@ Widget fileCell(
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child:  Column(
-                 crossAxisAlignment: CrossAxisAlignment.start,
-                 children: [
-                   Text(
-                     "${file.name}",
-                     style: StyleManager.boldPoppinsStyle(
-                       context: context,
-                       color: isDarkMode ? ColorsManager.white:ColorsManager.black,
-                     ),
-                     overflow: TextOverflow.ellipsis,
-                     maxLines: 1,
-                   ),
-                   Text(
-                     "${file.status}",
-                     style: StyleManager.mediumPoppinsStyle(
-                         context: context, color: isDarkMode ? ColorsManager.white:ColorsManager.black,),
-                     overflow: TextOverflow.ellipsis,
-                     maxLines: 1,
-                   ),
-                 ],
-               ),),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${file.name}",
+                        style: StyleManager.boldPoppinsStyle(
+                          context: context,
+                          color: isDarkMode
+                              ? ColorsManager.white
+                              : ColorsManager.black,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                      Text(
+                        "${file.status}",
+                        style: StyleManager.mediumPoppinsStyle(
+                          context: context,
+                          color: isDarkMode
+                              ? ColorsManager.white
+                              : ColorsManager.black,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                    ],
+                  ),
+                ),
                 const Expanded(child: SizedBox()),
                 if (bloc.isBookFile)
                   ConditionalBuilder(
-                    condition: bloc.containsCheckInList(version: file.version!, id: file.id!)==false,
+                    condition: bloc.containsCheckInList(
+                            version: file.version!, id: file.id!) ==
+                        false,
                     builder: (context) => IconButton(
                         onPressed: () {
                           bloc.addToCheckInList(

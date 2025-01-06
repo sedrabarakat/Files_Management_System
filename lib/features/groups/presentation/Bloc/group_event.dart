@@ -26,6 +26,9 @@ class GetAllGroupsEvent extends GroupEvent {
 class GetMyGroupsEvent extends GroupEvent {
 }
 
+class AdminGetGroupsEvent extends GroupEvent {}
+
+
 class GetAllGroupsMembersEvent extends GroupEvent {
   final int groupId;
 

@@ -37,13 +37,13 @@ class WebTheme {
         ),
         shadowColor: ColorsManager.primary.withOpacity(.5),
         iconTheme: const IconThemeData(color: ColorsManager.primary),
-
+         
       drawerTheme:
       DrawerThemeData(
         backgroundColor: ColorsManager.white,
         shadowColor:ColorsManager.primary,
       ),);
-
+        
         
   }
 

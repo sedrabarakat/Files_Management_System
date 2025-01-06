@@ -26,11 +26,11 @@ class CustomSearchField extends StatelessWidget {
         child: TextFormField(
           controller: controller,
           decoration: InputDecoration(
-            prefixIcon: const Icon(Icons.search),
+           // prefixIcon: const Icon(Icons.search),
             filled: true,
-            fillColor: ColorsManager.gray.withOpacity(0.2),
+            fillColor: ColorsManager.white,
             hintText: hintText,
-            hintStyle: const TextStyle(fontSize: 14),
+            hintStyle: const TextStyle(fontSize: 14,color: ColorsManager.gray),
             enabledBorder: const OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(20)),
                 borderSide: BorderSide(color: Colors.transparent)),

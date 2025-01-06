@@ -125,6 +125,7 @@ class GroupsRepositoryImp implements GroupsRepository {
       try {
         List<GroupResponseModel> groupList = [];
         BaseModel baseModel = await groupRemoteData.getMyGroup();
+
         for (int i = 0; i < baseModel.data.length; i++) {
           groupList.add(GroupResponseModel.fromMap(baseModel.data[i]));
         }
@@ -267,6 +268,25 @@ class GroupsRepositoryImp implements GroupsRepository {
       } catch (e) {
         print('left');
         print(e.toString());
+        return Left(NetworkExceptions.getException(e));
+      }
+    } else {
+      return const Left(NetworkExceptions.noInternetConnection());
+    }
+  }
+
+  @override
+  Future<Either<NetworkExceptions, List<GroupRespone>>>
+      adminGetAllGroups() async {
+    if (await networkInfo.isConnected) {
+      try {
+        List<GroupResponseModel> groupList = [];
+        BaseModel baseModel = await groupRemoteData.adminGetAllGroups();
+        for (int i = 0; i < baseModel.data.length; i++) {
+          groupList.add(GroupResponseModel.fromMap(baseModel.data[i]));
+        }
+        return Right(groupList);
+      } catch (e) {
         return Left(NetworkExceptions.getException(e));
       }
     } else {

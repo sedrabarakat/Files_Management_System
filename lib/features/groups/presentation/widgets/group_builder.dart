@@ -30,7 +30,7 @@ class GroupBuilder extends StatelessWidget {
         ),
         itemCount: groups.length,
         itemBuilder: (context, index) {
-          return GroupItem(group: groups[index]);
+          return GroupItem(group: groups[index],);
         },
       ),
     );
