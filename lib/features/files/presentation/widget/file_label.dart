@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/core/helpers/dimensions_helper.dart';
 import 'package:internet_apps/core/utils/box_decoration_manager.dart';
 import 'package:internet_apps/core/widgets/custom_dropdown.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_event.dart';
+import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_states.dart';
 import '../../../../core/helpers/responsive_helper.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/utils/style_manager.dart';
@@ -326,53 +328,102 @@ Widget labelInformation(
         surfaceTintColor: Colors.white70,
         title: Text("Detect Difference Between Files",style: StyleManager.boldPoppinsStyle(context: context,
         color: ColorsManager.primary),),
-        content: Container(
-          height: DimensionsHelper.heightPercentage(context, 60),
-          width: DimensionsHelper.widthPercentage(context, 60),
-          decoration: BoxDecorationManager.roundedBorder20(),
-          child: Column(
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+        content: BlocBuilder<FilesBloc,FilesStates>(
+            builder: (context,state)=>Container(
+              height: DimensionsHelper.heightPercentage(context, 60),
+              width: DimensionsHelper.widthPercentage(context, 60),
+              decoration: BoxDecorationManager.roundedBorder20(),
+              child: Column(
                 children: [
-                  Text("${bloc.fileVersions[0].name}",style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.gray),),
-                  SizedBox(width: DimensionsHelper.widthPercentage(context, 4),),
-                  Expanded(
-                    child: CustomDropdown(
-                        items: bloc.versionNameMap,
-                        label: "Select Version",
-                        onSelected: (v){
-                          fileVer1=v;
-                        }),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text("${bloc.fileVersions[0].name}",style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.gray),),
+                      SizedBox(width: DimensionsHelper.widthPercentage(context, 4),),
+                      Expanded(
+                        child: CustomDropdown(
+                            items: bloc.versionNameMap,
+                            label: "Select Version",
+                            onSelected: (v){
+                              fileVer1=v;
+                            }),
+                      ),
+                      SizedBox(width: DimensionsHelper.widthPercentage(context, 4),),
+                      Expanded(
+                        child: CustomDropdown(
+                            items: bloc.versionNameMap,
+                            label: "Select Version",
+                            onSelected: (v){
+                              fileVer2=v;
+                            }),
+                      ),
+                      SizedBox(width: DimensionsHelper.widthPercentage(context, 4),),
+                      Expanded(
+                          child: CustomElevatedButton(
+                              buttonColor: ColorsManager.primary,
+                              onPressed: () {
+                                bloc.add(GetFilesDifferenceEvent(bloc.filesIdVersionMap.keys.first, fileVer1!, fileVer2!));
+                              },
+                              label: "Get difference")),
+                      SizedBox(
+                        width: DimensionsHelper.widthPercentage(context, 1),
+                      ),
+                    ],
                   ),
-                  SizedBox(width: DimensionsHelper.widthPercentage(context, 4),),
-                  Expanded(
-                    child: CustomDropdown(
-                        items: bloc.versionNameMap,
-                        label: "Select Version",
-                        onSelected: (v){
-                          fileVer2=v;
-                        }),
-                  ),
-                  SizedBox(width: DimensionsHelper.widthPercentage(context, 4),),
-                  Expanded(
-                      child: CustomElevatedButton(
-                          buttonColor: ColorsManager.primary,
-                          onPressed: () {
-                            bloc.add(GetFilesDifferenceEvent(bloc.filesIdVersionMap.keys.first, fileVer1!, fileVer2!));
-                          },
-                          label: "Get difference")),
                   SizedBox(
-                    width: DimensionsHelper.widthPercentage(context, 1),
+                    width: DimensionsHelper.heightPercentage(context, 5),
                   ),
+                  Expanded(child:
+                  ListView.separated(
+                      itemBuilder: (context,index)
+                      =>Row(
+                        children: [
+                          Container(
+                              padding: EdgeInsets.symmetric(
+                                  vertical:DimensionsHelper.heightPercentage(context, 3),
+                                  horizontal: DimensionsHelper.widthPercentage(context, 10),
+                              ),
+                              width: DimensionsHelper.widthPercentage(context, 35),
+                              decoration: BoxDecorationManager.roundedBorder20(
+                                  color: ColorsManager.primary.withOpacity(.05)
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text("Original Text",style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.gray),),
+                                  Text(bloc.originalUpdated[index].original,
+                                    maxLines: 5,
+                                    overflow: TextOverflow.ellipsis
+                                    ,style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.black),
+                                  ),
+
+                                  SizedBox(width: DimensionsHelper.heightPercentage(context, 5)),
+
+                                  Text("Updated Text",style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.gray),),
+                                  Text(bloc.originalUpdated[index].updated,
+                                    maxLines: 5,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.black),),
+                                ],
+                              )
+                          ),
+                          SizedBox(width: DimensionsHelper.widthPercentage(context, 10),),
+
+                        ],
+                      )
+                      ,
+                      separatorBuilder: (context,index)=>SizedBox(height: DimensionsHelper.heightPercentage(context, 3),),
+                      itemCount: bloc.originalUpdated.length))
                 ],
-              )
-            ],
-          ),
-        ),
+              ),
+            ),)
       )
   );
 }
+
+
+
+
 
 
 

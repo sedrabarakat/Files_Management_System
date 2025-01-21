@@ -5,6 +5,7 @@ import 'package:internet_apps/features/files/domain/usecases/files_usecases.dart
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_event.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_states.dart';
 import '../../../data/model/check_in_file.dart';
+import '../../../data/model/diffrence_model.dart';
 import '../../../data/model/file_model.dart';
 
 class FilesBloc extends Bloc<FilesEvents,FilesStates>{
@@ -147,6 +148,8 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
             });
   }
 
+  DifferenceModel ? differenceModel;
+  List<OriginalUpdated>  originalUpdated=[];
   Future<void>getFilesDifference(GetFilesDifferenceEvent event,Emitter<FilesStates>emit)async{
     emit(LoadingGetFilesDifferenceState());
     await filesUseCases.getFilesDifference(fileId: event.fileId, fileVer1: event.fileVer1, fileVer2: event.fileVer2)
@@ -154,6 +157,9 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
       response.fold((error){
         emit(ErrorGetFilesDifferenceState(error));
       }, (difference){
+        differenceModel=difference;
+        originalUpdated=difference.original;
+        originalUpdated.removeAt(0);
         emit(SuccessGetFilesDifferenceState());
       });
 
@@ -228,7 +234,7 @@ class FilesBloc extends Bloc<FilesEvents,FilesStates>{
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       allowMultiple: false,
       type: FileType.custom,
-      allowedExtensions: ['csv', 'pdf', 'docx','txt'],
+      allowedExtensions: ['docx','txt'],
     ).then((value){
       if(value!=null) {
         chosenFileName = value.files.first.name;

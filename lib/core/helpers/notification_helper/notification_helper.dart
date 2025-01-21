@@ -1,6 +1,9 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
-
+import 'package:internet_apps/core/domain/api/api_config.dart';
+import 'package:internet_apps/core/domain/network/services/api_service.dart';
+import 'package:internet_apps/core/locator/locator.dart';
 import '../../data/data_sources/local.dart';
+import '../../utils/toast_helper.dart';
 
 
 class NotificationService {
@@ -16,12 +19,14 @@ class NotificationService {
   static void initNotification()async{
     getToken();
     requestNotificationPermission();
-    setupFirebaseMessagingListeners();
   }
 
 
   static Future<void> getToken() async {
     String? token = await messaging.getToken().then((token) {
+      if(HiveService.authBox!.get('token')!=null) {
+        getIt<ApiServices>().post(ApiConfig.setFcm, body: {"fcm": token});
+      }
       HiveService.authBox!.put('FcmToken', token);
       print('FCM Token: $token');
     }).catchError((error) {
@@ -44,20 +49,35 @@ class NotificationService {
     }
   }
 
-  static void setupFirebaseMessagingListeners() {
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print('Message received: ${message.notification?.title}');
-      // Handle foreground notification
-    });
-
-    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+   void setupFirebaseMessagingListeners() {
+    try {
+      FirebaseMessaging.onMessage.listen((RemoteMessage message) { //forground
+        print('Message received: ${message.notification?.title}');
+        ToastHelper.notificationToast(
+            title: message.notification!.title!,
+            body: message.notification!.body!);
+      });
+      FirebaseMessaging.onBackgroundMessage(
+          _firebaseMessagingBackgroundHandler);
+    }
+    catch(error){
+      print(error);
+    }
   }
 
-  static Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+   Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
     print('Handling a background message: ${message.notification?.title}');
+    ToastHelper.notificationToast(
+        title: message.notification!.title!,
+        body: message.notification!.body!);
   }
 
-
+  Future<void> _firebaseMessagingForeGroundHandler(RemoteMessage message) async {
+    print('Handling a foreground message: ${message.notification?.title}');
+    ToastHelper.notificationToast(
+        title: message.notification!.title!,
+        body: message.notification!.body!);
+  }
 }
 /*
 

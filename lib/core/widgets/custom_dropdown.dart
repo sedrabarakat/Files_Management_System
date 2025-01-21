@@ -36,6 +36,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
   @override
   Widget build(BuildContext context) {
     //_currentValue ??= widget.items.keys.first;
+    if(widget.items.length>0)
     return  DropdownButtonFormField(
       dropdownColor: ColorsManager.white,
       isExpanded: true,
@@ -81,5 +82,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
           ))
           .toList(),
     );
+    else
+      return SizedBox();
   }
 }

@@ -37,7 +37,7 @@ class ReportsListScreen extends StatelessWidget {
                   Expanded(child: reportsList(context: context)),
                   if(ReportsBloc.get(context).reportsList.isEmpty && state is SuccessGetFileReportsState)
                     Padding(
-                      padding: EdgeInsets.symmetric(
+                        padding: EdgeInsets.symmetric(
                         horizontal:  DimensionsHelper.widthPercentage(context, 30),
                         vertical: DimensionsHelper.heightPercentage(context, 25)
             ),

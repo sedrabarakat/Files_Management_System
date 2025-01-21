@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_apps/core/domain/error_handler/network_exceptions.dart';
 import 'package:internet_apps/core/helpers/responsive_helper.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc.dart';
 import 'package:internet_apps/features/files/presentation/bloc/files_bloc/bloc_states.dart';
@@ -15,7 +16,14 @@ class FilesListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<FilesBloc, FilesStates>(
-      listener: (context, state) {},
+      listener: (context, state) {
+        if(state is ErrorCheckInFilesState){
+          ToastHelper.notificationToast(title: "cannot Check In File",
+              body: NetworkExceptions.getErrorMessage(state.error));
+        }
+
+
+      },
       builder: (context, state) {
         if(ResponsiveHelper.isDesktop(context))
           return Row(

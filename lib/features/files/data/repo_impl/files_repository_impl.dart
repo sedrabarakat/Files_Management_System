@@ -113,9 +113,15 @@ class FileRepoImpl extends FileRepo {
 
   @override
   Future<Either<NetworkExceptions, DifferenceModel>> getFilesDifference(
-      {required int fileId, required int fileVer1, required int fileVer2}) {
-    // TODO: implement getFilesDifference
-    throw UnimplementedError();
+      {required int fileId, required int fileVer1, required int fileVer2})
+  async{
+    try {
+      BaseModel baseModel = await filesRemoteSource.getFilesDifference(fileId: fileId, fileVer1: fileVer1, fileVer2: fileVer2);
+      DifferenceModel diff=DifferenceModel.fromJson(baseModel.data);
+      return right(diff);
+    } catch (error) {
+      return left(NetworkExceptions.getException(error));
+    }
   }
 
 /* @override
