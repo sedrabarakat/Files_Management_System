@@ -50,16 +50,11 @@ class ReportsListScreen extends StatelessWidget {
                   if (ReportsBloc.get(context).reportsList.isEmpty &&
                       state is SuccessGetFileReportsState)
                     Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal:
-                              DimensionsHelper.widthPercentage(context, 30),
-                          vertical:
-                              DimensionsHelper.heightPercentage(context, 25)),
-                      child: Text(
-                        "theres_no_reports".tr(),
-                        style: StyleManager.mediumPoppinsStyle(
-                            context: context, color: ColorsManager.gray),
-                      ),
+                        padding: EdgeInsets.symmetric(
+                        horizontal:  DimensionsHelper.widthPercentage(context, 30),
+                        vertical: DimensionsHelper.heightPercentage(context, 25)
+            ),
+                      child: Text("theres_no_reports".tr(),style: StyleManager.mediumPoppinsStyle(context: context,color: ColorsManager.gray),),
                     )
                 ],
               ),

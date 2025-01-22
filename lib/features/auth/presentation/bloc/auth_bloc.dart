@@ -36,7 +36,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(ErrorLoginState(message: NetworkExceptions.getErrorMessage(failure)));
       },
       (user) {
-       // add(SetFcmEvent());
+        add(SetFcmEvent());
         emit(SuccessLoginState());
       },
     );

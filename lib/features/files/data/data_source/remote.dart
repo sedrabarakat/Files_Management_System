@@ -156,7 +156,7 @@ class FilesRemoteSourceImpl extends FilesRemoteSource{
   @override
   Future<BaseModel> getFilesDifference({required int fileId, required int fileVer1, required int fileVer2})async{
    final response= await apiServices.get(
-       "${ApiConfig.getFilesDiff}$fileId$fileVer1$fileVer2");
+       "${ApiConfig.getFilesDiff}$fileId/$fileVer1/$fileVer2");
    return BaseModel(
        data: response['data'],
        msg: response['message'],

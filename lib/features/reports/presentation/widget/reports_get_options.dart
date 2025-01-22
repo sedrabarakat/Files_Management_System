@@ -52,8 +52,8 @@ Widget reportsOptionsDesktop({required BuildContext context}) {
     ),
     child: Row(
       children: [
-        BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {
-          if (GroupBloc.get(context).groupsNames.isNotEmpty) {
+        BlocBuilder<GroupBloc,GroupState>(builder: (context,state){
+          if(GroupBloc.get(context).groupsNames.isNotEmpty && GroupBloc.get(context).groupsNames!=null) {
             return Expanded(
                 child: CustomDropdown(
                     items: GroupBloc.get(context).groupsNames,
@@ -89,8 +89,8 @@ Widget reportsOptionsDesktop({required BuildContext context}) {
         SizedBox(
           width: DimensionsHelper.widthPercentage(context, 1),
         ),
-        BlocBuilder<FilesBloc, FilesStates>(builder: (context, state) {
-          if (FilesBloc.get(context).filesIdNameMap.isNotEmpty) {
+        BlocBuilder<FilesBloc,FilesStates>(builder: (context,state){
+          if(FilesBloc.get(context).filesIdNameMap.isNotEmpty && state is SuccessGetGroupFilesState) {
             return Expanded(
                 flex: 1,
                 child: CustomDropdown(
