@@ -21,7 +21,7 @@ class WebRouter {
 
   static final router = GoRouter(
       initialLocation:
-          (HiveService.authBox!.get('token') != null) ? kHomeScreen : kLogin,
+          (HiveService.authBox!.get('access_token') != null) ? kHomeScreen : kLogin,
       routes: [
         GoRoute(
           path: kLogin,

@@ -21,7 +21,7 @@ class AuthRepositoryImpl extends AuthRepository {
     try {
       BaseModel baseModel= await authRemoteSource.login(email: email, password: password);
       UserModel userModel= UserModel.fromJson(baseModel.data['user']);
-      DioHelper.setToken(baseModel.data['token']);
+      DioHelper.setTokens(accessToken: baseModel.data['access_token'],refreshToken: baseModel.data['refresh_token']);
       HiveService.userBox!.put("user", userModel);
       return Right(userModel);
     }
@@ -40,7 +40,9 @@ class AuthRepositoryImpl extends AuthRepository {
     try {
       BaseModel baseModel= await authRemoteSource.signUp(email: email, password: password, firstName: firstName, lastName: lastName, phoneNumber: phoneNumber);
       UserModel userModel=  UserModel.fromJson(baseModel.data['user']);
-      DioHelper.setToken(baseModel.data['token']);
+      DioHelper.setTokens(
+          accessToken: baseModel.data['access_token'],
+          refreshToken: baseModel.data['refresh_token']);
       return Right(userModel);
     }
     catch (error) {
@@ -52,7 +54,7 @@ class AuthRepositoryImpl extends AuthRepository {
   Future<Either<NetworkExceptions, BaseModel>> logout() async{
     try {
       BaseModel baseModel= await authRemoteSource.logout();
-      DioHelper.removeToken();
+      DioHelper.removeTokens();
       HiveService.clearHiveData();
       return Right(baseModel);
     }

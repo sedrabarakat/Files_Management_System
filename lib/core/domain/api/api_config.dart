@@ -43,6 +43,7 @@ class ApiConfig {
   //reports
   static const String reports='${baseUrl}reports';
 
+  static const String refreshToken = '${baseUrl}refresh-token';
 
 
 }

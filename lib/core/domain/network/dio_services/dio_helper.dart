@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../../data/data_sources/local.dart';
@@ -7,7 +9,9 @@ class DioHelper {
   static final DioHelper _instance = DioHelper._internal();
 
   static late Dio _dio;
-  static String? _token;
+  //static String? _token;
+  static String? _accessToken;
+  static String? _refreshToken;
 
   DioHelper._internal() {
     init();
@@ -15,8 +19,12 @@ class DioHelper {
 
   static Future<void> init() async {
     _dio = Dio();
-    if (HiveService.authBox!.get('token') != null) {
-      _token = HiveService.authBox!.get('token');
+    // if (HiveService.authBox!.get('token') != null) {
+    //   _token = HiveService.authBox!.get('token');
+    // }
+    if (HiveService.authBox!.get('access_token') != null) {
+      _accessToken = HiveService.authBox!.get('access_token');
+      _refreshToken = HiveService.authBox!.get('refresh_token');
     }
 
     _initApiClient();
@@ -27,11 +35,14 @@ class DioHelper {
   }
 
   static void _initApiClient() {
-    if (_token != null) {
-      _dio.options.headers["Authorization"] = "Bearer $_token";
+    // if (_token != null) {
+    //   _dio.options.headers["Authorization"] = "Bearer $_token";
+    // }
+    if (_accessToken != null) {
+      _dio.options.headers["Authorization"] = "Bearer $_accessToken";
     }
+
     _dio.options.headers['Accept'] = 'application/json';
-    //_dio.options.headers['Content-Type'] = 'application/json';
     _dio.options.baseUrl = ApiConfig.baseUrl;
     _dio.options.responseType = ResponseType.plain;
     _dio.options.connectTimeout = const Duration(seconds: 30);
@@ -43,14 +54,21 @@ class DioHelper {
         error: true,
         compact: true,
         maxWidth: 90));
-    _dio.interceptors.add(InterceptorsWrapper(onError: (error, handler) async {
+    _dio.interceptors
+        .add(InterceptorsWrapper(onRequest: (options, handler) async {
+      if (_accessToken != null) {
+        options.headers["Authorization"] = "Bearer $_accessToken";
+      }
+      return handler.next(options);
+    }, onError: (error, handler) async {
       try {
         if (error.response?.statusCode == 401 &&
             !error.requestOptions.path.contains('refresh') &&
-            HiveService.authBox!.get('token') != null) {
+            _refreshToken != null) {
+          await refreshAccessToken();
           // final responseBody = await post(ApiConfig.refreshToken,
           //     body: {'refreshToken': CacheHelper.getString('refresh-token')});
-          setTokenHeader();
+          //setTokenHeader();
           // final Map<String, dynamic> jsonBody = jsonDecode(responseBody);
           // await setToken(jsonBody['accessToken']);
           final response = await _dio.request(
@@ -66,33 +84,65 @@ class DioHelper {
           return handler.next(error);
         }
       } catch (e) {
-        removeToken();
+        removeTokens();
         return handler.next(error);
       }
     }));
   }
 
+  static Future<void> refreshAccessToken() async {
+    try {
+      final response = await _dio.post(
+        ApiConfig.refreshToken,
+        data: {
+          "refresh_token": _refreshToken,
+        },
+      );
+
+      final Map<String, dynamic> data = jsonDecode(response.data);
+      if (data['success'] == true) {
+        await setTokens(
+          accessToken: data['data']['access_token'],
+          refreshToken: data['data']['refresh_token'],
+        );
+        print('Access token refreshed successfully');
+      } else {
+        throw Exception('Failed to refresh access token');
+      }
+    } catch (e) {
+      print('Error refreshing token: $e');
+      throw e;
+    }
+  }
+
   static bool get isLoggedIn {
-    return _token != null;
+    return _refreshToken != null;
   }
 
-  static Future<void> setToken(String token) async {
-    HiveService.authBox!.put('token', token);
-    _token = token;
-    _dio.options.headers["Authorization"] = "Bearer $_token";
-    print('Access token set');
+  static Future<void> setTokens({
+    required String accessToken,
+    required String refreshToken,
+  }) async {
+    HiveService.authBox!.put('access_token', accessToken);
+    HiveService.authBox!.put('refresh_token', refreshToken);
+    _accessToken = accessToken;
+    _refreshToken = refreshToken;
+    _dio.options.headers["Authorization"] = "Bearer $accessToken";
+    print('Tokens set successfully');
   }
 
-  static Future<void> setTokenHeader() async {
-    _dio.options.headers["Authorization"] = "Bearer $_token";
-    print('Access token set');
-  }
+  // static Future<void> setTokenHeader() async {
+  //   _dio.options.headers["Authorization"] = "Bearer $_token";
+  //   print('Access token set');
+  // }
 
-  static void removeToken() {
-    HiveService.authBox!.delete('token');
-    _token = null;
+  static void removeTokens() {
+    HiveService.authBox!.delete('access_token');
+    HiveService.authBox!.delete('refresh_token');
+    _accessToken = null;
+    _refreshToken = null;
     _dio.options.headers["Authorization"] = null;
-    print('Access token removed');
+    print('Tokens removed');
   }
 
   static void setLanguage({required String lang}) {
