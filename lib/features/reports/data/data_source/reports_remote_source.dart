@@ -17,16 +17,16 @@ class ReportsRemoteSourceImpl extends ReportsRemoteSource {
 
   @override
   Future<BaseModel> getReports(
-      {required int userId,
-      required int fileId,
-      required String startDate,
-      required String endDate}) async {
+      {int? userId, int? fileId, String? startDate, String? endDate}) async {
     final response = await apiServices.get(ApiConfig.reports, queryParams: {
-      "user_id": userId,
+      "user_id": userId ,
       "file_id": fileId,
       "start_date": startDate,
       "end_date": endDate
     });
-    return BaseModel(data: response['data'],msg: response['message'],result: response['success']);
+    return BaseModel(
+        data: response['data'],
+        msg: response['message'],
+        result: response['success']);
   }
 }

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_apps/core/locator/locator.dart';
 import 'package:internet_apps/core/theme/colors.dart';
-import 'package:internet_apps/core/theme/fonts.dart';
 import 'package:internet_apps/core/widgets/showsnackBar.dart';
 import 'package:internet_apps/features/groups/domain/entities/group.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_bloc.dart';
@@ -11,7 +10,6 @@ import 'package:internet_apps/features/groups/presentation/Bloc/group_event.dart
 import 'package:internet_apps/features/groups/presentation/Bloc/group_state.dart';
 import 'package:internet_apps/features/groups/presentation/widgets/delete_icon.dart';
 import 'package:internet_apps/features/groups/presentation/widgets/edit_group_name.dart';
-import '../../../../core/data/data_sources/local.dart';
 import '../widgets/add_member.dart';
 
 class GroupInfoScreen extends StatelessWidget {
@@ -94,7 +92,7 @@ class GroupInfoScreen extends StatelessWidget {
                   return Expanded(
                     child: Container(
                       decoration: BoxDecoration(
-                          color: ColorsManager.primary.withOpacity(0.3),
+                          color: ColorsManager.gray.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(15)),
                       child: Column(
                         children: [

@@ -1,5 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_apps/features/auth/data/models/user_model.dart';
 import 'package:internet_apps/features/groups/domain/usecases/groups_usecases.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_event.dart';
 import 'package:internet_apps/features/groups/presentation/Bloc/group_state.dart';
@@ -12,6 +13,8 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
   static GroupBloc get(context) => BlocProvider.of(context);
 
   Map<int, String> groupsNames = {};
+    Map<int, String> usersNames = {};
+
   GroupBloc({
     required this.groupsUseCases,
   }) : super(InitialState()) {
@@ -64,6 +67,9 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         result.fold((failure) {
           emit(ErrorState(message: NetworkExceptions.getErrorMessage(failure)));
         }, (members) {
+          
+          usersNames= getMembersNames(members: members);
+          print(usersNames);
           emit(LoadedGroupMembersState(members: members));
         });
       }
@@ -124,3 +130,13 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     });
   }
 }
+
+ Map<int,String> getMembersNames({
+    required List<UserModel>members
+}){
+    Map<int,String> membersName={};
+    for(int i=0;i<members.length;i++){
+      membersName[members[i].id]=members[i].firstName;
+    }
+    return membersName;
+  }

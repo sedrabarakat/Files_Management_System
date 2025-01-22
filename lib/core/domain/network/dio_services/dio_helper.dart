@@ -15,10 +15,10 @@ class DioHelper {
 
   static Future<void> init() async {
     _dio = Dio();
-    if (HiveService.authBox!.get('token')!=null) {
+    if (HiveService.authBox!.get('token') != null) {
       _token = HiveService.authBox!.get('token');
     }
-   
+
     _initApiClient();
   }
 
@@ -43,12 +43,11 @@ class DioHelper {
         error: true,
         compact: true,
         maxWidth: 90));
-    _dio.interceptors.add(
-        InterceptorsWrapper(onError: (error, handler) async {
+    _dio.interceptors.add(InterceptorsWrapper(onError: (error, handler) async {
       try {
         if (error.response?.statusCode == 401 &&
             !error.requestOptions.path.contains('refresh') &&
-            HiveService.authBox!.get('token')!=null) {
+            HiveService.authBox!.get('token') != null) {
           // final responseBody = await post(ApiConfig.refreshToken,
           //     body: {'refreshToken': CacheHelper.getString('refresh-token')});
           setTokenHeader();
@@ -96,12 +95,9 @@ class DioHelper {
     print('Access token removed');
   }
 
-  static void setLanguage({
-   required String lang
-}){
-    _dio.options.headers["Accept-Language"]=lang;
+  static void setLanguage({required String lang}) {
+    _dio.options.headers["Accept-Language"] = lang;
   }
-
 
   Dio get dio => _dio;
 }

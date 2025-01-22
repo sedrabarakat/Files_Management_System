@@ -1,11 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:internet_apps/core/data/data_sources/local.dart';
 import 'package:internet_apps/core/domain/network/dio_services/dio_helper.dart';
 import 'package:internet_apps/core/helpers/responsive_helper.dart';
 import '../../../../core/helpers/dimensions_helper.dart';
-import '../../../../core/routing/web_router.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/utils/style_manager.dart';
 import '../../../../core/widgets/custom_divider.dart';

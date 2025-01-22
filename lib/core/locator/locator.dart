@@ -22,7 +22,6 @@ import '../domain/network/dio_services/dio_helper.dart';
 import '../domain/network/network_info.dart';
 import '../domain/network/services/api_service.dart';
 import '../domain/network/services/api_services_impl.dart';
-import '../domain/network/services/dio_client.dart';
 
 final GetIt getIt = GetIt.instance;
 
